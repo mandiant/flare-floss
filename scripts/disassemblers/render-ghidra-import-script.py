@@ -201,7 +201,7 @@ def append_lvar_comment(fva: int, frame_offset: int, comment_text: str) -> None:
 
 def run() -> None:
     """Main entry point for the FLOSS annotation script."""
-    print("Annotating {total_strings} strings from FLOSS for {file_path}")
+    print("Annotating {total_strings} strings from FLOSS for " + decode_string("{file_path_b64}"))
 {main_commands}
 
 
@@ -254,11 +254,11 @@ def render_ghidra_script(result_document: ResultDocument) -> str:
         + len(result_document.strings.stack_strings)
         + len(result_document.strings.tight_strings)
     )
-    file_path = result_document.metadata.file_path
+    file_path_b64 = base64.b64encode(result_document.metadata.file_path.encode("utf-8")).decode("ascii")
 
     script_content = SCRIPT_TEMPLATE.format(
         total_strings=total_strings,
-        file_path=file_path,
+        file_path_b64=file_path_b64,
         main_commands="\n".join(main_commands),
     )
 

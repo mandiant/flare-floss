@@ -69,10 +69,10 @@ def test_disassembler_scripts(script, args):
     assert p.returncode == 0
 
 
-def make_result_document(path: Path, address_type: str) -> Path:
+def make_result_document(path: Path, address_type: str, file_path: str = "fixture.exe") -> Path:
     """Write a minimal result document holding one decoded string."""
     document = {
-        "metadata": {"file_path": "fixture.exe"},
+        "metadata": {"file_path": file_path},
         "strings": {
             "decoded_strings": [
                 {
@@ -99,3 +99,29 @@ def test_ghidra_script_parses(tmp_path, address_type):
 
     assert p.returncode == 0
     compile(p.stdout.decode("utf-8"), "apply_floss.py", "exec")
+
+
+# a path FLOSS is routinely pointed at on Windows, where the segments start with
+# the characters Python reads as the opening of a unicode or hex escape
+WINDOWS_FILE_PATH = r"C:\Users\analyst\Desktop\suspicious.exe"
+
+
+@pytest.mark.parametrize(
+    "script",
+    [
+        "render-ghidra-import-script.py",
+        "render-binja-import-script.py",
+        "render-ida-import-script.py",
+    ],
+)
+def test_script_parses_with_windows_file_path(tmp_path, script):
+    """The analysed file path reaches the generated script as data, not as source text."""
+    results = make_result_document(tmp_path / "winpath.json", "GLOBAL", file_path=WINDOWS_FILE_PATH)
+
+    p = run_program(get_disassembler_script_path(script), [str(results)])
+
+    assert p.returncode == 0
+    rendered = p.stdout.decode("utf-8")
+    compile(rendered, "apply_floss.py", "exec")
+    # a path that happens to hold only valid escapes, like C:\new, parses but prints wrong
+    assert WINDOWS_FILE_PATH not in rendered
