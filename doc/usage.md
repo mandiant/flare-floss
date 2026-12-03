@@ -19,6 +19,7 @@ Here's a summary of the command line flags and options you
  can provide to FLOSS to modify its behavior.
 
 See `floss -h` for all supported arguments and usage examples.
+If you are coming from FLOSS 3.x, see [what changed](#migrating-from-floss-3x).
 
 For a first look at a new sample, start with `floss --summary malware.exe`. It
 prints metadata, per-type string counts, a tag histogram, and the most
@@ -242,17 +243,12 @@ This does not affect the JSON output.
 
 ### Quiet mode (`-q/--quiet`)
 
-You can suppress the formatting of FLOSS output by providing
- the flags `-q` or `--quiet`.
-These flags are appropriate if you will pipe the results of FLOSS
- into a filtering or searching program such as grep, and
- want to avoid matches on the section headers.
-In quiet mode, each recovered string is printed on its
- own line.
-The "type" of the string (static, decoded, stackstring, tightstring)
- is not included.
+Suppress status output with `-q` or `--quiet`: the progress bars and log
+messages on stderr are hidden and only fatal errors are reported.
+Together with `--plain`, the result headers are dropped too and each recovered
+string is printed on its own line, without its type.
 
-     floss.exe -q malware.exe
+     floss.exe -q --plain malware.exe
 
 
 ### Minimum string length (`-n/--minimum-length`)
@@ -300,7 +296,7 @@ After this option is installed, you can right-click on any file and select `Open
  to quickly open the target file with FLOSS for analysis.
 
 
-### Shell completions (`--print-completion {bash,zsh,tcsh,fish,powershell}`)
+### <a name="shell-completions"></a>Shell completions (`--print-completion {bash,zsh,tcsh,fish,powershell}`)
 
 FLOSS can print a tab-completion script for your shell. The script is generated
 from FLOSS's argument definitions, so flags, choice values (such as
@@ -344,3 +340,39 @@ matches `.sc32`/`.raw32` (32-bit) or `.sc64`/`.raw64` (64-bit); otherwise a file
 is treated as a PE or ELF. You only need `-f sc32`/`-f sc64` when the file name
 does not follow these conventions or the contents do not identify themselves as
 PE/ELF.
+
+
+## Migrating from FLOSS 3.x
+
+FLOSS 4.0 renames or removes the 3.x flags below. The old spellings fail with an
+argument error.
+
+| FLOSS 3.x | FLOSS 4.0 | Notes |
+|---|---|---|
+| `--only` | `--string-type` | same values, plus `language` and `all` |
+| `--no` | `--no-string-type` | same values, plus `language` and `all` |
+| `--functions` | `--analyze-functions` | |
+| `-l FILE`, `--load FILE` | `floss FILE` | results documents are detected from the file content; 3.x documents still load, without layout or tags |
+| `--disable-progress` | `-q`, `--quiet` | `-q` silences the progress bars and the status messages, which are both written to stderr; no flag disables only the progress bars |
+| `-H` | `-h` | `-h` now shows all arguments |
+| `--language dotnet` | removed | .NET samples are detected automatically |
+
+Two defaults changed:
+
+- Text output is now the layout view with tags and offsets. Scripts that parse
+  the text output need `--plain`, which renders the 3.x flat list. The 3.x
+  `floss -q sample.exe` output corresponds to `floss -q --plain sample.exe`.
+- For Go and Rust samples, 3.x skipped stack, tight, and decoded string
+  extraction unless you confirmed a prompt. 4.0 does not prompt and runs them,
+  which can take a long time. Use `--string-type static language` for the 3.x
+  behavior.
+
+The JSON output (`-j`) keeps all 3.x fields with the same names and types, so
+scripts that read 3.x results documents keep working. `static_strings` is no
+longer grouped by encoding, and `runtime.start_date` is now UTC. New in 4.0,
+see [results_document.md](results_document.md):
+
+- a top-level `layout` tree that describes the file structure
+- `section`, `structure`, and `tags` on each static and language string
+- `md5`, `sha1`, and `sha256` in `metadata`
+- `enable_language_strings`, `enable_layout`, and `enable_tags` in `analysis`
