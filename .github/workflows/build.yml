@@ -28,7 +28,7 @@ jobs:
           - os: windows-2022
             artifact_name: floss.exe
             asset_name: windows
-          - os: macos-14
+          - os: macos-15
             artifact_name: floss
             asset_name: macos
     # Pin action version by commit hash to maximize trust, ref: https://securitylab.github.com/research/github-actions-building-blocks/
@@ -98,10 +98,10 @@ jobs:
           - os: windows-2025
             artifact_name: floss.exe
             asset_name: windows
-          - os: macos-14
+          - os: macos-15
             artifact_name: floss
             asset_name: macos
-          - os: macos-15
+          - os: macos-26
             artifact_name: floss
             asset_name: macos
     steps:
