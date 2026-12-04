@@ -50,13 +50,11 @@ def find_stack_strings_with_regex(
                 if not binary_string:
                     continue
 
+                # the immediate operand starts where its capture group starts
+                addr = offset + m.start(i)
+
                 if binary_string.endswith(b"\x00"):
                     binary_string = binary_string[:-1]
-
-                addr = m.start()
-                # need to subtract opcode bytes offset
-                off_regex = len(m.group(0)) - len(binary_string)
-                addr = offset + off_regex + m.start()
                 try:
                     string = StaticString.from_utf8(binary_string, addr, min_length)
                     yield string

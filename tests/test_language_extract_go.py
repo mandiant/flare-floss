@@ -139,6 +139,26 @@ def test_strings_with_newline_char_0A(request, string, offset, encoding, go_stri
     assert StaticString(string=string, offset=offset, encoding=encoding) in request.getfixturevalue(go_strings)
 
 
+@pytest.mark.parametrize(
+    "string,offset,encoding,go_strings",
+    [
+        # .text:000000000042E138 48 B8 6C 33 32 2E 64 6C 6C 00    mov     rax, 6C6C642E32336Ch ; "l32.dll"
+        pytest.param("l32.dll", 0x2D73A, StringEncoding.UTF8, "go_strings64"),
+    ],
+)
+def test_stackstring_with_trailing_null(request, string, offset, encoding, go_strings):
+    assert StaticString(string=string, offset=offset, encoding=encoding) in request.getfixturevalue(go_strings)
+
+
+@pytest.mark.parametrize("go_strings", ["go_strings32", "go_strings64"])
+def test_offsets_point_at_string_bytes(request, go_strings):
+    name = "go-hello64.exe" if go_strings == "go_strings64" else "go-hello.exe"
+    buf = (pathlib.Path(__file__).parent / "data" / "language" / "go" / "go-hello" / "bin" / name).read_bytes()
+    for s in request.getfixturevalue(go_strings):
+        data = s.string.encode("utf-8")
+        assert buf[s.offset : s.offset + len(data)] == data, f"0x{s.offset:x}: {s.string!r}"
+
+
 @pytest.mark.skip(reason="not extracted via go_strings")
 @pytest.mark.parametrize(
     "string,offset,encoding,go_strings",
