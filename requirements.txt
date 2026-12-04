@@ -4,7 +4,7 @@ black==26.10.1
 cfgv==3.5.0
 click==8.5.0
 colorama==0.4.6
-coverage==7.16.2
+coverage==7.18.0
 cxxfilt==0.3.0
 distlib==0.4.4
 dncil==1.0.2
