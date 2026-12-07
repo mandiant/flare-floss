@@ -19,7 +19,7 @@ Build OSS string databases from vcpkg static libraries.
 This script automates the "vcpkg & jh" technique described in readme.md:
 
   1. install static libraries via vcpkg
-  2. extract string features (and function names) via jh
+  2. extract string features via jh
   3. convert to JSONL and compress with gzip
 
 It is intentionally modular so the underlying extractor (jh today) can be
@@ -76,7 +76,6 @@ class BuildConfig:
     vcpkg_root: Optional[pathlib.Path]
     jh_path: Optional[pathlib.Path]
     lancelot_dir: Optional[pathlib.Path]
-    emit_function_names: bool = True
     deduplicate: bool = True
     continue_on_error: bool = False
 
@@ -116,8 +115,6 @@ class LibraryMetrics:
     triplet: str
     num_objects: int = 0
     num_functions: int = 0
-    num_string_entries: int = 0
-    num_function_name_entries: int = 0
     num_raw_entries: int = 0
     total_entries: int = 0
     duration_seconds: float = 0.0
@@ -130,8 +127,6 @@ class LibraryMetrics:
             "triplet": self.triplet,
             "num_objects": self.num_objects,
             "num_functions": self.num_functions,
-            "num_string_entries": self.num_string_entries,
-            "num_function_name_entries": self.num_function_name_entries,
             "num_raw_entries": self.num_raw_entries,
             "total_entries": self.total_entries,
             "duration_seconds": round(self.duration_seconds, 2),
@@ -376,11 +371,19 @@ def serialize_entries(entries: List[dict]) -> str:
     return "".join(line + "\n" for line in lines)
 
 
+# Runner-specific vcpkg build/install/package paths embedded via __FILE__ macros.
+_VCPKG_BUILD_PATH_RE = re.compile(r"(?:^|[\\/:])vcpkg[\\/](?:buildtrees|installed|packages)[\\/]", re.IGNORECASE)
+
+
+def is_vcpkg_build_path(value: str) -> bool:
+    """Return True if value contains a vcpkg buildtrees/installed/packages path."""
+    return bool(_VCPKG_BUILD_PATH_RE.search(value))
+
+
 class Converter:
     """Convert jh JSONL output into a gzip-compressed JSONL database."""
 
-    def __init__(self, emit_function_names: bool = True, deduplicate: bool = True):
-        self.emit_function_names = emit_function_names
+    def __init__(self, deduplicate: bool = True):
         self.deduplicate = deduplicate
 
     def parse(
@@ -389,16 +392,17 @@ class Converter:
         library: str,
         version: str,
     ) -> ParseResult:
-        """Parse jh JSONL into entries and tally object/function counts in one pass.
+        """Parse jh JSONL into string entries and tally object/function counts in one pass.
 
-        Within-library dedup is applied to entries if enabled. Object and
-        function counts reflect the raw (pre-dedup) input, matching the
-        behavior of the previous standalone counter.
+        Only ``type == "string"`` rows are emitted (matching ``jh_to_oss.py``);
+        function names are kept as metadata, not synthesized as standalone string
+        entries. Runner-specific vcpkg build paths are skipped. Within-library
+        dedup is applied to entries if enabled. Object and function counts
+        reflect the raw (pre-dedup) input.
         """
         entries: List[dict] = []
         objects: Set[str] = set()
         function_names: Set[str] = set()
-        explicit_function_names: Set[str] = set()
 
         for line in jh_text.splitlines():
             line = line.strip()
@@ -421,19 +425,8 @@ class Converter:
             objects.add(file_path)
             function_names.add(function_name)
 
-            if feat_type == "string":
+            if feat_type == "string" and isinstance(value, str) and not is_vcpkg_build_path(value):
                 entries.append(make_db_entry(value, library, version, file_path, function_name))
-            elif feat_type == "function_name":
-                # Future-proof: a minimal extractor may emit function names explicitly.
-                entries.append(make_db_entry(value, library, version, file_path, value))
-                explicit_function_names.add(value)
-
-        # Stock jh does not emit function_name rows, so derive them from the
-        # function column. Functions without any string/number/api features
-        # will be missed unless the extractor is patched to emit them.
-        if self.emit_function_names:
-            for fn in function_names - explicit_function_names:
-                entries.append(make_db_entry(fn, library, version, None, fn))
 
         if self.deduplicate:
             # Match loader semantics: one metadata object per unique string.
@@ -905,12 +898,6 @@ def write_library_database(
         converter.write(entries, output_path)
         logger.info("%s: wrote %s (%d entries)", metrics.library, output_path, len(entries))
 
-    metrics.num_string_entries = sum(
-        1 for e in entries if e["function_name"] is not None and e["function_name"] != e["string"]
-    )
-    metrics.num_function_name_entries = sum(
-        1 for e in entries if e["function_name"] is not None and e["function_name"] == e["string"]
-    )
     metrics.total_entries = len(entries)
     return metrics
 
@@ -1123,11 +1110,6 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         help="directory containing lancelot source; jh will be built if --jh-path is not given",
     )
     parser.add_argument(
-        "--no-function-names",
-        action="store_true",
-        help="do not emit function-name-as-string entries",
-    )
-    parser.add_argument(
         "--no-deduplicate",
         action="store_true",
         help="emit one JSON object per JSONL row instead of one per unique string",
@@ -1159,7 +1141,6 @@ def main(argv: Optional[List[str]] = None) -> int:
         vcpkg_root=args.vcpkg_root.resolve() if args.vcpkg_root else None,
         jh_path=args.jh_path.resolve() if args.jh_path else None,
         lancelot_dir=args.lancelot_dir.resolve() if args.lancelot_dir else None,
-        emit_function_names=not args.no_function_names,
         deduplicate=not args.no_deduplicate,
         continue_on_error=args.continue_on_error,
     )
@@ -1168,10 +1149,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     vcpkg = Vcpkg(config.vcpkg_root)
     jh = JHExtractor(config.jh_path, config.lancelot_dir)
-    converter = Converter(
-        emit_function_names=config.emit_function_names,
-        deduplicate=config.deduplicate,
-    )
+    converter = Converter(deduplicate=config.deduplicate)
 
     return run_build(config, vcpkg, jh, converter)
 

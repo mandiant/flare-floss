@@ -147,22 +147,36 @@ def test_parse_counts_none_path_counts_as_an_object():
 # ---------------------------------------------------------------------------
 
 
-def test_parse_emits_string_and_synthetic_function_name_entries():
+def test_parse_emits_only_string_entries_not_function_names():
     jh = "\n".join(
         [
             _row("a.c", "foo", "string", "hello"),
             _row("b.c", "bar", "string", "baz"),
+            _row("c.c", "??@046b1d031e8a0e38b8bd3217116cd4f9@", "number", "0x00001234"),
+            _row("d.c", "?dtor$0@?0??fn@ns@@YAXXZ@4HA", "api", "printf"),
+            _row("e.c", "sub_2000c081", "function_name", "sub_2000c081"),
         ]
     )
     result = build_oss_db.Converter().parse(jh, "lib", "1.0")
     strings = {e["string"] for e in result.entries}
-    # Two real strings plus the two synthesized function-name entries.
-    assert strings == {"hello", "baz", "foo", "bar"}
-    # All entries carry the library/version passed in.
+    # Only real string features are emitted; function names are metadata only.
+    assert strings == {"hello", "baz"}
+    assert result.num_objects == 5
+    assert result.num_functions == 5
     for e in result.entries:
         assert e["library_name"] == "lib"
         assert e["library_version"] == "1.0"
         assert e["line_number"] is None
+
+
+def test_parse_preserves_string_literal_matching_function_name():
+    # Legitimate __func__ string literals emitted as type == "string" stay.
+    jh = _row("a.c", "ssl_init", "string", "ssl_init")
+    result = build_oss_db.Converter().parse(jh, "lib", "1.0")
+    assert len(result.entries) == 1
+    assert result.entries[0]["string"] == "ssl_init"
+    assert result.entries[0]["file_path"] == "a.c"
+    assert result.entries[0]["function_name"] == "ssl_init"
 
 
 def test_parse_dedup_collapses_identical_strings_by_default():
@@ -176,7 +190,7 @@ def test_parse_dedup_collapses_identical_strings_by_default():
     assert sum(1 for e in result.entries if e["string"] == "hello") == 1
 
 
-def test_parse_dedup_false_keeps_all_rows():
+def test_parse_dedup_false_keeps_all_string_rows():
     jh = "\n".join(
         [
             _row("a.c", "foo", "string", "hello"),
@@ -185,46 +199,27 @@ def test_parse_dedup_false_keeps_all_rows():
     )
     converter = build_oss_db.Converter(deduplicate=False)
     result = converter.parse(jh, "lib", "1.0")
-    # 2 string rows + 1 synthetic function-name row for "foo"
-    # (synthetic rows are deduped by their function_name, not affected by deduplicate).
-    assert len(result.entries) == 3
+    assert len(result.entries) == 2
     assert sum(1 for e in result.entries if e["string"] == "hello") == 2
 
 
-def test_parse_dedup_false_keeps_all_function_name_rows():
-    # Two distinct function_name rows on different functions, with deduplicate off,
-    # should all be retained (no dedup of the synthetic entries either).
+def test_parse_filters_vcpkg_build_paths_and_keeps_normal_paths():
     jh = "\n".join(
         [
-            _row("a.c", "foo", "string", "hello"),
-            _row("a.c", "bar", "string", "world"),
+            _row("a.c", "fn", "string", r"C:\vcpkg\buildtrees\sail\src\v1.4.0-abc.clean\src\image.cpp"),
+            _row("a.c", "fn", "string", r"C:\Exclusions\vcpkg\buildtrees\openssl\x64-windows-static-rel\err.h"),
+            _row("a.c", "fn", "string", r"\C:\vcpkg\buildtrees\libhv\src\v1.3.4-abc.clean\base\hmain.c"),
+            _row("a.c", "fn", "string", r"xclusions\vcpkg\buildtrees\cryptopp\rijndael_simd.cpp"),
+            _row("a.c", "fn", "string", r"C:\vcpkg\installed\x64-windows-static\include\boost/system/result.hpp"),
+            _row("a.c", "fn", "string", "file://C:/vcpkg/packages/libxml2_x64-windows-static/etc/xml/catalog"),
+            _row("a.c", "fn", "string", "Build type: VCPKG"),
+            _row("a.c", "fn", "string", r"C:\my.cnf"),
+            _row("a.c", "fn", "string", r"C:\Program Files\OpenSSL\bin"),
         ]
     )
-    converter = build_oss_db.Converter(deduplicate=False)
-    result = converter.parse(jh, "lib", "1.0")
-    # 2 string rows + 2 synthetic function-name rows (foo, bar)
-    assert len(result.entries) == 4
-    strings = sorted(e["string"] for e in result.entries)
-    assert strings == ["bar", "foo", "hello", "world"]
-
-
-def test_parse_emit_function_names_false_skips_synthetic_entries():
-    jh = _row("a.c", "foo", "string", "hello")
-    converter = build_oss_db.Converter(emit_function_names=False)
-    result = converter.parse(jh, "lib", "1.0")
-    assert len(result.entries) == 1
-    assert result.entries[0]["string"] == "hello"
-    assert result.num_functions == 1  # counts are still tracked
-
-
-def test_parse_explicit_function_name_row_is_not_duplicated():
-    jh = _row("a.c", "foo", "function_name", "fn_x")
     result = build_oss_db.Converter().parse(jh, "lib", "1.0")
-    # The explicit function_name row should appear once, and "fn_x" should
-    # NOT be re-emitted as a synthetic entry.
-    fn_entries = [e for e in result.entries if e["string"] == "fn_x"]
-    assert len(fn_entries) == 1
-    assert fn_entries[0]["function_name"] == "fn_x"
+    strings = {e["string"] for e in result.entries}
+    assert strings == {"Build type: VCPKG", r"C:\my.cnf", r"C:\Program Files\OpenSSL\bin"}
 
 
 # ---------------------------------------------------------------------------
@@ -463,7 +458,6 @@ def _make_config(output_dir, libraries, *, continue_on_error=False):
         vcpkg_root=None,
         jh_path=None,
         lancelot_dir=None,
-        emit_function_names=True,
         deduplicate=True,
         continue_on_error=continue_on_error,
     )
