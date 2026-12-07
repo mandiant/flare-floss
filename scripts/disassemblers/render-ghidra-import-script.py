@@ -201,7 +201,7 @@ def append_lvar_comment(fva: int, frame_offset: int, comment_text: str) -> None:
 
 def run() -> None:
     """Main entry point for the FLOSS annotation script."""
-    print("Annotating {total_strings} strings from FLOSS for {file_path}")
+    print("Annotating {total_strings} strings from FLOSS for " + decode_string("{file_path_b64}"))
 {main_commands}
 
 
@@ -223,12 +223,12 @@ def render_ghidra_script(result_document: ResultDocument) -> str:
             b64 = base64.b64encode(ds.string.encode("utf-8")).decode("ascii")
             if ds.address_type == AddressType.GLOBAL:
                 main_commands.append(
-                    f'    print(f"FLOSS: string \\"{{decode_string(\\"{b64}\\")}}\\" at global VA 0x{ds.address:x}")'
+                    f'    print("FLOSS: string \\"" + decode_string("{b64}") + "\\" at global VA 0x{ds.address:x}")'
                 )
                 main_commands.append(f'    append_comment(0x{ds.address:x}, "FLOSS: " + decode_string("{b64}"))')
             else:
                 main_commands.append(
-                    f'    print(f"FLOSS: string \\"{{decode_string(\\"{b64}\\")}}\\" decoded at VA 0x{ds.decoded_at:x}")'
+                    f'    print("FLOSS: string \\"" + decode_string("{b64}") + "\\" decoded at VA 0x{ds.decoded_at:x}")'
                 )
                 main_commands.append(f'    append_comment(0x{ds.decoded_at:x}, "FLOSS: " + decode_string("{b64}"))')
     main_commands.append('    print("Imported decoded strings from FLOSS")')
@@ -254,11 +254,11 @@ def render_ghidra_script(result_document: ResultDocument) -> str:
         + len(result_document.strings.stack_strings)
         + len(result_document.strings.tight_strings)
     )
-    file_path = result_document.metadata.file_path
+    file_path_b64 = base64.b64encode(result_document.metadata.file_path.encode("utf-8")).decode("ascii")
 
     script_content = SCRIPT_TEMPLATE.format(
         total_strings=total_strings,
-        file_path=file_path,
+        file_path_b64=file_path_b64,
         main_commands="\n".join(main_commands),
     )
 
