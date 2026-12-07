@@ -357,6 +357,7 @@ def load(sample: Path, analysis: Analysis, functions: List[int], min_length: int
     results = read(sample)
     results.metadata.file_path = f"{sample}\n{results.metadata.file_path}"
     check_set_string_types(results, analysis)
+    drop_disabled_string_types(results)
     if functions:
         filter_functions(results, functions)
     if min_length:
@@ -387,6 +388,26 @@ def check_set_string_types(results: ResultDocument, wanted_analysis: Analysis) -
                 f"{string_type} not in loaded data, use --string-type/--no-string-type to enable/disable type(s)"
             )
         setattr(results.analysis, string_type, getattr(wanted_analysis, string_type))
+
+
+def drop_disabled_string_types(results: ResultDocument) -> None:
+    """remove the strings of every type the document marks as disabled.
+
+    a fresh analysis does not extract a disabled string type at all, so a loaded
+    document must not keep (and re-emit) strings the user excluded.
+    """
+    if not results.analysis.enable_static_strings:
+        results.strings.static_strings = []
+        results.layout = None
+    if not results.analysis.enable_stack_strings:
+        results.strings.stack_strings = []
+    if not results.analysis.enable_tight_strings:
+        results.strings.tight_strings = []
+    if not results.analysis.enable_decoded_strings:
+        results.strings.decoded_strings = []
+    if not results.analysis.enable_language_strings:
+        results.strings.language_strings = []
+        results.strings.language_strings_missed = []
 
 
 def filter_functions(results: ResultDocument, functions: List[int]) -> None:
