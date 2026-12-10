@@ -136,23 +136,23 @@ include = ["floss*"]
 # These dependencies are not used in production environments
 # and should not conflict with other libraries/tooling.
 dev = [
-    "pre-commit==4.6.0",
+    "pre-commit==4.7.0",
     "pyyaml==6.0.1",
-    "pytest==9.1.0",
+    "pytest==9.2.0",
     "pytest-sugar==1.1.1",
     "pytest-instafail==0.5.0",
     "pytest-cov==7.1.0",
     "pycodestyle==2.15.0",
     "black==26.10.1",
     "isort==9.0.1",
-    "mypy==2.3.0",
+    "mypy==2.4.0",
     # type stubs for mypy
     "types-PyYAML==6.0.10",
     "types-tabulate==0.10.0.20260408",
 ]
 build = [
     "pyinstaller==6.22.1",
-    "setuptools==84.0.0",
+    "setuptools==84.1.0",
     "build==1.6.1"
 ]
 

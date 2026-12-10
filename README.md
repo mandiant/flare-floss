@@ -123,6 +123,7 @@ file, see [viewer/README.md](viewer/README.md).
 ## Documentation
 
 - [doc/usage.md](doc/usage.md) — CLI usage: extraction, filtering, rendering, and environment variables
+- [Migrating from FLOSS 3.x](doc/usage.md#migrating-from-floss-3x) — flags, defaults, and JSON output that changed in 4.0
 - [doc/results_document.md](doc/results_document.md) — the versioned JSON results schema
 - [doc/tags.md](doc/tags.md) — the semantic tag system and its tag families
 - [doc/language_specific_strings.md](doc/language_specific_strings.md) — Go and Rust string extraction
