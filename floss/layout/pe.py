@@ -265,6 +265,42 @@ def _get_code_ranges(
     return code_ranges
 
 
+COFF_SYMBOL_SIZE = 18
+
+
+def collect_coff_structures(slice_: Slice, pe: pefile.PE) -> Sequence[Structure]:
+    """
+    Find the COFF symbol table and string table of an unstripped PE file, such as one built by MinGW or Rust.
+
+    The symbol table is an array of fixed size records, stored outside of any section (in the overlay).
+    Symbol names of up to 8 bytes are stored in the record, longer names are stored in the string table,
+    which directly follows the symbol table and starts with its own size, including the size field.
+    """
+    offset = pe.FILE_HEADER.PointerToSymbolTable
+    count = pe.FILE_HEADER.NumberOfSymbols
+    if offset == 0 or count == 0:
+        return []
+
+    size = count * COFF_SYMBOL_SIZE
+    if not slice_.contains_range(offset, size):
+        logger.warning("COFF symbol table at 0x%x with %d symbols is out of range, skipping", offset, count)
+        return []
+
+    structures = [Structure(slice=slice_.slice(offset, size), name="symbol table")]
+
+    string_table_offset = offset + size
+    if slice_.contains_range(string_table_offset, 4):
+        (string_table_size,) = struct.unpack("<I", slice_.slice(string_table_offset, 4).data)
+        # the size includes the 4 byte size field itself, and may be bogus, so stay within the file.
+        string_table_size = min(string_table_size, slice_.range.length - string_table_offset)
+        if string_table_size > 4:
+            structures.append(
+                Structure(slice=slice_.slice(string_table_offset, string_table_size), name="string table")
+            )
+
+    return structures
+
+
 def collect_pe_structures(slice_: Slice, pe: pefile.PE) -> Sequence[Structure]:
     structures = []
 
@@ -395,6 +431,8 @@ def collect_pe_structures(slice_: Slice, pe: pefile.PE) -> Sequence[Structure]:
 
         if rich_sig_offset != -1 and rich_start != -1:
             structures.append(Structure(slice=slice_.slice(rich_start, rich_end - rich_start), name="rich header"))
+
+    structures.extend(collect_coff_structures(slice_, pe))
 
     return structures
 
