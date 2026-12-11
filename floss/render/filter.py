@@ -27,21 +27,62 @@ from typing import Set, List, Tuple, Optional, Sequence
 
 from floss.results import ResultLayout, ResultString
 from floss.tags.oss import DEFAULT_FILENAMES
-from floss.tags.filter import TagRules
+from floss.tags.filter import LIBRARY_TAGS, TagRules
 
 # noisy tags that the --interesting shortcut excludes
 NOISY_TAGS: Set[str] = {"#common", "#duplicate", "#code", "#reloc", "#code-junk"}
 
 
-def is_interesting(tags: Sequence[str], tag_rules: TagRules) -> bool:
+# structures that hold linker and loader metadata. API names in them are imports or symbols,
+# so they say nothing about whether the sample resolves the API at runtime.
+METADATA_STRUCTURES: Set[str] = {"import-table", "symbol-table", "string-table"}
+
+# PE section names longer than 8 bytes are stored in the COFF string table and shown as "/<offset>".
+# MinGW and Rust builds do this for their DWARF debug sections.
+PE_LONG_SECTION_NAME = re.compile(r"/\d+")
+
+
+def is_debug_section(section: str) -> bool:
+    """true when ``section`` holds debug information, such as DWARF, instead of program data."""
+    return section.startswith(".debug") or PE_LONG_SECTION_NAME.fullmatch(section) is not None
+
+
+def is_dynamic_api_name(tags: Sequence[str], structure: str, section: str) -> bool:
+    """true when a #winapi string may be an API name that the sample resolves at runtime.
+
+    Windows API names are #common because most programs import them, but the same name
+    stored in a data section (e.g. for GetProcAddress) is a useful signal. That does not hold
+    for names that merely describe the binary or that come with a library:
+
+      - import, symbol and string tables (including the COFF tables of unstripped PE files)
+      - debug sections, which name every function that is declared or called
+      - strings of the MSVC CRT or an open source library, e.g. ``MessageBoxA`` in the CRT
+        function that shows a runtime error
+    """
+    return (
+        "#winapi" in tags
+        and normalize_structure(structure) not in METADATA_STRUCTURES
+        and not is_debug_section(section)
+        and not any(tag in LIBRARY_TAGS for tag in tags)
+    )
+
+
+def is_interesting(tags: Sequence[str], tag_rules: TagRules, structure: str = "", section: str = "") -> bool:
     """
     Determine if a string is considered 'interesting' for human analysis.
     Uses Option A (Strict): Drops all strings containing a noisy tag,
     UNLESS the string has an active 'highlight' tag (e.g., #capa rules).
+
+    Exception: #common is not considered noisy for a #winapi string that may be an API name
+    resolved at runtime, see ``is_dynamic_api_name``. ``structure`` and ``section`` are the
+    structure and the section that contain the string, when known.
     """
     if any(tag_rules.get(tag) == "highlight" for tag in tags):
         return True
-    return not any(tag in NOISY_TAGS for tag in tags)
+    noisy = NOISY_TAGS
+    if is_dynamic_api_name(tags, structure, section):
+        noisy = NOISY_TAGS - {"#common"}
+    return not any(tag in noisy for tag in tags)
 
 
 # tag families, one per tag-source directory under floss/tags/data. a meta tag
@@ -170,7 +211,8 @@ class LayoutFilter:
         include_tags: keep strings with any matching tag.
         exclude_tags: drop strings with any matching tag.
         interesting: drop any string carrying a noisy tag, even when it also has
-            a non-noisy tag (e.g. #winapi #common is dropped).
+            a non-noisy tag (e.g. #msvc #common is dropped). #winapi #common strings
+            are kept when they may be API names resolved at runtime.
         queries: regex patterns ORed against string content.
         max_strings: cap emitted strings per top-level section to the top N by
             relevance.
@@ -232,7 +274,7 @@ class LayoutFilter:
             return False
         if self.exclude_tags and any(tag_matches(t, s.tags) for t in self.exclude_tags):
             return False
-        if self.interesting and not is_interesting(s.tags, self.tag_rules):
+        if self.interesting and not is_interesting(s.tags, self.tag_rules, s.structure, section):
             return False
 
         if self.queries and not any(pattern.search(s.string) for pattern in self.queries):
