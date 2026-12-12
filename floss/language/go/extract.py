@@ -252,7 +252,9 @@ def find_string_blob_range(pe: pefile.PE, struct_strings: List[StructString]) ->
     assert next_null != -1
 
     prev_null = section_data.rfind(b"\x00\x00\x00\x00", 0, instance_offset)
-    assert prev_null != -1
+    if prev_null == -1:
+        # the blob can open its section, as with Go 1.27, so nothing precedes it
+        prev_null = 0
 
     section_start = image_base + section.VirtualAddress
     blob_start, blob_end = (section_start + prev_null, section_start + next_null)
