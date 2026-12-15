@@ -34,9 +34,10 @@ def make_pe(section_data):
 
 
 @pytest.mark.parametrize("prefix", [b"", b"header\x00\x00\x00\x00"], ids=["section-start", "after-nulls"])
-def test_string_blob_range(prefix):
+@pytest.mark.parametrize("suffix", [b"", b"\x00\x00\x00\x00"], ids=["section-end", "before-nulls"])
+def test_string_blob_range(prefix, suffix):
     words = [b"a", b"bb", b"ccc", b"dddd", b"eeeee"]
-    data = prefix + b"".join(words) + b"\x00\x00\x00\x00"
+    data = prefix + b"".join(words) + suffix
 
     offset = len(prefix)
     struct_strings = []
