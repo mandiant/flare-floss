@@ -249,10 +249,14 @@ def find_string_blob_range(pe: pefile.PE, struct_strings: List[StructString]) ->
     #
     # see: https://github.com/Arker123/flare-floss/pull/3#issuecomment-1623354852
     next_null = section_data.find(b"\x00\x00\x00\x00", instance_offset)
-    assert next_null != -1
+    if next_null == -1:
+        # or run up to the end of its section
+        next_null = len(section_data)
 
     prev_null = section_data.rfind(b"\x00\x00\x00\x00", 0, instance_offset)
-    assert prev_null != -1
+    if prev_null == -1:
+        # the blob can open its section, as with Go 1.27, so nothing precedes it
+        prev_null = 0
 
     section_start = image_base + section.VirtualAddress
     blob_start, blob_end = (section_start + prev_null, section_start + next_null)
