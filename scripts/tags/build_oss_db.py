@@ -26,10 +26,10 @@ It is intentionally modular so the underlying extractor (jh today) can be
 swapped for a more minimal tool later without rewriting the orchestration.
 
 Within a single library, the same string collapses to one entry (when
-``--no-deduplicate`` is not passed). After the merge, the strings of each
-database's reviewed deny list (``floss/tags/data/deny/<database>.txt``) are
-removed from that database; this covers the extra databases, such as the
-MSVC CRT, too.
+``--no-deduplicate`` is not passed). After the merge, the script removes the
+strings of each database's reviewed deny list
+(``floss/tags/data/deny/<database>.txt``) from that database, also from the
+extra databases such as the MSVC CRT.
 
 A string that two or more databases still hold cannot tell the libraries
 apart. The script logs a warning for each database that has such strings, but
@@ -51,9 +51,8 @@ import logging
 import pathlib
 import argparse
 import subprocess
-from typing import Set, Dict, List, Tuple, Callable, Optional, Sequence
-from collections import Counter
-from dataclasses import field, dataclass
+from typing import Set, Dict, List, Tuple, Callable, Optional
+from dataclasses import dataclass
 
 from floss.tags import data_root
 
@@ -687,7 +686,9 @@ def escape_deny_string(string: str) -> str:
 
 
 def load_deny_lists(deny_dir: pathlib.Path) -> Dict[str, Set[str]]:
-    """Read the deny list of each database: ``<deny_dir>/<database>.txt``. A missing directory has none.
+    """Read the deny lists in ``deny_dir``, one ``<database>.txt`` for each database.
+
+    A missing directory has no deny lists.
 
     Raises:
         BuildError: if a deny list cannot be parsed.
@@ -1089,18 +1090,28 @@ def _database_name(path: pathlib.Path) -> str:
     return path.stem
 
 
-def run_add_shared(config: BuildConfig) -> int:
-    """Add the strings that two or more databases hold, after the deny lists, to the deny lists. Changes no database.
+def get_database_paths(config: BuildConfig) -> Dict[str, pathlib.Path]:
+    """Find the existing databases in the output directory and the extra databases, by name.
 
     Raises:
-        BuildError: if a deny list cannot be parsed or has no database.
+        BuildError: if two databases have the same name.
     """
     paths = {_database_name(path): path for path in sorted(config.output_dir.glob("*.jsonl.gz"))}
     for path in config.extra_databases:
-        if _database_name(path) in paths:
-            raise BuildError(f"two databases have the name {_database_name(path)}")
-        paths[_database_name(path)] = path
-    databases = {name: load_existing_entries(path) for name, path in paths.items()}
+        name = _database_name(path)
+        if name in paths:
+            raise BuildError(f"two databases have the name {name}")
+        paths[name] = path
+    return paths
+
+
+def run_add_shared(config: BuildConfig) -> int:
+    """Add to each deny list the strings that its database still shares with other databases. Changes no database.
+
+    Raises:
+        BuildError: if a deny list cannot be parsed or has no database, or if two databases have the same name.
+    """
+    databases = {name: load_existing_entries(path) for name, path in get_database_paths(config).items()}
     filtered = filter_databases(databases, load_deny_lists(config.deny_dir))
     config.deny_dir.mkdir(parents=True, exist_ok=True)
     for name, strings in sorted(find_shared_strings(filtered.databases).items()):
@@ -1112,7 +1123,7 @@ def run_add_shared(config: BuildConfig) -> int:
 
 
 def run_filter(config: BuildConfig, converter: Converter) -> int:
-    """Apply the filters to the existing databases, without a build."""
+    """Apply the deny lists to the existing databases without a build."""
     config.output_dir.mkdir(parents=True, exist_ok=True)
     write_databases(config, converter, [], {})
     return 0
@@ -1129,17 +1140,17 @@ def write_databases(
     Raises:
         BuildError: if a deny list cannot be parsed or has no database, or if two databases have the same name.
     """
-    # Discover all existing .jsonl.gz databases in the output directory. These
-    # include libraries we are rebuilding (whose fresh entries will be merged
-    # in) and libraries we are leaving alone.
-    existing_files = sorted(config.output_dir.glob("*.jsonl.gz"))
+    # Discover all existing databases: the .jsonl.gz files in the output
+    # directory and the extra databases (such as the MSVC CRT). These include
+    # libraries we are rebuilding (whose fresh entries will be merged in) and
+    # databases we are leaving alone, to which the deny lists apply too.
+    paths = get_database_paths(config)
 
     # Snapshot pre-merge contents for rebuilt libraries so we can emit a
     # human-readable text diff after writing (gzipped JSONL is opaque in PRs).
     existing_by_lib: Dict[str, List[dict]] = {}
     merged: Dict[str, List[dict]] = {}
-    for path in existing_files:
-        lib = _database_name(path)
+    for lib, path in paths.items():
         existing = load_existing_entries(path)
         existing_by_lib[lib] = existing
         if lib in per_library_new:
@@ -1151,17 +1162,6 @@ def write_databases(
     for lib, new_entries in per_library_new.items():
         if lib not in merged:
             merged[lib] = list(new_entries)
-
-    # The extra databases (such as the MSVC CRT) are not built here, but the
-    # filters cover them too.
-    extra_paths: Dict[str, pathlib.Path] = {}
-    for path in config.extra_databases:
-        name = _database_name(path)
-        if name in merged or name in extra_paths:
-            raise BuildError(f"two databases have the name {name}")
-        extra_paths[name] = path
-        existing_by_lib[name] = load_existing_entries(path)
-        merged[name] = existing_by_lib[name]
 
     filtered = filter_databases(merged, load_deny_lists(config.deny_dir))
     for name, count in sorted(filtered.num_denied.items()):
@@ -1179,7 +1179,7 @@ def write_databases(
         library_diffs.append(diff_library_entries(metric.library, old_entries, entries))
         write_library_database(metric, entries, config.output_dir, converter, existing_entries=old_entries)
 
-    # A database that was not rebuilt changes when the filters remove strings from it.
+    # A database that was not rebuilt changes only when its deny list removes strings from it.
     built = {metric.library for metric in metrics}
     for name in sorted(set(merged) - built):
         entries = filtered.databases[name]
@@ -1187,8 +1187,7 @@ def write_databases(
         if serialize_entries(entries) == serialize_entries(old_entries):
             continue
         library_diffs.append(diff_library_entries(name, old_entries, entries))
-        path = extra_paths.get(name, config.output_dir / f"{name}.jsonl.gz")
-        write_database(name, entries, path, converter, old_entries)
+        write_database(name, entries, paths[name], converter, old_entries)
 
     summary = {
         "triplet": config.triplet,
@@ -1364,20 +1363,19 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         help="directory of the deny lists, one <database>.txt per database",
     )
     parser.add_argument(
-        "--extra-database",
+        "--extra-databases",
         type=pathlib.Path,
-        action="append",
-        dest="extra_databases",
-        default=None,
-        help="database outside --output-dir that the filters also cover (repeat for more); "
-        "default: the MSVC CRT database",
+        nargs="*",
+        default=[str(data_root() / "crt" / "msvc_v143.jsonl.gz")],
+        help="databases outside --output-dir that the deny lists also apply to",
     )
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
         "--filter-only",
         action="store_true",
         help="build nothing; apply the deny lists to the existing databases",
     )
-    parser.add_argument(
+    mode.add_argument(
         "--add-shared",
         action="store_true",
         help="build nothing; add the strings that two or more databases hold to the deny lists, for review",
@@ -1415,9 +1413,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         jh_path=args.jh_path.resolve() if args.jh_path else None,
         lancelot_dir=args.lancelot_dir.resolve() if args.lancelot_dir else None,
         deny_dir=args.deny_dir.resolve(),
-        extra_databases=tuple(
-            p.resolve() for p in (args.extra_databases or [data_root() / "crt" / "msvc_v143.jsonl.gz"])
-        ),
+        extra_databases=tuple(pathlib.Path(p).resolve() for p in args.extra_databases),
         deduplicate=not args.no_deduplicate,
         continue_on_error=args.continue_on_error,
     )
