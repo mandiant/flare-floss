@@ -108,7 +108,6 @@ entries are combined with the existing entries (new entries win on
 string collisions, which is the right behavior when the library version
 changes).
 
-
 ## Deny lists
 
 A library tag is useful only when its strings are specific to the library. Each database can have a
