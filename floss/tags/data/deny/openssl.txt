@@ -1,0 +1,1435 @@
+# Strings of openssl.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# common words and generic phrases
+    certificate\n
+ (Empty)
+ (Negative)
+ (default)
+ (waiting)
+ Frame:\x20
+ Packet\n
+ critical
+ proxy=
+ using TLS
+(NONE)
+(unknown level)
+, reason=
+, value=
+,name:
+,value:
+-fips
+-info
+-rounds
+-size
+.conf
+.include
+01 (default)
+14 (default)
+: inherit\n
+<EMPTY>
+<EMPTY>\n
+<NULL>
+<null>
+<undef>
+ABSENT
+ALERT
+BOOL
+CIPHERS
+Certificate verification
+Cofactor:\x20
+Corrupt
+Critical
+DIGESTS
+Enter\x20
+Excluded
+Expecting:\x20
+Extensions:\n
+FIFTH\x20
+FIRST\x20
+FOURTH\x20
+Fail
+Failure for:\n
+Field Type: %s\n
+Granted.
+Hash Algorithm:\x20
+Hash Algorithm: %s\n
+Iteration count
+Key size
+MASK:
+Message data:\n
+Minimum
+NULL\n
+No extensions\n
+Non Critical
+Nonce:\x20
+Not included.\n
+Order:\x20
+Pass
+Permitted
+Polynomial:
+Prime:
+Public Key
+RSA key
+Random:\n
+Reasons
+Received
+Request Extensions
+Response Extensions
+SECOND\x20
+STRENGTH
+Salt size
+Seed:
+Sent
+Serial number:\x20
+Session-ID:
+Status description:\x20
+Status info:\n
+Status:\x20
+THIRD\x20
+Time stamp:\x20
+Undefined
+VISIBLE
+abspath
+accuracy
+activate
+adding
+alias
+application_code
+attempted
+authority
+automatic
+bits
+blocksize
+boundary
+buildinfo
+by application
+candidate
+cert from
+cert subject
+certs
+cipher
+client in
+client_version
+closing session
+collect_data
+common_fields
+compressed
+connection_closed
+connection_id
+connection_started
+connectivity
+constant
+counter
+create_socket
+cur_state
+custom
+data-structure
+data-type
+digests
+draining
+dynamic
+encap
+engine
+engines
+entropy
+expect
+explicit
+feedback
+find
+fingerprint
+flushing
+frame_type
+frames
+fullname
+granted
+header name
+header value
+hybrid
+infinite
+inherit
+initialize
+interval
+issuer
+iteration
+key update
+keylen
+label
+line\x20
+locksize
+mask
+max-size
+microsecs
+millisecs
+missing
+modulus:
+once
+order
+ordering
+os-specific
+owner
+padding
+padding=
+pass
+pass phrase
+policy
+potential
+prefix
+primes
+process_id
+processing
+properties
+provider
+providers
+quic
+random_bytes
+raw-bytes
+read body
+read done
+read header
+reason
+reasons
+recovery
+resumption
+salt
+secret
+section:
+seed:
+serial
+shared_secret
+speed
+ssl_client
+ssl_server
+state_machine
+structure
+text:
+unknown state
+unknown status
+unknown value
+unspecified
+unspecified\n
+with
+without
+wrong_type
+
+# short tokens and byte fragments
+\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20
+ ==\x20
+------------------\n
+00:00:00
+0123456789.
+23:59:59
+666666666666666666666666666666666666666666666666\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+7777777777777777
+8192
+@SAT
+@SATH
+@SAVAW
+@SUATAV
+@SUATAVH
+@SUAUAVAW
+@SUVWATAUAVAW
+@SUVWATAVAW
+@SUVWAU
+@SUVWAUAV
+@SUVWAVAW
+@SUWAU
+@SUWAUH
+@SUWAW
+@SVATAU
+@SVAW
+@SVAWH
+@SVW
+@SVWATAW
+@SVWATAWH
+@SVWAV
+@SWAV
+@UATAW
+@UATAWH
+@UAV
+@USVWAUAVH
+@UVWATAVAW
+@VAV
+@VWAUAV
+A:\x20\x20\x20
+ATAU
+ATAUH
+B:\x20\x20\x20
+CMP\x20
+CONNE
+CRIT
+DELET
+DER:
+EMERG
+G:\x20\x20\x20
+J:\x20\x20\x20
+NID=0x
+NOTE
+OPTIO
+P:\x20\x20\x20
+PKEY
+Q:\x20\x20\x20
+RAND
+RSA\x20
+SEED:
+TEXT
+TSA:\x20
+Type=
+UNDEF
+UNKWN
+Xa\t\x20
+^^^\x20
+a\nc\ng\no\nu\n{\n
+abel
+aead
+anes
+cast
+cret
+dcid
+dh_g
+dh_p
+enerate
+ength
+equest
+equests
+ersion
+erslen
+erties
+eylen
+genp
+ggen
+gine
+hex:
+hreads
+i=%d
+igest
+ignature
+ipher
+ixed
+jjjjjjjjjjjjjjjj
+oaep
+oeap
+p`\n\x20
+pkix
+priv:
+pub:
+pub:\x20
+r:\x20\x20\x20
+roperties
+ropy
+roup
+s:\x20\x20\x20
+scid
+secs
+t!~ x!~ |!~\x20
+tBX xBX |BX\x20
+tb#\x20
+tp( xp( |p(\x20
+ture
+utlen
+vgen
+vlen
+x!~ |!~\x20
+x931
+x@\r |@\r\x20
+x`\t |`\t\x20
+| w\x20
+|!~\x20
+
+# format strings with little literal text
+\n%*s\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20
+\n%*s%s
+\n%12s%s
+   %16s :\x20
+  (%16p):\x20
+ %s matches %s: %s
+ %s%ju (%s0x%jx)
+ %s%lu (%s0x%lx)\n
+ env:%s
+%*s\x20\x20
+%*s\x20\x20\x20\x20
+%*s\x20\x20\x20\x20\x20\x20
+%*s      %s%s%s%s\n
+%*s%04x -\x20
+%*s%s OF %s {\n
+%*s%s-
+%*s%s:\n
+%*s%s:\n%*s
+%*s<%s>\n
+%*s}\n
+%-18s
+%.14s.%03dZ
+%019llu
+%02X%02X
+%02lld:%02lld:%02lld
+%02x%c
+%03x\x20
+%04d%02d%02d%02d%02d%02dZ
+%04lld
+%12s
+%12s(none)\n
+%16s
+%20s
+%4d-%02d-%02d %02d:%02d:%02d%.*s%s
+%4d-%02d-%02d %02d:%02d:%02d%s
+%4d-%02d-%02d %02d:%02d:%02d.%.*sZ
+%4d-%02d-%02d %02d:%02d:%02dZ
+%jd\n
+%ju\n
+%ld\n
+%ld (%s)\n
+%lu items\n
+%lu. %s\n
+%lu. %s, type %lu\n
+%s %2d %02d:%02d:%02d %d GMT
+%s %2d %02d:%02d:%02d %d%s
+%s %2d %02d:%02d:%02d%.*s %d%s
+%s %2d %02d:%02d:%02d.%.*s %d GMT
+%s %s%lu (%s0x%lx)\n
+%s (%d)\n
+%s (%s)
+%s (0x%02X)\n
+%s (0x%04x)\n
+%s (len=%d):\x20
+%s 0\n
+%s%02X
+%s%c%08lx.%s%d
+%s%c%c
+%s%s%s%llu (%s0x%llx)\n
+%s%s%s%s\n
+%s%s0\n
+%s, Length=%d\n
+%s------%s%s
+%s------%s--%s%s
+%s: (%d bit)\n
+%s::%s
+%s=0x%x (%s)\n
+%x%s
+------%s%s
+.%06ld
+.%lu
+/%d\n
+:\n%s
+:%s\n
+:%s:%d:%s\n
+Certificate %d\n
+Char=%c
+Filename=%s
+GROUP: %s\n
+IP:%s/%s
+Ordering: %s\n
+TYPE=%s
+Type=%s
+Verify error: %s
+Verify error:%s
+Version: %d\n
+[%s] %s=%s\n
+[[%s]]\n
+\\%02X
+\\U%04lX
+\\W%08lX
+code=%s
+code=%s, reason=%s
+cons:\x20
+content=%s
+counter: %d\n
+critical,
+digest %s != %s
+digest=%s
+engine:%s
+expected = %s, actual = %s
+expected: %d retrieved: %d
+expected=%s
+expected=%s, actual=%s
+field=%s, value=%s
+filename(%s)
+group=%s name=%s
+h: %d\n
+id=%s
+input=%s
+is %zu, should be at least %zu
+lib(%lu)
+max: %u
+min: %u
+missing %s
+module=%s
+name=%s
+no %s
+operation: %d
+reason=%s
+received %s
+received %s%s
+scheme=%s
+section=%s
+sending %s
+str=%s
+symname(%s)
+type: %s
+unknown\n%*s
+v1 (0x0)
+value = %jd
+value=%s
+while %s
+{0x%02X, 0x%02X} %s\n
+
+# protocol keywords, header names, host names and URL parts
+ filename="%s"%s
+ name="%s"%s
+%s HTTP/1.0\r\n
+:/?#
+CONNECT %s:%s HTTP/1.0\r\n
+CONNECT [%s]:%s HTTP/1.0\r\n
+Content-Disposition: attachment;
+Content-Length: %ld\r\n
+Content-Transfer-Encoding: base64%s
+Content-Transfer-Encoding: base64%s%s
+Content-Type: %smime;
+Content-Type: %ssignature;
+Content-Type: multipart/signed;
+Content-Type: text/plain\r\n\r\n
+DTLSv1
+GET\x20
+HEAD\x20
+IPv4
+IPv6
+MIME-Version: 1.0%s
+POST\x20
+PUT\x20
+Pragma
+Proxy-Authorization: Basic %s\r\n
+QUICv1
+application/pkcs7-
+application/pkcs7-mime
+application/pkcs7-signature
+application/pkixcmp
+application/x-pkcs7-
+application/x-pkcs7-mime
+application/x-pkcs7-signature
+http://%s
+micalg
+multipart/signed
+no-cache
+signed-data
+signed-receipt
+smime.p7m
+smime.p7z
+text/
+
+# names that a standard defines: algorithms, OIDs, ASN.1 and TLS labels, PEM lines, SQL keywords
+1.2.840.10045.2.1
+1.2.840.113549.1.1.10
+AES-128-CTR
+AES-128-ECB
+AES-128-GCM
+AES-128-WRAP
+AES-192-CTR
+AES-192-ECB
+AES-192-WRAP
+AES-256-CTR
+AES-256-ECB
+AES-256-GCM
+AES-256-WRAP
+AES128
+AES192
+AES256
+AESCCM(128)
+AESCCM(256)
+AESCCM8(128)
+AESCCM8(256)
+ARIA-128-CBC
+ARIA-192-CBC
+ARIA-256-CBC
+ARIA128
+ARIA192
+ARIA256
+ARIAGCM(128)
+ARIAGCM(256)
+ASN1 OID
+ASN1:
+BF-CBC
+BMPSTRING
+CAMELLIA-128-CBC
+CAMELLIA-192-CBC
+CAMELLIA-256-CBC
+CAMELLIA128
+CAMELLIA192
+CAMELLIA256
+CAST
+CAST5-CBC
+CERTIFICATE
+CERTIFICATE REQUEST
+CHACHA20-POLY1305
+CLIENT_EARLY_TRAFFIC_SECRET
+CLIENT_HANDSHAKE_TRAFFIC_SECRET
+CLIENT_RANDOM
+CLIENT_TRAFFIC_SECRET_0
+CLIENT_TRAFFIC_SECRET_N
+CMAC
+CRL entry extensions
+CRL extensions
+CRLissuer
+CTR-DRBG
+CertificateList
+ChaCha20
+DEK-Info:
+DEK-Info: %s,
+DES-EDE
+DES-EDE-ECB
+DES-EDE3-ECB
+DES3
+DESX
+DESX-CBC
+DH PARAMETERS
+DH PRIVATE KEY
+DHEPSK
+DSA PARAMETERS
+DSA PRIVATE KEY
+DSA PUBLIC KEY
+EC PARAMETERS
+EC PRIVATE KEY
+ECDH
+ECDHE-ECDSA-AES128-GCM-SHA256
+ECDHE-ECDSA-AES256-GCM-SHA384
+ECDHEPSK
+ED25519
+ED25519 PRIVATE KEY
+ED448
+ED448 PRIVATE KEY
+ENCRYPTED
+ENCRYPTED PRIVATE KEY
+EXPORTER_SECRET
+Ed25519
+Ed25519ctx
+Ed25519ph
+Ed448
+Ed448ph
+EncryptedPrivateKeyInfo
+GOST
+GOST18
+GOST2012
+GOST89
+GOST94
+HKDF
+HPKE
+IDEA
+IDEA-CBC
+IEEE
+Inhibit Policy Mapping
+JSON-SEQ
+KMAC128
+KMAC256
+KUZNYECHIK
+MAGMA
+MD5-SHA1
+MDC2
+MIC-CLEAR
+MIC-ONLY
+NEW CERTIFICATE REQUEST
+NIST CURVE
+Not After:\x20
+Not Before:\x20
+PARAMETERS
+PBKDF1
+PBKDF2
+PKCS #7 SIGNED DATA
+PKCS7
+PKIStatus
+POLY1305
+PRIVATE KEY
+PUBLIC KEY
+PrivateKeyInfo
+Proc-Type:
+Proc-Type: 4,%s\n
+RC2-40-CBC
+RC2-64-CBC
+RC2-CBC
+RSA PRIVATE KEY
+RSA PUBLIC KEY
+RSA-PSS PRIVATE KEY
+RSA-PSS PUBLIC KEY
+RSA-SHA1
+RSAPSK
+RSASSA-PSS
+Require Explicit Policy
+Revoked Certificates:\n
+SCRYPT
+SEED
+SEED(128)
+SEED-CBC
+SHA2-224
+SHA2-256
+SHA2-384
+SHA2-512
+SHAKE-128
+SHAKE-256
+SIPHASH
+SM4-CBC
+SubjectPublicKeyInfo
+TRUSTED CERTIFICATE
+UTF8String
+VISIBLESTRING
+X25519
+X448
+X509 CERTIFICATE
+X509 CRL
+X509v3 extensions
+ack_delay_exponent
+active_connection_id_limit
+aes128-wrap
+aes192-wrap
+aes256-wrap
+aria128
+aria192
+aria256
+authorityKeyIdentifier
+camellia128
+camellia192
+camellia256
+certs-only
+cofactor
+compressed-data
+desx
+dirName
+disable_active_migration
+enveloped-data
+idea
+initial_max_data
+initial_max_stream_data_bidi_local
+initial_max_stream_data_bidi_remote
+initial_max_stream_data_uni
+initial_max_streams_bidi
+initial_max_streams_uni
+initial_source_connection_id
+max_ack_delay
+max_idle_timeout
+max_udp_payload_size
+named_curve
+original_destination_connection_id
+original_source_connection_id
+otherName
+packet_lost
+packet_number
+packet_received
+packet_sent
+packet_type
+pathlen
+permitted
+pkcs1
+pkcs5
+point-format
+policyIdentifier
+preferred_addr
+prime-field
+psk_identity
+psk_identity_hint
+qlog_format
+qlog_version
+quic iv
+rc2-128
+rc2-40
+rc2-64
+recovery:packet_lost
+relativename
+request_context
+request_extensions
+requireExplicitPolicy
+retry_source_connection_id
+ripemd
+rsa_exponent
+rsa_modulus
+rsassaPss
+secp112r1
+server_verify_data
+server_version
+session_id
+sha-256
+sha-384
+sha-512
+shake-128
+shake-256
+stateless_reset_token
+status_request
+subject
+x25519
+x448
+
+# operating system names: Windows API, DLLs, environment variables, libc functions
+Module32First
+Module32Next
+\\cert.pem
+\\certs
+\\private
+conin$
+getsockopt
+setsockopt
+
+# error messages that many programs use
+Error code= 0x
+Error in encoding\n
+Invalid public key
+Syntax error in '%s'
+Time is not available.
+Unknown frame type received
+Unsupported extension.
+Verify failure\n
+cannot allocate required memory
+cert has expired
+cert is not yet valid
+decode error
+empty password
+error response
+error response content
+failed waiting for data
+invalid operation: %d
+not yet valid
+out of bounds\n
+timed out
+
+# other generic strings
+3.0.7
+3.6.4
+ata-structure
+file_open
+file_read
+generate_key
+genkey
+get_name
+group_id
+mem_write
+module_init
+new_dir
+parse_hex
+parse_name
+parse_number
+parse_oct
+parse_string
+
+# also in apr
+CreateToolhelp32Snapshot
+
+# also in avro-c
+@UVWATAVAWH
+
+# also in boost-json
+\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n
+@USVWAVAWH
+
+# also in boost-test
+ with\x20
+module
+random
+
+# also in cello
+Start
+Stream
+
+# also in cryptopp
+DES-EDE3
+MGF1
+SHA-1
+SHA-224
+SHA-256
+
+# also in curl
+ GMT
+%04d%02d%02d%02d%02d%02d
+(none)
+HTTP/
+Proxy-Connection: Keep-Alive\r\n
+QUIC
+Signature
+closing
+has expired
+protocol
+xn--
+
+# also in czmq
+LOAD
+organization
+server
+
+# also in duktape
+internal error
+
+# also in json-c
+move
+
+# also in libarchive
+0000000000000000
+3.6.3
+@SUVWAUH
+@UAVH
+block-size
+digest
+
+# also in libbson
+ (%s)
+iter
+
+# also in libcoap
+nonce
+
+# also in libevent
+%s: out of memory
+@SAVAWH
+
+# also in libgit2
+: %s\n
+HTTP_PROXY
+builtin
+delta
+host=
+operation
+reference
+remote
+transport
+update
+
+# also in libhv
+TRACE
+content-type
+
+# also in libimobiledevice
+hash
+
+# also in liblzma
+@VWAV
+
+# also in libmysql
+.cnf
+ffdhe2048
+fips
+includedir
+uncompressed
+
+# also in libpcap
+65535
+\\ws2_32
+\\wship6
+freeaddrinfo
+getnameinfo
+
+# also in libsndfile
+\n\x20\x20\x20\x20\x20\x20
+@SAW
+@SUVWAV
+
+# also in libsodium
+SigEd25519 no Ed25519 collisions
+
+# also in libsrt
+init
+
+# also in libuv
+conout$
+
+# also in libxml2
+EMPTY
+SEQUENCE
+language
+name=
+token
+
+# also in mbedtls
+%s%s\n
+3.6.5
+DTLSv1.2
+RIPEMD160
+TLSv1.0
+client finished
+cookie
+extended master secret
+key expansion
+master secret
+server finished
+ticket
+
+# also in mongoose
+%08lx
+%d.%d.%d.%d%n
+https:
+
+# also in msvc_v143
+props
+
+# also in nng
+@SUH
+@SWAVH
+
+# also in poco
+critical
+
+# also in raylib
+generator
+strength
+unknown code
+
+# also in sdl2
+@SUVWAUAVH
+desc
+
+# also in sqlite3
+always
+excluded
+file:
+generated
+
+# also in tomcrypt
+blowfish
+rmd160
+seed
+
+# also in wolfssl
+\n            Not After :\x20
+\n%*s
+            Not Before:\x20
+        Validity\n
+    Data:\n
+%*s%.*s
+%*s%s
+%02X:
+%02d%02d%02d%02d%02d%02dZ
+%02x%s
+%s%02x
+%s:\n
+(UNKNOWN)
+-----\n
+-----END\x20
+<INVALID>
+AEAD
+AES(128)
+AES(256)
+AES-128-CBC
+AES-192-CBC
+AES-256-CBC
+AESGCM(128)
+AESGCM(256)
+Bad time value
+CHACHA20/POLY1305(256)
+Certificate
+Certificate Request:\n
+Certificate Revocation List (CRL):\n
+Certificate:\n
+DES-CBC
+DES-EDE3-CBC
+ECDHE
+Exponent:
+Modulus:
+NIST CURVE: %s\n
+No Revoked Certificates.\n
+Private-Key
+Public-Key
+Public-Key: (%d bit)\n
+RSA-PSS
+SHAKE128
+SHAKE256
+SSL_CERT_DIR
+SSL_CERT_FILE
+SSLv3
+TLSv1
+aes192
+application/ocsp-request
+des-ede3-ecb
+des3
+keyid
+not available
+priv
+
+# also in avro-c, libxml2
+fixed
+
+# also in boost-serialization, mbedtls
+signature
+
+# also in boost-test, libgit2
+ and\x20
+
+# also in boost-test, libmysql
+ for\x20
+
+# also in cryptopp, wolfssl
+ECDSA
+
+# also in curl, libgit2
+%s - %s
+HTTPS_PROXY
+NO_PROXY
+http_proxy
+https_proxy
+localhost/
+no_proxy
+
+# also in curl, libhv
+text/plain
+
+# also in curl, libsndfile
+@VWAUAVH
+
+# also in curl, nng
+HTTP/1.
+
+# also in czmq, libgit2
+email
+
+# also in czmq, wolfssl
+%*s%s\n
+
+# also in libarchive, libgit2
+Content-Type: %s\r\n
+closed
+
+# also in libarchive, libxml2
+UTF8
+encoding
+
+# also in libarchive, msvc_v143
+flags
+
+# also in libarchive, tomcrypt
+sha256
+
+# also in libarchive, wolfssl
+HMAC
+aes128
+aes256
+
+# also in libevent, libpcap
+getaddrinfo
+
+# also in libgit2, libmysql
+client
+
+# also in libgit2, libsndfile
+@VWAVH
+
+# also in libhv, nng
+WARN
+
+# also in libsndfile, libxml2
+title
+
+# also in mbedtls, raylib
+UUUUUUUUUUUUUUUU
+
+# also in mbedtls, wolfssl
+-----BEGIN\x20
+SHA224
+SHA256
+SHA3-256
+SHA3-384
+SHA3-512
+SHA384
+SHA512
+TLSv1.1
+TLSv1.3
+
+# also in msvc_v143, raylib
+point
+
+# also in msvc_v143, sail
+state
+
+# also in msvc_v143, wolfssl
+DEFAULT
+
+# also in poco, sail
+trace
+
+# also in raylib, sail
+output
+
+# also in boost-graph, libgit2, libmysql
+port
+
+# also in boost-test, curl, wolfssl
+(unknown)
+
+# also in brotli, czmq, libsrt
+INVALID
+
+# also in cello, libgit2, sail
+description
+
+# also in curl, czmq, libarchive
+header
+
+# also in curl, libevent, libhv
+keep-alive
+
+# also in curl, libgit2, libhv
+%s:%s
+
+# also in curl, mbedtls, msvc_v143
+identity
+
+# also in czmq, expat, sdl2
+@UWH
+
+# also in czmq, sail, wolfssl
+%02X
+
+# also in duktape, libarchive, poco
+fatal
+
+# also in jemalloc, libxml2, sdl2
+time
+
+# also in json-c, libarchive, libgit2
+copy
+
+# also in libarchive, libgit2, tomcrypt
+sha1
+
+# also in libarchive, mbedtls, wolfssl
+SHA1
+
+# also in libbson, libevent, sail
+options
+
+# also in libevent, libgit2, libhv
+PATCH
+
+# also in libgit2, libhv, msvc_v143
+status
+
+# also in libgit2, libhv, nng
+Location
+
+# also in libgit2, mongoose, poco
+local
+
+# also in libhv, nng, raylib
+DEBUG
+INFO
+
+# also in libmysql, mbedtls, wolfssl
+TLSv1.2
+
+# also in libmysql, msvc_v143, poco
+.dll
+
+# also in libpcap, libxml2, sdl2
+%s: %s\n
+
+# also in libpcap, libxml2, sqlite3
+[%d]
+
+# also in libsndfile, libzip, sdl2
+@SUVW
+
+# also in mbedtls, tomcrypt, wolfssl
+SHA3-224
+
+# also in boost-serialization, libarchive, libhv, libmysql
+ \t\r\n
+
+# also in boost-test, curl, libsndfile, wolfssl
+FALSE
+
+# also in curl, czmq, mongoose, raylib
+%s/%s
+
+# also in curl, libevent, libhv, nng
+Connection
+Host
+close
+
+# also in curl, libgit2, libpcap, poco
+host
+
+# also in jemalloc, json-c, mongoose, sqlite3
+%llu
+
+# also in jsoncpp, libhv, libsndfile, wolfssl
+None
+
+# also in libarchive, libgit2, libmysql, nng
+@VWH
+
+# also in libarchive, libmysql, libxml2, msvc_v143
+group
+
+# also in libarchive, libxml2, msvc_v143, sail
+length
+
+# also in libgit2, libhv, msvc_v143, wolfssl
+POST
+
+# also in libgit2, msvc_v143, raylib, sail
+input
+
+# also in libsodium, mbedtls, mongoose, wolfssl
+6666666666666666
+
+# also in libsrt, poco, raylib, sqlite3
+invalid
+
+# also in boost-json, boost-test, libsodium, mongoose, wolfssl
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+# also in boost-json, libarchive, libsndfile, mbedtls, wolfssl
+\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20
+
+# also in boost-test, cello, msvc_v143, sqlite3, wolfssl
+\x20\x20\x20\x20
+
+# also in boost-test, czmq, libxml2, poco, sail
+warning
+
+# also in boost-wave, jansson, libhv, libuv, msvc_v143
+<unknown>
+
+# also in cello, libgit2, libmysql, msvc_v143, sdl2
+auto
+
+# also in curl, libevent, libhv, mongoose, wolfssl
+%d.%d.%d.%d
+
+# also in czmq, libbson, libmysql, msvc_v143, sail
+context
+
+# also in czmq, libsrt, nng, raylib, wolfssl
+NONE
+
+# also in libarchive, libev, libgit2, libsndfile, nng
+@SWH
+
+# also in libarchive, raylib, sail, sdl2, sqlite3
+mode
+
+# also in libhv, libmysql, nng, oniguruma, raylib
+ERROR
+
+# also in libimobiledevice, libxml2, msvc_v143, raylib, zyre
+Name
+
+# also in libxml2, msvc_v143, nng, raylib, wolfssl
+http://
+
+# also in apr, boost-graph, jemalloc, libarchive, libgit2, tomcrypt
+0123456789
+
+# also in apr, boost-test, duktape, libgit2, libmysql, sdl2
+(null)
+
+# also in boost-test, curl, libsndfile, msvc_v143, sail, wolfssl
+TRUE
+
+# also in boost-test, hiredis, libgit2, mongoose, sail, zyre
+message
+
+# also in curl, libarchive, libzip, sdl2, wolfssl, zlib
+%s%s%s
+
+# also in curl, libcoap, libhv, libmysql, mongoose, sqlite3
+%.*s
+
+# also in curl, libevent, libgit2, libhv, libxml2, nng
+Content-Type
+
+# also in curl, libevent, libgit2, libhv, mongoose, nng
+Content-Length
+
+# also in curl, libevent, libgit2, libhv, poco, wolfssl
+https
+
+# also in czmq, jemalloc, libev, libmysql, mongoose, sdl2
+@SVH
+
+# also in czmq, jemalloc, libgit2, msvc_v143, sail, sdl2
+info
+
+# also in hiredis, jemalloc, libgit2, libimobiledevice, libxml2, sdl2
+%s:\x20
+
+# also in avro-c, duktape, libarchive, libsrt, libxml2, raylib, sdl2
+type
+
+# also in boost-graph, curl, duktape, jemalloc, libxml2, poco, sdl2
+default
+
+# also in curl, libevent, libgit2, libhv, nng, poco, wolfssl
+http
+
+# also in boost-serialization, boost-test, curl, czmq, jemalloc, msvc_v143, raylib, sail
+version
+
+# also in cryptopp, libxml2, mbedtls, msvc_v143, poco, raylib, sail, sdl2
+Unknown
+
+# also in curl, czmq, libbson, libcoap, oniguruma, sail, sqlite3, wolfssl
+%02x
+
+# also in curl, czmq, libevent, libgit2, libmysql, mbedtls, nng, sqlite3
+%s%s
+
+# also in curl, json-c, libarchive, libbson, libgit2, poco, raylib, sail
+path
+
+# also in curl, libcoap, libev, libevent, libgit2, nng, sdl2, sqlite3
+@SUVWATAVAWH
+
+# also in czmq, libarchive, liblzma, libsrt, mbedtls, msvc_v143, raylib, sdl2
+UNKNOWN
+
+# also in czmq, libcoap, libevent, msvc_v143, raylib, sqlite3, tinyfiledialogs, wolfssl
+NULL
+
+# also in jemalloc, libarchive, libgit2, mongoose, msvc_v143, sail, sdl2, sqlite3
+size
+
+# also in avro-c, curl, jemalloc, json-c, libbson, libgit2, libmysql, mongoose, sqlite3
+%lld
+
+# also in boost-graph, libarchive, libbson, libgit2, libxml2, msvc_v143, poco, raylib, sail
+data
+
+# also in curl, libarchive, libcoap, libgit2, libmysql, libsrt, nng, sdl2, wolfssl
+@USVWATAUAVAWH
+
+# also in cryptopp, curl, libarchive, libgit2, libsrt, libxml2, mongoose, msvc_v143, poco, raylib, sqlite3
+file
+
+# also in apr, cryptopp, curl, flatcc, libgit2, libsrt, libuv, libxml2, mbedtls, mongoose, nng, wolfssl
+unknown
+
+# also in apr, cryptopp, curl, jemalloc, libarchive, libcoap, libevent, libgit2, libmysql, mongoose, poco, sdl2
+0123456789abcdef
+
+# also in boost-serialization, cryptopp, curl, flatcc, libarchive, libbson, libcoap, libevent, libgit2, mongoose, nng, tomcrypt
+ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
+
+# also in czmq, jsoncpp, libarchive, libgit2, libhv, libxml2, mongoose, msvc_v143, poco, raylib, sail, sdl2
+name
+
+# also in boost-filesystem, boost-test, cryptopp, czmq, jsoncpp, libbson, libgit2, libsndfile, libxml2, mongoose, msvc_v143, poco, sail
+error
+
+# also in cryptopp, curl, czmq, flatcc, jemalloc, libarchive, libcoap, libhv, libimobiledevice, libxml2, mbedtls, sqlite3, wolfssl
+0123456789ABCDEF
+
+# also in avro-c, boost-json, czmq, duktape, jansson, json-c, jsoncpp, libbson, libhv, libxml2, mongoose, parson, poco, sqlite3
+null
+
+# also in curl, duktape, libarchive, libevent, libsndfile, libxml2, mbedtls, mongoose, msvc_v143, nng, poco, sail, sdl2, sqlite3
+none
+
+# also in boost-json, expat, json-c, libarchive, libcoap, libevent, libgit2, liblzma, libmysql, libpcap, mbedtls, nng, raylib, sail, sdl2
+@SUVWAVH
+
+# also in czmq, libarchive, libevent, libgit2, libimobiledevice, liblzma, libmysql, libsndfile, libxml2, libzip, mbedtls, nng, raylib, sail, sdl2, sqlite3
+@SVWH
+
+# also in boost-json, curl, json-c, libarchive, libevent, libgit2, libhv, liblzma, libmysql, libsndfile, libxml2, libzip, lmdb, mongoose, nng, raylib, sdl2, sqlite3
+@SUVWATAUAVAWH
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, parson, poco, sdl2, sqlite3
+false
+
+# also in avro-c, boost-json, cello, curl, czmq, expat, json-c, libarchive, libbson, libcoap, libevent, libgit2, libhv, libimobiledevice, liblzma, libmysql, libsndfile, libuv, libxml2, libzip, mbedtls, mongoose, nng, raylib, sail, sdl2, sqlite3
+@SUVWH
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libarchive, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, parson, poco, sail, sdl2, sqlite3
+true

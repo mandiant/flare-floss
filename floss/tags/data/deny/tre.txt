@@ -1,0 +1,10 @@
+# Strings of tre.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in curl, czmq, libevent, libmysql
+No error
+
+# also in boost-filesystem, boost-json, boost-thread, boost-wave, curl, libbson, libcoap, libmysql, libuv, raylib
+Unknown error

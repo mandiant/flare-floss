@@ -1,0 +1,67 @@
+# Strings of libimobiledevice.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in boost-graph
+Success
+
+# also in cello
+Copy
+
+# also in cunit
+Total
+
+# also in czmq
+Hello
+Password
+
+# also in libhv
+Domain
+Path
+
+# also in mbedtls
+%04x:\x20
+
+# also in msvc_v143
+Value
+command
+
+# also in nng
+%H:%M:%S
+
+# also in openssl
+hash
+
+# also in wolfssl
+%u.%u
+
+# also in boost-test, duktape
+Error
+
+# also in cello, cunit
+Type
+
+# also in libsrt, libuv, oniguruma
+%d.%d.%d
+
+# also in libgit2, sail, sdl2, wolfssl
+%02x\x20
+
+# also in curl, libcoap, libevent, libhv, nng
+Upgrade
+
+# also in libxml2, msvc_v143, openssl, raylib, zyre
+Name
+
+# also in hiredis, jemalloc, libgit2, libxml2, openssl, sdl2
+%s:\x20
+
+# also in cryptopp, curl, czmq, flatcc, jemalloc, libarchive, libcoap, libhv, libxml2, mbedtls, openssl, sqlite3, wolfssl
+0123456789ABCDEF
+
+# also in czmq, libarchive, libevent, libgit2, liblzma, libmysql, libsndfile, libxml2, libzip, mbedtls, nng, openssl, raylib, sail, sdl2, sqlite3
+@SVWH
+
+# also in avro-c, boost-json, cello, curl, czmq, expat, json-c, libarchive, libbson, libcoap, libevent, libgit2, libhv, liblzma, libmysql, libsndfile, libuv, libxml2, libzip, mbedtls, mongoose, nng, openssl, raylib, sail, sdl2, sqlite3
+@SUVWH

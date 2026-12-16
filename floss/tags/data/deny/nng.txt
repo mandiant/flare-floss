@@ -1,0 +1,169 @@
+# Strings of nng.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in curl
+%s://%s
+[%s%%%u]:%u
+[%s]:%u
+
+# also in expat
+@SUWAVH
+
+# also in libarchive
+@UWAWH
+
+# also in libcoap
+HTTP/1.1
+
+# also in libhv
+Sec-WebSocket-Version
+index.html
+upgrade
+
+# also in libimobiledevice
+%H:%M:%S
+
+# also in libxml2
+abstract
+
+# also in mongoose
+@SWAWH
+
+# also in openssl
+@SUH
+@SWAVH
+
+# also in raylib
+%s\\%s
+
+# also in curl, openssl
+HTTP/1.
+
+# also in libevent, libhv
+Sec-WebSocket-Accept
+
+# also in libhv, openssl
+WARN
+
+# also in raylib, sdl2
+@USVWATAVAWH
+
+# also in curl, libgit2, libhv
+HEAD
+
+# also in libcoap, libevent, libhv
+websocket
+
+# also in libcoap, libhv, mongoose
+258EAFA5-E914-47DA-95CA-C5AB0DC85B11
+
+# also in libevent, libhv, mongoose
+Sec-WebSocket-Key
+Sec-WebSocket-Protocol
+
+# also in libgit2, libhv, openssl
+Location
+
+# also in libgit2, libhv, raylib
+https://
+
+# also in libgit2, liblzma, sqlite3
+@UWAVH
+
+# also in libgit2, libsndfile, sqlite3
+@SVAVH
+
+# also in libhv, openssl, raylib
+DEBUG
+INFO
+
+# also in libmysql, libsndfile, libzip
+Unknown error %d
+
+# also in curl, libarchive, libevent, libhv
+application/octet-stream
+
+# also in curl, libevent, libgit2, sdl2
+%s: %s\r\n
+
+# also in curl, libevent, libhv, openssl
+Connection
+Host
+close
+
+# also in czmq, libarchive, libevent, libhv
+socket
+
+# also in libarchive, libgit2, libmysql, openssl
+@VWH
+
+# also in libgit2, libsndfile, sail, sdl2
+@UVWAVH
+
+# also in libmysql, libuv, poco, sdl2
+SetThreadDescription
+
+# also in curl, libcoap, libevent, libhv, libimobiledevice
+Upgrade
+
+# also in curl, libevent, libgit2, libhv, mongoose
+Transfer-Encoding
+
+# also in curl, libevent, libgit2, libhv, wolfssl
+chunked
+
+# also in czmq, libsrt, openssl, raylib, wolfssl
+NONE
+
+# also in libarchive, libev, libgit2, libsndfile, openssl
+@SWH
+
+# also in libhv, libmysql, oniguruma, openssl, raylib
+ERROR
+
+# also in libxml2, msvc_v143, openssl, raylib, wolfssl
+http://
+
+# also in boost-iostreams, libevent, liblzma, libmysql, msvc_v143, raylib
+kernel32.dll
+
+# also in curl, libevent, libgit2, libhv, libxml2, openssl
+Content-Type
+
+# also in curl, libevent, libgit2, libhv, mongoose, openssl
+Content-Length
+
+# also in curl, libevent, libgit2, libhv, openssl, poco, wolfssl
+http
+
+# also in curl, czmq, libevent, libgit2, libmysql, mbedtls, openssl, sqlite3
+%s%s
+
+# also in curl, libcoap, libev, libevent, libgit2, openssl, sdl2, sqlite3
+@SUVWATAVAWH
+
+# also in curl, libarchive, libcoap, libgit2, libmysql, libsrt, openssl, sdl2, wolfssl
+@USVWATAUAVAWH
+
+# also in apr, cryptopp, curl, flatcc, libgit2, libsrt, libuv, libxml2, mbedtls, mongoose, openssl, wolfssl
+unknown
+
+# also in boost-serialization, cryptopp, curl, flatcc, libarchive, libbson, libcoap, libevent, libgit2, mongoose, openssl, tomcrypt
+ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
+
+# also in curl, duktape, libarchive, libevent, libsndfile, libxml2, mbedtls, mongoose, msvc_v143, openssl, poco, sail, sdl2, sqlite3
+none
+
+# also in boost-json, expat, json-c, libarchive, libcoap, libevent, libgit2, liblzma, libmysql, libpcap, mbedtls, openssl, raylib, sail, sdl2
+@SUVWAVH
+
+# also in czmq, libarchive, libevent, libgit2, libimobiledevice, liblzma, libmysql, libsndfile, libxml2, libzip, mbedtls, openssl, raylib, sail, sdl2, sqlite3
+@SVWH
+
+# also in boost-json, curl, json-c, libarchive, libevent, libgit2, libhv, liblzma, libmysql, libsndfile, libxml2, libzip, lmdb, mongoose, openssl, raylib, sdl2, sqlite3
+@SUVWATAUAVAWH
+
+# also in avro-c, boost-json, cello, curl, czmq, expat, json-c, libarchive, libbson, libcoap, libevent, libgit2, libhv, libimobiledevice, liblzma, libmysql, libsndfile, libuv, libxml2, libzip, mbedtls, mongoose, openssl, raylib, sail, sdl2, sqlite3
+@SUVWH

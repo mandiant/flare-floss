@@ -1,0 +1,61 @@
+# Strings of boost-filesystem.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in boost-thread
+No message text available for error %d
+
+# also in libuv
+NtQueryDirectoryFile
+
+# also in libevent, libhv
+NtCreateFile
+
+# also in boost-chrono, boost-json, boost-thread, boost-wave
+ in function '
+(unknown source location)
+:%lu
+Unknown error (%d)
+Unknown interop error %d
+std:
+std:unknown
+
+# also in boost-chrono, boost-json, boost-thread, boost-wave, msvc_v143
+ at\x20
+
+# also in boost-json, libgit2, libxml2, msvc_v143, sqlite3
+unknown error
+
+# also in boost-json, boost-thread, boost-wave, libsrt, msvc_v143, sdl2
+generic
+
+# also in boost-chrono, boost-json, boost-thread, boost-wave, libgit2, libxml2, msvc_v143, sdl2
+system
+
+# also in boost-graph, boost-serialization, boost-test, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+invalid string position
+
+# also in boost-json, boost-thread, boost-wave, curl, libbson, libcoap, libmysql, libuv, raylib, tre
+Unknown error
+
+# also in boost-graph, boost-json, boost-serialization, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+bad locale name
+
+# also in boost-graph, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, poco, sail
+vector too long
+
+# also in boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+bad cast
+
+# also in boost-test, cryptopp, czmq, jsoncpp, libbson, libgit2, libsndfile, libxml2, mongoose, msvc_v143, openssl, poco, sail
+error
+
+# also in boost-chrono, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+bad array new length
+
+# also in boost-chrono, boost-container, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+Unknown exception
+
+# also in boost-chrono, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, duktape, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+string too long

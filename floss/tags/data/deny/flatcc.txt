@@ -1,0 +1,25 @@
+# Strings of flatcc.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in json-c
+%.17g
+
+# also in libgit2
+overflow
+
+# also in apr, cryptopp, curl, libgit2, libsrt, libuv, libxml2, mbedtls, mongoose, nng, openssl, wolfssl
+unknown
+
+# also in boost-serialization, cryptopp, curl, libarchive, libbson, libcoap, libevent, libgit2, mongoose, nng, openssl, tomcrypt
+ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
+
+# also in cryptopp, curl, czmq, jemalloc, libarchive, libcoap, libhv, libimobiledevice, libxml2, mbedtls, openssl, sqlite3, wolfssl
+0123456789ABCDEF
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, jansson, jemalloc, json-c, jsoncpp, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sdl2, sqlite3
+false
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, jansson, jemalloc, json-c, jsoncpp, libarchive, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sail, sdl2, sqlite3
+true

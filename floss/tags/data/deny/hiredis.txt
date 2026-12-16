@@ -1,0 +1,28 @@
+# Strings of hiredis.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in cello
+diouxX
+
+# also in mongoose
+-inf
+
+# also in poco
+Timeout
+
+# also in boost-json, libbson
+infinity
+
+# also in czmq, oniguruma
+\\x%02x
+
+# also in boost-test, libgit2, mongoose, openssl, sail, zyre
+message
+
+# also in jemalloc, libgit2, libimobiledevice, libxml2, openssl, sdl2
+%s:\x20
+
+# also in jansson, libarchive, libgit2, libmysql, mongoose, poco, raylib, sdl2
+Out of memory

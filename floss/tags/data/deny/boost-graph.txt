@@ -1,0 +1,83 @@
+# Strings of boost-graph.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in czmq
+endpoint
+
+# also in libimobiledevice
+Success
+
+# also in libxml2
+read error
+
+# also in curl, libgit2
+lower
+upper
+
+# also in curl, czmq, libgit2
+alpha
+
+# also in curl, libgit2, sail
+graph
+
+# also in libarchive, libxml2, sdl2
+strict
+
+# also in libgit2, libmysql, openssl
+port
+
+# also in libxml2, msvc_v143, raylib, sail
+node
+
+# also in apr, jemalloc, libarchive, libgit2, openssl, tomcrypt
+0123456789
+
+# also in boost-test, boost-wave, cryptopp, libhv, libmysql, libsrt, poco
+list too long
+
+# also in curl, duktape, jemalloc, libxml2, openssl, poco, sdl2
+default
+
+# also in libarchive, libbson, libgit2, libxml2, msvc_v143, openssl, poco, raylib, sail
+data
+
+# also in boost-filesystem, boost-serialization, boost-test, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+invalid string position
+
+# also in boost-serialization, boost-test, boost-thread, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+map/set too long
+
+# also in boost-filesystem, boost-json, boost-serialization, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+bad locale name
+
+# also in boost-filesystem, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, poco, sail
+vector too long
+
+# also in boost-json, boost-serialization, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+ios_base::badbit set
+ios_base::eofbit set
+ios_base::failbit set
+
+# also in boost-filesystem, boost-iostreams, boost-json, boost-serialization, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+bad cast
+
+# also in boost-iostreams, boost-json, boost-serialization, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+iostream
+iostream stream error
+
+# also in boost-chrono, boost-filesystem, boost-iostreams, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+bad array new length
+
+# also in boost-chrono, boost-container, boost-filesystem, boost-iostreams, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+Unknown exception
+
+# also in boost-chrono, boost-filesystem, boost-iostreams, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, duktape, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+string too long
+
+# also in binn, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sdl2, sqlite3
+false
+
+# also in binn, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libarchive, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sail, sdl2, sqlite3
+true

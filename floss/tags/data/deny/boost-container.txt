@@ -1,0 +1,10 @@
+# Strings of boost-container.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in boost-iostreams, boost-json, boost-thread, boost-wave, cryptopp, libmysql, msvc_v143, sail
+bad allocation
+
+# also in boost-chrono, boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+Unknown exception

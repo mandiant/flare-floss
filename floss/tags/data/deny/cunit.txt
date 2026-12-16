@@ -1,0 +1,22 @@
+# Strings of cunit.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in boost-test
+passed
+
+# also in libimobiledevice
+Total
+
+# also in msvc_v143
+Inactive
+
+# also in tinyfiledialogs
+\n\n%s\n
+
+# also in zyre
+tests
+
+# also in cello, libimobiledevice
+Type

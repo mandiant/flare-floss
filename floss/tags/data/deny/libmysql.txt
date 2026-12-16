@@ -1,0 +1,228 @@
+# Strings of libmysql.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in apr
+TMPDIR
+
+# also in boost-test
+.xml
+Warning
+
+# also in curl
+@UVWATAUH
+DATA
+USER
+[%s]\x20
+
+# also in libarchive
+zstd
+
+# also in libcoap
+write
+
+# also in libevent
+GetAdaptersAddresses
+iphlpapi.dll
+
+# also in libgit2
+commit
+zlib
+
+# also in libhv
+unknown token
+
+# also in libsodium
+./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz
+
+# also in libuv
+Windows_NT
+
+# also in mongoose
+Invalid path
+
+# also in openssl
+.cnf
+ffdhe2048
+fips
+includedir
+uncompressed
+
+# also in poco
+APPDATA
+PATH
+Syntax error
+invalid string_view position
+
+# also in boost-serialization, libsrt
+invalid bitset position
+
+# also in boost-test, openssl
+ for\x20
+
+# also in curl, libgit2
+Negotiate
+
+# also in curl, wolfssl
+HOME
+
+# also in jemalloc, sdl2
+0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ
+
+# also in libcoap, libevent
+read
+
+# also in libgit2, openssl
+client
+
+# also in libxml2, raylib
+include
+
+# also in apr, libsndfile, tinyfiledialogs
+TEMP
+
+# also in boost-graph, libgit2, openssl
+port
+
+# also in duktape, libarchive, libbson
+utf8
+
+# also in libarchive, libgit2, libhv
+.exe
+
+# also in libhv, poco, sail
+invalid hash bucket count
+unordered_map/set too long
+
+# also in libsndfile, libzip, nng
+Unknown error %d
+
+# also in mbedtls, openssl, wolfssl
+TLSv1.2
+
+# also in msvc_v143, openssl, poco
+.dll
+
+# also in boost-json, libhv, libsrt, poco
+00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899
+
+# also in boost-serialization, libarchive, libhv, openssl
+ \t\r\n
+
+# also in curl, czmq, libevent, tre
+No error
+
+# also in libarchive, libgit2, nng, openssl
+@VWH
+
+# also in libarchive, libxml2, msvc_v143, openssl
+group
+
+# also in libuv, nng, poco, sdl2
+SetThreadDescription
+
+# also in apr, curl, czmq, libevent, libhv
+127.0.0.1
+
+# also in cello, libgit2, msvc_v143, openssl, sdl2
+auto
+
+# also in curl, libcoap, mongoose, sqlite3, wolfssl
+localhost
+
+# also in czmq, jemalloc, libevent, poco, sail
+debug
+
+# also in czmq, libbson, msvc_v143, openssl, sail
+context
+
+# also in libhv, nng, oniguruma, openssl, raylib
+ERROR
+
+# also in apr, boost-test, duktape, libgit2, openssl, sdl2
+(null)
+
+# also in boost-iostreams, libevent, liblzma, msvc_v143, nng, raylib
+kernel32.dll
+
+# also in curl, libcoap, libhv, mongoose, openssl, sqlite3
+%.*s
+
+# also in czmq, jemalloc, libev, mongoose, openssl, sdl2
+@SVH
+
+# also in boost-graph, boost-test, boost-wave, cryptopp, libhv, libsrt, poco
+list too long
+
+# also in boost-container, boost-iostreams, boost-json, boost-thread, boost-wave, cryptopp, msvc_v143, sail
+bad allocation
+
+# also in curl, czmq, libevent, libgit2, mbedtls, nng, openssl, sqlite3
+%s%s
+
+# also in hiredis, jansson, libarchive, libgit2, mongoose, poco, raylib, sdl2
+Out of memory
+
+# also in avro-c, curl, jemalloc, json-c, libbson, libgit2, mongoose, openssl, sqlite3
+%lld
+
+# also in curl, libarchive, libcoap, libgit2, libsrt, nng, openssl, sdl2, wolfssl
+@USVWATAUAVAWH
+
+# also in boost-filesystem, boost-graph, boost-serialization, boost-test, cryptopp, jsoncpp, libhv, libsrt, msvc_v143, poco
+invalid string position
+
+# also in boost-filesystem, boost-json, boost-thread, boost-wave, curl, libbson, libcoap, libuv, raylib, tre
+Unknown error
+
+# also in boost-graph, boost-serialization, boost-test, boost-thread, cryptopp, jsoncpp, libhv, libsrt, msvc_v143, poco
+map/set too long
+
+# also in apr, cryptopp, curl, jemalloc, libarchive, libcoap, libevent, libgit2, mongoose, openssl, poco, sdl2
+0123456789abcdef
+
+# also in boost-filesystem, boost-graph, boost-json, boost-serialization, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libsrt, msvc_v143, poco
+bad locale name
+
+# also in boost-filesystem, boost-graph, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libsrt, poco, sail
+vector too long
+
+# also in boost-graph, boost-json, boost-serialization, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libsrt, msvc_v143, poco, sail
+ios_base::badbit set
+ios_base::eofbit set
+ios_base::failbit set
+
+# also in boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libsrt, msvc_v143, poco
+bad cast
+
+# also in boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libsrt, msvc_v143, poco, sail
+iostream
+iostream stream error
+
+# also in boost-json, expat, json-c, libarchive, libcoap, libevent, libgit2, liblzma, libpcap, mbedtls, nng, openssl, raylib, sail, sdl2
+@SUVWAVH
+
+# also in boost-chrono, boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libsrt, msvc_v143, poco, sail
+bad array new length
+
+# also in czmq, libarchive, libevent, libgit2, libimobiledevice, liblzma, libsndfile, libxml2, libzip, mbedtls, nng, openssl, raylib, sail, sdl2, sqlite3
+@SVWH
+
+# also in boost-chrono, boost-container, boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libsrt, msvc_v143, poco, sail
+Unknown exception
+
+# also in boost-chrono, boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, duktape, jsoncpp, libhv, libsrt, msvc_v143, poco, sail
+string too long
+
+# also in boost-json, curl, json-c, libarchive, libevent, libgit2, libhv, liblzma, libsndfile, libxml2, libzip, lmdb, mongoose, nng, openssl, raylib, sdl2, sqlite3
+@SUVWATAUAVAWH
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libbson, libgit2, libhv, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sdl2, sqlite3
+false
+
+# also in avro-c, boost-json, cello, curl, czmq, expat, json-c, libarchive, libbson, libcoap, libevent, libgit2, libhv, libimobiledevice, liblzma, libsndfile, libuv, libxml2, libzip, mbedtls, mongoose, nng, openssl, raylib, sail, sdl2, sqlite3
+@SUVWH
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libarchive, libbson, libgit2, libhv, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sail, sdl2, sqlite3
+true

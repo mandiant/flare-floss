@@ -1,0 +1,28 @@
+# Strings of libzip.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in libarchive, sdl2
+@SUVWATAVH
+
+# also in libmysql, libsndfile, nng
+Unknown error %d
+
+# also in libsndfile, openssl, sdl2
+@SUVW
+
+# also in curl, libarchive, openssl, sdl2, wolfssl, zlib
+%s%s%s
+
+# also in avro-c, boost-iostreams, curl, libarchive, libgit2, poco, zlib
+1.3.2
+
+# also in czmq, libarchive, libevent, libgit2, libimobiledevice, liblzma, libmysql, libsndfile, libxml2, mbedtls, nng, openssl, raylib, sail, sdl2, sqlite3
+@SVWH
+
+# also in boost-json, curl, json-c, libarchive, libevent, libgit2, libhv, liblzma, libmysql, libsndfile, libxml2, lmdb, mongoose, nng, openssl, raylib, sdl2, sqlite3
+@SUVWATAUAVAWH
+
+# also in avro-c, boost-json, cello, curl, czmq, expat, json-c, libarchive, libbson, libcoap, libevent, libgit2, libhv, libimobiledevice, liblzma, libmysql, libsndfile, libuv, libxml2, mbedtls, mongoose, nng, openssl, raylib, sail, sdl2, sqlite3
+@SUVWH

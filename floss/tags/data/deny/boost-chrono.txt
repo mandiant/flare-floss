@@ -1,0 +1,28 @@
+# Strings of boost-chrono.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in boost-filesystem, boost-json, boost-thread, boost-wave
+ in function '
+(unknown source location)
+:%lu
+Unknown error (%d)
+Unknown interop error %d
+std:
+std:unknown
+
+# also in boost-filesystem, boost-json, boost-thread, boost-wave, msvc_v143
+ at\x20
+
+# also in boost-filesystem, boost-json, boost-thread, boost-wave, libgit2, libxml2, msvc_v143, sdl2
+system
+
+# also in boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+bad array new length
+
+# also in boost-container, boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+Unknown exception
+
+# also in boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, duktape, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+string too long

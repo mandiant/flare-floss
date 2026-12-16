@@ -1,0 +1,65 @@
+# Strings of cello.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in boost-test
+\n\x20\x20\x20\x20
+
+# also in cryptopp
+lock
+
+# also in hiredis
+diouxX
+
+# also in libbson
+append
+
+# also in libgit2
+current
+
+# also in libimobiledevice
+Copy
+
+# also in openssl
+Start
+Stream
+
+# also in poco
+Exception
+
+# also in sdl2
+\n\n%s\n\n
+
+# also in tinyfiledialogs
+%s\n\n
+
+# also in cunit, libimobiledevice
+Type
+
+# also in curl, libhv
+Range
+
+# also in czmq, libarchive
+root
+
+# also in libgit2, msvc_v143
+push
+
+# also in libhv, sail
+stop
+
+# also in libgit2, openssl, sail
+description
+
+# also in boost-test, msvc_v143, openssl, sqlite3, wolfssl
+\x20\x20\x20\x20
+
+# also in libgit2, libmysql, msvc_v143, openssl, sdl2
+auto
+
+# also in libhv, libxml2, msvc_v143, poco, sail, sdl2
+start
+
+# also in avro-c, boost-json, curl, czmq, expat, json-c, libarchive, libbson, libcoap, libevent, libgit2, libhv, libimobiledevice, liblzma, libmysql, libsndfile, libuv, libxml2, libzip, mbedtls, mongoose, nng, openssl, raylib, sail, sdl2, sqlite3
+@SUVWH

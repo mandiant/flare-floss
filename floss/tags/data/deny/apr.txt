@@ -1,0 +1,44 @@
+# Strings of apr.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in boost-test
+kernel32
+
+# also in curl
+if_nametoindex
+
+# also in libgit2
+.cmd
+
+# also in libmysql
+TMPDIR
+
+# also in openssl
+CreateToolhelp32Snapshot
+
+# also in boost-serialization, libhv
+&apos;
+
+# also in libmysql, libsndfile, tinyfiledialogs
+TEMP
+
+# also in boost-serialization, libevent, libhv, libxml2, mongoose
+&amp;
+&quot;
+
+# also in curl, czmq, libevent, libhv, libmysql
+127.0.0.1
+
+# also in boost-graph, jemalloc, libarchive, libgit2, openssl, tomcrypt
+0123456789
+
+# also in boost-test, duktape, libgit2, libmysql, openssl, sdl2
+(null)
+
+# also in cryptopp, curl, flatcc, libgit2, libsrt, libuv, libxml2, mbedtls, mongoose, nng, openssl, wolfssl
+unknown
+
+# also in cryptopp, curl, jemalloc, libarchive, libcoap, libevent, libgit2, libmysql, mongoose, openssl, poco, sdl2
+0123456789abcdef

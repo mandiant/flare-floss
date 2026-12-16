@@ -1,0 +1,98 @@
+# Strings of libcoap.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in curl
+Connection:
+Host:
+
+# also in libgit2
+[%s]
+
+# also in libmysql
+write
+
+# also in msvc_v143
+????
+
+# also in nng
+HTTP/1.1
+
+# also in openssl
+nonce
+
+# also in wolfssl
+P-256
+
+# also in curl, libhv
+Server
+
+# also in curl, sdl2
+%s (%d)
+
+# also in libevent, libhv
+[%s]:%d
+
+# also in libevent, libmysql
+read
+
+# also in libgit2, sdl2
+@SUVWAUAVAWH
+
+# also in czmq, libxml2, msvc_v143
+(NULL)
+
+# also in duktape, libbson, sdl2
+undefined
+
+# also in libevent, libhv, nng
+websocket
+
+# also in libhv, mongoose, nng
+258EAFA5-E914-47DA-95CA-C5AB0DC85B11
+
+# also in libsndfile, mbedtls, wolfssl
+ %02x
+
+# also in curl, czmq, libevent, libhv
+%s:%d
+
+# also in curl, libevent, libhv, libimobiledevice, nng
+Upgrade
+
+# also in curl, libmysql, mongoose, sqlite3, wolfssl
+localhost
+
+# also in curl, libhv, libmysql, mongoose, openssl, sqlite3
+%.*s
+
+# also in curl, czmq, libbson, oniguruma, openssl, sail, sqlite3, wolfssl
+%02x
+
+# also in curl, libev, libevent, libgit2, nng, openssl, sdl2, sqlite3
+@SUVWATAVAWH
+
+# also in czmq, libevent, msvc_v143, openssl, raylib, sqlite3, tinyfiledialogs, wolfssl
+NULL
+
+# also in curl, libarchive, libgit2, libmysql, libsrt, nng, openssl, sdl2, wolfssl
+@USVWATAUAVAWH
+
+# also in boost-filesystem, boost-json, boost-thread, boost-wave, curl, libbson, libmysql, libuv, raylib, tre
+Unknown error
+
+# also in apr, cryptopp, curl, jemalloc, libarchive, libevent, libgit2, libmysql, mongoose, openssl, poco, sdl2
+0123456789abcdef
+
+# also in boost-serialization, cryptopp, curl, flatcc, libarchive, libbson, libevent, libgit2, mongoose, nng, openssl, tomcrypt
+ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
+
+# also in cryptopp, curl, czmq, flatcc, jemalloc, libarchive, libhv, libimobiledevice, libxml2, mbedtls, openssl, sqlite3, wolfssl
+0123456789ABCDEF
+
+# also in boost-json, expat, json-c, libarchive, libevent, libgit2, liblzma, libmysql, libpcap, mbedtls, nng, openssl, raylib, sail, sdl2
+@SUVWAVH
+
+# also in avro-c, boost-json, cello, curl, czmq, expat, json-c, libarchive, libbson, libevent, libgit2, libhv, libimobiledevice, liblzma, libmysql, libsndfile, libuv, libxml2, libzip, mbedtls, mongoose, nng, openssl, raylib, sail, sdl2, sqlite3
+@SUVWH

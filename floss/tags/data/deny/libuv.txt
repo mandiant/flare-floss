@@ -1,0 +1,53 @@
+# Strings of libuv.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in boost-filesystem
+NtQueryDirectoryFile
+
+# also in curl
+%u.%u.%u.%u
+
+# also in libhv
+0.0.0.0
+
+# also in libmysql
+Windows_NT
+
+# also in openssl
+conout$
+
+# also in poco
+GetThreadDescription
+
+# also in boost-test, boost-wave
+no error
+
+# also in libevent, libhv
+NtDeviceIoControlFile
+RtlNtStatusToDosError
+
+# also in poco, tinyfiledialogs
+RtlGetVersion
+
+# also in curl, poco, wolfssl
+USERPROFILE
+
+# also in libimobiledevice, libsrt, oniguruma
+%d.%d.%d
+
+# also in libmysql, nng, poco, sdl2
+SetThreadDescription
+
+# also in boost-wave, jansson, libhv, msvc_v143, openssl
+<unknown>
+
+# also in boost-filesystem, boost-json, boost-thread, boost-wave, curl, libbson, libcoap, libmysql, raylib, tre
+Unknown error
+
+# also in apr, cryptopp, curl, flatcc, libgit2, libsrt, libxml2, mbedtls, mongoose, nng, openssl, wolfssl
+unknown
+
+# also in avro-c, boost-json, cello, curl, czmq, expat, json-c, libarchive, libbson, libcoap, libevent, libgit2, libhv, libimobiledevice, liblzma, libmysql, libsndfile, libxml2, libzip, mbedtls, mongoose, nng, openssl, raylib, sail, sdl2, sqlite3
+@SUVWH

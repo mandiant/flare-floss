@@ -1,0 +1,16 @@
+# Strings of libev.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in libsndfile
+@SUWH
+
+# also in libarchive, libgit2, libsndfile, nng, openssl
+@SWH
+
+# also in czmq, jemalloc, libmysql, mongoose, openssl, sdl2
+@SVH
+
+# also in curl, libcoap, libevent, libgit2, nng, openssl, sdl2, sqlite3
+@SUVWATAVAWH

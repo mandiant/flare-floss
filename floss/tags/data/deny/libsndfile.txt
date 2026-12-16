@@ -1,0 +1,96 @@
+# Strings of libsndfile.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in libarchive
+ %s\n
+
+# also in libev
+@SUWH
+
+# also in liblzma
+@SAUAVAWH
+
+# also in libxml2
+%s,\x20
+@SAWH
+
+# also in mbedtls
+  %s\n
+
+# also in msvc_v143
+False
+True
+
+# also in openssl
+\n\x20\x20\x20\x20\x20\x20
+@SAW
+@SUVWAV
+
+# also in raylib
+@SATAU
+@SUWAVAW
+
+# also in sdl2
+@WATAVAWH
+
+# also in curl, openssl
+@VWAUAVH
+
+# also in libgit2, openssl
+@VWAVH
+
+# also in libxml2, openssl
+title
+
+# also in apr, libmysql, tinyfiledialogs
+TEMP
+
+# also in curl, libgit2, sdl2
+@UVWH
+
+# also in libcoap, mbedtls, wolfssl
+ %02x
+
+# also in libgit2, nng, sqlite3
+@SVAVH
+
+# also in libmysql, libzip, nng
+Unknown error %d
+
+# also in libzip, openssl, sdl2
+@SUVW
+
+# also in boost-test, curl, openssl, wolfssl
+FALSE
+
+# also in jsoncpp, libhv, openssl, wolfssl
+None
+
+# also in libgit2, nng, sail, sdl2
+@UVWAVH
+
+# also in boost-json, libarchive, mbedtls, openssl, wolfssl
+\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20
+
+# also in libarchive, libev, libgit2, nng, openssl
+@SWH
+
+# also in boost-test, curl, msvc_v143, openssl, sail, wolfssl
+TRUE
+
+# also in boost-filesystem, boost-test, cryptopp, czmq, jsoncpp, libbson, libgit2, libxml2, mongoose, msvc_v143, openssl, poco, sail
+error
+
+# also in curl, duktape, libarchive, libevent, libxml2, mbedtls, mongoose, msvc_v143, nng, openssl, poco, sail, sdl2, sqlite3
+none
+
+# also in czmq, libarchive, libevent, libgit2, libimobiledevice, liblzma, libmysql, libxml2, libzip, mbedtls, nng, openssl, raylib, sail, sdl2, sqlite3
+@SVWH
+
+# also in boost-json, curl, json-c, libarchive, libevent, libgit2, libhv, liblzma, libmysql, libxml2, libzip, lmdb, mongoose, nng, openssl, raylib, sdl2, sqlite3
+@SUVWATAUAVAWH
+
+# also in avro-c, boost-json, cello, curl, czmq, expat, json-c, libarchive, libbson, libcoap, libevent, libgit2, libhv, libimobiledevice, liblzma, libmysql, libuv, libxml2, libzip, mbedtls, mongoose, nng, openssl, raylib, sail, sdl2, sqlite3
+@SUVWH

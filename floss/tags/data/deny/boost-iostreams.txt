@@ -1,0 +1,29 @@
+# Strings of boost-iostreams.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in libevent, liblzma, libmysql, msvc_v143, nng, raylib
+kernel32.dll
+
+# also in avro-c, curl, libarchive, libgit2, libzip, poco, zlib
+1.3.2
+
+# also in boost-container, boost-json, boost-thread, boost-wave, cryptopp, libmysql, msvc_v143, sail
+bad allocation
+
+# also in boost-filesystem, boost-graph, boost-json, boost-serialization, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+bad cast
+
+# also in boost-graph, boost-json, boost-serialization, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+iostream
+iostream stream error
+
+# also in boost-chrono, boost-filesystem, boost-graph, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+bad array new length
+
+# also in boost-chrono, boost-container, boost-filesystem, boost-graph, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+Unknown exception
+
+# also in boost-chrono, boost-filesystem, boost-graph, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, duktape, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+string too long

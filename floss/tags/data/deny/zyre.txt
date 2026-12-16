@@ -1,0 +1,47 @@
+# Strings of zyre.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in cunit
+tests
+
+# also in curl
+STOP
+
+# also in czmq
+$TERM
+%s:     API command=%s
+CONFIGURE
+CURVE
+FATAL ERROR at %s:%u\n
+Hello, World
+Life is short but Now lasts for ever
+OK (skipping test, no UDP broadcasting)\n
+OUT OF MEMORY (malloc returned NULL)\n
+PUBLISH
+START
+World
+
+# also in libhv
+SILENT
+
+# also in msvc_v143
+NAME
+
+# also in czmq, libgit2
+global
+
+# also in czmq, libhv
+BIND
+SUBSCRIBE
+VERBOSE
+
+# also in curl, czmq, libgit2, libhv
+CONNECT
+
+# also in libimobiledevice, libxml2, msvc_v143, openssl, raylib
+Name
+
+# also in boost-test, hiredis, libgit2, mongoose, openssl, sail
+message

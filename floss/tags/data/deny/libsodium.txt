@@ -1,0 +1,30 @@
+# Strings of libsodium.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# names that a standard defines: algorithms, OIDs, ASN.1 and TLS labels, PEM lines, SQL keywords
+argon2i
+blake2b
+curve25519
+ed25519
+poly1305
+xsalsa20
+
+# also in jemalloc
+internal
+
+# also in libmysql
+./0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz
+
+# also in openssl
+SigEd25519 no Ed25519 collisions
+
+# also in libarchive, tomcrypt
+sha512
+
+# also in mbedtls, mongoose, openssl, wolfssl
+6666666666666666
+
+# also in boost-json, boost-test, mongoose, openssl, wolfssl
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\

@@ -1,0 +1,73 @@
+# Strings of boost-serialization.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in apr, libhv
+&apos;
+
+# also in libmysql, libsrt
+invalid bitset position
+
+# also in mbedtls, openssl
+signature
+
+# also in libevent, libhv, mongoose
+&gt;
+&lt;
+
+# also in boost-test, jsoncpp, msvc_v143, poco
+0123456789ABCDEFabcdef-+Xx
+0123456789ABCDEFabcdef-+XxPp
+
+# also in libarchive, libhv, libmysql, openssl
+ \t\r\n
+
+# also in apr, libevent, libhv, libxml2, mongoose
+&amp;
+&quot;
+
+# also in boost-test, curl, czmq, jemalloc, msvc_v143, openssl, raylib, sail
+version
+
+# also in boost-filesystem, boost-graph, boost-test, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+invalid string position
+
+# also in boost-graph, boost-test, boost-thread, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+map/set too long
+
+# also in boost-filesystem, boost-graph, boost-json, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+bad locale name
+
+# also in boost-filesystem, boost-graph, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, poco, sail
+vector too long
+
+# also in boost-graph, boost-json, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+ios_base::badbit set
+ios_base::eofbit set
+ios_base::failbit set
+
+# also in cryptopp, curl, flatcc, libarchive, libbson, libcoap, libevent, libgit2, mongoose, nng, openssl, tomcrypt
+ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
+
+# also in boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+bad cast
+
+# also in boost-graph, boost-iostreams, boost-json, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+iostream
+iostream stream error
+
+# also in boost-chrono, boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+bad array new length
+
+# also in boost-chrono, boost-container, boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+Unknown exception
+
+# also in boost-chrono, boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-test, boost-thread, boost-wave, cryptopp, duktape, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+string too long
+
+# also in binn, boost-graph, boost-json, boost-test, cryptopp, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sdl2, sqlite3
+false
+
+# also in binn, boost-graph, boost-json, boost-test, cryptopp, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libarchive, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sail, sdl2, sqlite3
+true

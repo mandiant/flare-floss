@@ -1,0 +1,488 @@
+# Strings of wolfssl.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# common words and generic phrases
+Alert
+Attributes: \n
+Curves
+Finished
+Not Set
+curves
+
+# short tokens and byte fragments
+\tNULL
+ (0x
+ Au=
+ Enc=
+ Kx=
+ Mac=
++;<>\\
+.crl
+.der
+.pem
+/DC=
+/OU=
+/ST=
+0123456789ABCDEF"
+0123456789ABCDEF*
+0123456789ABCDEF91)!
+123456789ABCDEF91)!
+3des
+89ABCDEF*
+AECDH
+Auth
+CDEF
+CLNT
+EECDH
+EXPORT
+Genu
+HIGH
+_NULL
+_anon_
+aNULL
+c63w
+cAMD
+eNULL
+enti
+good
+ineI
+kRSA
+mail
+ntel
+tP> xP> |P>\x20
+
+# format strings with little literal text
+\n%12s
+       %04x:
+    %s
+   %*s
+ %d (0x%x)\n
+ %s(%d)
+%*s\x20
+%*s%d\n
+%*s%s%*s:%s\n
+%*s%s%s\n
+%*s%s: (%d bit)\n
+%*sCA:%s
+%*sCA:%s\n
+%-*.*s\n
+%-16s
+%04x -\x20
+%10s
+%1d\x20
+%4d%02d%02d%02d%02d%02dZ
+%4d:\x20
+%c%02X
+%c%4d%c
+%s %u (0x%x)\n
+%s%s%s,\x20
+%s=%s,\x20
+(0x%x)\x20
+:\n%*s
+:%02X
+:%02x
+:%s (%d)
+:[%02x]
+DNS:%s
+URI:%s
+email:%s
+
+# protocol keywords, header names, host names and URL parts
+\r\nContent-Length:\x20
+\r\nContent-Type:\x20
+\r\nHost:\x20
+ HTTP/1.1
+Cache-Control: no-cache
+application/ocsp-response
+
+# names that a standard defines: algorithms, OIDs, ASN.1 and TLS labels, PEM lines, SQL keywords
+-----
+/.rnd
+/CN=
+/UID=
+/contentType=
+/emailAddress=
+/favouriteDrink=
+/jurisdictionC=
+/jurisdictionST=
+/rfc822Mailbox=
+/x500UniqueIdentifier=
+1.3.6.1.5.5.7.3.2
+1.3.6.1.5.5.7.3.3
+1.3.6.1.5.5.7.3.4
+1.3.6.1.5.5.7.3.8
+1.3.6.1.5.5.7.3.9
+2.5.29.37.0
+4ABC9804F1746C08CA18217C32905E462E36CE3BE39E772C180E86039B2783A2EC07A28FB5C55DF06F4C52C9DE2BCBF6955817183995497CEA956AE515D2261898FA051015728E5A8AACAA68FFFFFFFFFFFFFFFF
+9ED529077096966D670C354E4ABC9804F1746C08CA18217C32905E462E36CE3BE39E772C180E86039B2783A2EC07A28FB5C55DF06F4C52C9DE2BCBF6955817183995497CEA956AE515D2261898FA051015728E5A8AACAA68FFFFFFFFFFFFFFFF
+: 4,ENCRYPTED\n
+ALL:eNULL
+ASN1 OID:\x20
+Any Extended Key Usage
+CRL Sign
+CRL extensions:
+Certificate Sign
+Certificate Status
+CertificateRequest
+CertificateVerify
+ClientHello
+Code Signing
+Coefficient:
+DEK-Info
+DHE-RSA-AES256-SHA
+Data Encipherment
+Decipher Only
+Digital Signature
+E-mail Protection
+Email Address:%s
+Encipher Only
+EncryptedExtensions
+FFDHE_2048
+FFDHE_3072
+FFDHE_4096
+FFDHE_6144
+FFDHE_8192
+Issuer:\x20
+Key Agreement
+Key Encipherment
+KeyUpdate
+Last Update:\x20
+ML_KEM_1024
+ML_KEM_512
+ML_KEM_768
+Modulus:\n
+Next Update:\x20
+Non Repudiation
+OCSP Signing
+OCSPSigning
+P-384
+P-521
+Prime1:
+Prime2:
+Private-Key: (%d bit)\n
+PrivateExponent:
+Proc-Type
+Public-Key: (
+RSA Private-Key: (%d bit, 2 primes)\n
+RSA Public-Key: (
+Requested extensions:
+Revocation Date:\x20
+Revoked Certificates:
+SECP224R1
+SECP256R1
+SHA512-224
+SHA512-256
+SHA512_224
+SHA512_256
+ServerHelloDone
+Signature Algorithm:\x20
+Subject:
+TLS 1.3, server CertificateVerify
+TLS Web Client Authentication
+TLS Web Server Authentication
+TLS_DHE_RSA_WITH_AES_256_CBC_SHA
+Time Stamping
+Version:
+X509v3 Authority Key Identifier:
+X509v3 CRL Number:
+X509v3 extensions:
+aes-128-gcm
+aes-192-gcm
+aes-256-gcm
+aes128-cbc
+aes128-ecb
+aes192-cbc
+aes192-ecb
+aes256-cbc
+aes256-ecb
+cRLSign
+chacha20-poly1305
+clientAuth
+close_notify
+codeSigning
+coefficient
+contentCommitment
+dataEncipherment
+decipherOnly
+des-ecb
+des-ede3
+digitalSignature
+emailProtection
+encipherOnly
+exponent1
+exponent2
+id-aes128-GCM
+id-aes192-GCM
+id-aes256-GCM
+keyAgreement
+keyCertSign
+keyEncipherment
+keyid:
+modulus
+nonRepudiation
+prime1
+prime2
+prime256v1
+privateExponent
+pub:\n
+revoked
+secp256r1
+secp384r1
+secp521r1
+serverAuth
+timeStamping
+x500UniqueIdentifier
+
+# operating system names: Windows API, DLLs, environment variables, libc functions
+RANDFILE
+ROOT
+
+# error messages that many programs use
+\tGeneral error:\x20
+Bad Function Arguments
+Bad arg
+Bad argument
+Bad function arguments
+Bad index value
+Bad parameters
+Invalid number
+Invalid or unsupported encoding
+Memory allocation error
+Memory allocation failure
+Message Digest Error
+Output buffer too small
+Unable to malloc memory
+Unsupported padding
+malloc failed
+memory error
+unknown error number
+
+# other generic strings
+ bit)\n
+
+# also in curl
+%02x:
+%s=%s
+1.3.6.1.5.5.7.3.1
+Content-Length:
+Content-Type:
+Transfer-Encoding:
+
+# also in libcoap
+P-256
+
+# also in libgit2
+Subject:\x20
+
+# also in libimobiledevice
+%u.%u
+
+# also in liblzma
+Memory allocation failed
+
+# also in libxml2
+bad arguments
+
+# also in mbedtls
+%02X%s
+-----BEGIN EC PRIVATE KEY-----
+-----BEGIN ENCRYPTED PRIVATE KEY-----
+-----BEGIN PRIVATE KEY-----
+-----BEGIN RSA PRIVATE KEY-----
+ServerHello
+
+# also in msvc_v143
+MEDIUM
+
+# also in openssl
+\n            Not After :\x20
+\n%*s
+            Not Before:\x20
+        Validity\n
+    Data:\n
+%*s%.*s
+%*s%s
+%02X:
+%02d%02d%02d%02d%02d%02dZ
+%02x%s
+%s%02x
+%s:\n
+(UNKNOWN)
+-----\n
+-----END\x20
+<INVALID>
+AEAD
+AES(128)
+AES(256)
+AES-128-CBC
+AES-192-CBC
+AES-256-CBC
+AESGCM(128)
+AESGCM(256)
+Bad time value
+CHACHA20/POLY1305(256)
+Certificate
+Certificate Request:\n
+Certificate Revocation List (CRL):\n
+Certificate:\n
+DES-CBC
+DES-EDE3-CBC
+ECDHE
+Exponent:
+Modulus:
+NIST CURVE: %s\n
+No Revoked Certificates.\n
+Private-Key
+Public-Key
+Public-Key: (%d bit)\n
+RSA-PSS
+SHAKE128
+SHAKE256
+SSL_CERT_DIR
+SSL_CERT_FILE
+SSLv3
+TLSv1
+aes192
+application/ocsp-request
+des-ede3-ecb
+des3
+keyid
+not available
+priv
+
+# also in tomcrypt
+chacha20
+
+# also in cryptopp, openssl
+ECDSA
+
+# also in curl, libmysql
+HOME
+
+# also in curl, mbedtls
+-----BEGIN CERTIFICATE-----
+-----BEGIN PUBLIC KEY-----
+
+# also in czmq, openssl
+%*s%s\n
+
+# also in libarchive, libhv
+\r\n\r\n
+
+# also in libarchive, openssl
+HMAC
+aes128
+aes256
+
+# also in mbedtls, openssl
+-----BEGIN\x20
+SHA224
+SHA256
+SHA3-256
+SHA3-384
+SHA3-512
+SHA384
+SHA512
+TLSv1.1
+TLSv1.3
+
+# also in msvc_v143, openssl
+DEFAULT
+
+# also in avro-c, cryptopp, msvc_v143
+333333
+
+# also in boost-test, curl, openssl
+(unknown)
+
+# also in cryptopp, msvc_v143, sdl2
+UUUUUU
+
+# also in curl, libuv, poco
+USERPROFILE
+
+# also in czmq, openssl, sail
+%02X
+
+# also in libarchive, mbedtls, openssl
+SHA1
+
+# also in libcoap, libsndfile, mbedtls
+ %02x
+
+# also in libmysql, mbedtls, openssl
+TLSv1.2
+
+# also in mbedtls, openssl, tomcrypt
+SHA3-224
+
+# also in boost-test, curl, libsndfile, openssl
+FALSE
+
+# also in jsoncpp, libhv, libsndfile, openssl
+None
+
+# also in libgit2, libhv, msvc_v143, openssl
+POST
+
+# also in libgit2, libimobiledevice, sail, sdl2
+%02x\x20
+
+# also in libsodium, mbedtls, mongoose, openssl
+6666666666666666
+
+# also in boost-json, boost-test, libsodium, mongoose, openssl
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+# also in boost-json, libarchive, libsndfile, mbedtls, openssl
+\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20
+
+# also in boost-test, cello, msvc_v143, openssl, sqlite3
+\x20\x20\x20\x20
+
+# also in curl, libcoap, libmysql, mongoose, sqlite3
+localhost
+
+# also in curl, libevent, libgit2, libhv, nng
+chunked
+
+# also in curl, libevent, libhv, mongoose, openssl
+%d.%d.%d.%d
+
+# also in czmq, libsrt, nng, openssl, raylib
+NONE
+
+# also in libxml2, msvc_v143, nng, openssl, raylib
+http://
+
+# also in boost-test, curl, libsndfile, msvc_v143, openssl, sail
+TRUE
+
+# also in curl, libarchive, libzip, openssl, sdl2, zlib
+%s%s%s
+
+# also in curl, libevent, libgit2, libhv, openssl, poco
+https
+
+# also in duktape, libbson, libgit2, msvc_v143, raylib, sail
+buffer
+
+# also in curl, libevent, libgit2, libhv, nng, openssl, poco
+http
+
+# also in curl, czmq, libbson, libcoap, oniguruma, openssl, sail, sqlite3
+%02x
+
+# also in czmq, libcoap, libevent, msvc_v143, openssl, raylib, sqlite3, tinyfiledialogs
+NULL
+
+# also in curl, libarchive, libcoap, libgit2, libmysql, libsrt, nng, openssl, sdl2
+@USVWATAUAVAWH
+
+# also in apr, cryptopp, curl, flatcc, libgit2, libsrt, libuv, libxml2, mbedtls, mongoose, nng, openssl
+unknown
+
+# also in cryptopp, curl, czmq, flatcc, jemalloc, libarchive, libcoap, libhv, libimobiledevice, libxml2, mbedtls, openssl, sqlite3
+0123456789ABCDEF

@@ -1,0 +1,152 @@
+# Strings of boost-test.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in apr
+kernel32
+
+# also in cello
+\n\x20\x20\x20\x20
+
+# also in cryptopp
+ file
+Info
+failed
+
+# also in cunit
+passed
+
+# also in curl
+ ->\x20
+
+# also in czmq
+stderr
+stdout
+
+# also in json-c
+success
+
+# also in libgit2
+unknown type
+
+# also in libhv
+, column\x20
+
+# also in libmysql
+.xml
+Warning
+
+# also in libxml2
+ ...
+<![CDATA[
+apos
+nothing
+quot
+
+# also in msvc_v143
+disabled
+
+# also in openssl
+ with\x20
+module
+random
+
+# also in raylib
+RegCloseKey
+RegQueryValueExA
+Win32
+
+# also in boost-wave, libuv
+no error
+
+# also in duktape, libimobiledevice
+Error
+
+# also in libgit2, openssl
+ and\x20
+
+# also in libmysql, openssl
+ for\x20
+
+# also in libxml2, msvc_v143
+short
+
+# also in curl, openssl, wolfssl
+(unknown)
+
+# also in boost-serialization, jsoncpp, msvc_v143, poco
+0123456789ABCDEFabcdef-+Xx
+0123456789ABCDEFabcdef-+XxPp
+
+# also in curl, libsndfile, openssl, wolfssl
+FALSE
+
+# also in boost-json, libsodium, mongoose, openssl, wolfssl
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+# also in cello, msvc_v143, openssl, sqlite3, wolfssl
+\x20\x20\x20\x20
+
+# also in czmq, libxml2, openssl, poco, sail
+warning
+
+# also in apr, duktape, libgit2, libmysql, openssl, sdl2
+(null)
+
+# also in curl, libevent, libgit2, libpcap, sdl2, sqlite3
+%s: %s
+
+# also in curl, libsndfile, msvc_v143, openssl, sail, wolfssl
+TRUE
+
+# also in hiredis, libgit2, mongoose, openssl, sail, zyre
+message
+
+# also in boost-graph, boost-wave, cryptopp, libhv, libmysql, libsrt, poco
+list too long
+
+# also in boost-serialization, curl, czmq, jemalloc, msvc_v143, openssl, raylib, sail
+version
+
+# also in boost-filesystem, boost-graph, boost-serialization, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+invalid string position
+
+# also in boost-graph, boost-serialization, boost-thread, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+map/set too long
+
+# also in boost-filesystem, boost-graph, boost-json, boost-serialization, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+bad locale name
+
+# also in boost-filesystem, boost-graph, boost-serialization, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, poco, sail
+vector too long
+
+# also in boost-graph, boost-json, boost-serialization, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+ios_base::badbit set
+ios_base::eofbit set
+ios_base::failbit set
+
+# also in boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+bad cast
+
+# also in boost-filesystem, cryptopp, czmq, jsoncpp, libbson, libgit2, libsndfile, libxml2, mongoose, msvc_v143, openssl, poco, sail
+error
+
+# also in boost-graph, boost-iostreams, boost-json, boost-serialization, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+iostream
+iostream stream error
+
+# also in boost-chrono, boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+bad array new length
+
+# also in boost-chrono, boost-container, boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+Unknown exception
+
+# also in boost-chrono, boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-thread, boost-wave, cryptopp, duktape, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+string too long
+
+# also in binn, boost-graph, boost-json, boost-serialization, cryptopp, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sdl2, sqlite3
+false
+
+# also in binn, boost-graph, boost-json, boost-serialization, cryptopp, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libarchive, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sail, sdl2, sqlite3
+true

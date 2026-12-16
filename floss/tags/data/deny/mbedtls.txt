@@ -1,0 +1,251 @@
+# Strings of mbedtls.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# common words and generic phrases
+ passed\n
+Session ID
+UNKNOWN_VALUE
+does not exist
+ephemeral
+fully
+not yet\x20
+own certificate
+partially
+passed\n
+passed\n\n
+peer certificate
+random bytes
+received
+record header
+reset
+server version
+session id
+skipped\n
+sole
+subsequent
+unexpected version
+unrecognized
+
+# short tokens and byte fragments
+$HnV
+****************
+....
+10001
+555555555555555555555555555555555555555555555555
+5555555555555555555555555555555555555555555555555555555555555550
+7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF8
+<= free
+<= read
+<= write
+=> free
+=> read
+=> write
+@ABCDEFGHIJKLMNO
+crt->
+
+# format strings with little literal text
+%c.%u
+%s #%d:\n
+%s%08x%08x%s
+=> %s
+error code: %i\n
+failed (%u)\n
+failed at %d\n
+failed at line %d\n
+invalid state %d
+
+# names that a standard defines: algorithms, OIDs, ASN.1 and TLS labels, PEM lines, SQL keywords
+-----BEGIN CERTIFICATE REQUEST-----
+-----BEGIN CERTIFICATE REQUEST-----\n
+-----BEGIN DH PARAMETERS-----
+-----BEGIN EC PRIVATE KEY-----\n
+-----BEGIN NEW CERTIFICATE REQUEST-----
+-----BEGIN PRIVATE KEY-----\n
+-----BEGIN PUBLIC KEY-----\n
+-----BEGIN RSA PRIVATE KEY-----\n
+-----BEGIN RSA PUBLIC KEY-----
+-----BEGIN X509 CRL-----
+-----END CERTIFICATE REQUEST-----
+-----END CERTIFICATE REQUEST-----\n
+-----END CERTIFICATE-----
+-----END DH PARAMETERS-----
+-----END EC PRIVATE KEY-----
+-----END EC PRIVATE KEY-----\n
+-----END ENCRYPTED PRIVATE KEY-----
+-----END NEW CERTIFICATE REQUEST-----
+-----END PRIVATE KEY-----
+-----END PRIVATE KEY-----\n
+-----END PUBLIC KEY-----
+-----END PUBLIC KEY-----\n
+-----END RSA PRIVATE KEY-----
+-----END RSA PRIVATE KEY-----\n
+-----END RSA PUBLIC KEY-----
+-----END X509 CRL-----
+AES 128
+AES 192
+AES 256
+Client application traffic secret
+Client handshake traffic secret
+DEK-Info: AES-128-CBC,
+DEK-Info: AES-192-CBC,
+DEK-Info: AES-256-CBC,
+DEK-Info: DES-EDE3-CBC,
+DTLSv1.0
+Handshake secret
+Master secret
+Proc-Type: 4,ENCRYPTED
+Resumption master secret
+SSLv3.0
+Server application traffic secret
+Server handshake traffic secret
+ecdsa_secp256r1_sha256
+ecdsa_secp384r1_sha384
+ecdsa_secp521r1_sha512
+ecdsa_sha1
+encrypted extensions
+iPAddress
+premaster secret
+rsa_pkcs1_sha1
+rsa_pkcs1_sha256
+rsa_pkcs1_sha384
+rsa_pkcs1_sha512
+rsa_pss_rsae_sha256
+server hello
+server key exchange
+
+# error messages that many programs use
+failed\n
+failed.\x20
+handshake timeout
+is illegal
+is unsupported
+setup failed\n\x20
+should never happen
+should not happen\n
+test execution failed\n
+ticket is expired
+timer expired
+unknown mode
+
+# also in curl
+-----BEGIN CERTIFICATE-----\n
+-----END CERTIFICATE-----\n
+timeout
+
+# also in libgit2
+buffer too small
+exists
+initial
+
+# also in libimobiledevice
+%04x:\x20
+
+# also in libsndfile
+  %s\n
+
+# also in openssl
+%s%s\n
+3.6.5
+DTLSv1.2
+RIPEMD160
+TLSv1.0
+client finished
+cookie
+extended master secret
+key expansion
+master secret
+server finished
+ticket
+
+# also in wolfssl
+%02X%s
+-----BEGIN EC PRIVATE KEY-----
+-----BEGIN ENCRYPTED PRIVATE KEY-----
+-----BEGIN PRIVATE KEY-----
+-----BEGIN RSA PRIVATE KEY-----
+ServerHello
+
+# also in boost-serialization, openssl
+signature
+
+# also in curl, libarchive
+@USVWAUAVAWH
+
+# also in curl, wolfssl
+-----BEGIN CERTIFICATE-----
+-----BEGIN PUBLIC KEY-----
+
+# also in openssl, raylib
+UUUUUUUUUUUUUUUU
+
+# also in openssl, wolfssl
+-----BEGIN\x20
+SHA224
+SHA256
+SHA3-256
+SHA3-384
+SHA3-512
+SHA384
+SHA512
+TLSv1.1
+TLSv1.3
+
+# also in curl, msvc_v143, openssl
+identity
+
+# also in libarchive, openssl, wolfssl
+SHA1
+
+# also in libcoap, libsndfile, wolfssl
+ %02x
+
+# also in libmysql, openssl, wolfssl
+TLSv1.2
+
+# also in openssl, tomcrypt, wolfssl
+SHA3-224
+
+# also in libpcap, msvc_v143, raylib, sdl2
+%d.%d
+
+# also in libsodium, mongoose, openssl, wolfssl
+6666666666666666
+
+# also in boost-json, libarchive, libsndfile, openssl, wolfssl
+\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20
+
+# also in cryptopp, libxml2, msvc_v143, openssl, poco, raylib, sail, sdl2
+Unknown
+
+# also in curl, czmq, libevent, libgit2, libmysql, nng, openssl, sqlite3
+%s%s
+
+# also in czmq, libarchive, liblzma, libsrt, msvc_v143, openssl, raylib, sdl2
+UNKNOWN
+
+# also in apr, cryptopp, curl, flatcc, libgit2, libsrt, libuv, libxml2, mongoose, nng, openssl, wolfssl
+unknown
+
+# also in cryptopp, curl, czmq, flatcc, jemalloc, libarchive, libcoap, libhv, libimobiledevice, libxml2, openssl, sqlite3, wolfssl
+0123456789ABCDEF
+
+# also in curl, duktape, libarchive, libevent, libsndfile, libxml2, mongoose, msvc_v143, nng, openssl, poco, sail, sdl2, sqlite3
+none
+
+# also in boost-json, expat, json-c, libarchive, libcoap, libevent, libgit2, liblzma, libmysql, libpcap, nng, openssl, raylib, sail, sdl2
+@SUVWAVH
+
+# also in czmq, libarchive, libevent, libgit2, libimobiledevice, liblzma, libmysql, libsndfile, libxml2, libzip, nng, openssl, raylib, sail, sdl2, sqlite3
+@SVWH
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mongoose, msvc_v143, openssl, parson, poco, sdl2, sqlite3
+false
+
+# also in avro-c, boost-json, cello, curl, czmq, expat, json-c, libarchive, libbson, libcoap, libevent, libgit2, libhv, libimobiledevice, liblzma, libmysql, libsndfile, libuv, libxml2, libzip, mongoose, nng, openssl, raylib, sail, sdl2, sqlite3
+@SUVWH
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libarchive, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mongoose, msvc_v143, openssl, parson, poco, sail, sdl2, sqlite3
+true

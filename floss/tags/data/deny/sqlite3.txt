@@ -1,0 +1,311 @@
+# Strings of sqlite3.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# common words and generic phrases
+ format
+access
+an index
+byte k
+column%d
+drop
+exclusive
+foreign key
+full
+hidden
+immutable
+incremental
+indexed
+interrupted
+memory
+misuse
+parameters
+real
+reserve
+rowid
+stored
+unopened
+virtual
+virtual table
+
+# short tokens and byte fragments
+,\n\x20\x20
+-9e999
+456789ABCDEF
+89ABCDEF
+9e999
+@SVWAWH
+@SVWD
+@WAVH
+EGIN
+aTR'
+fffff
+sissii
+
+# format strings with little literal text
+ %llu
+ %s%s
+"%w"\x20
+%!.*f
+%!.*g
+%!.15g
+%!.20e
+%!0.17g
+%.*s %s%s
+%.*s%s
+%.*s%s%s
+%.*s, %s%s
+%.*z:%u
+%.4c%s%.16c
+%Q%s
+%c"%s"
+%c?)
+%d:%s
+%s %S
+%s %S%s
+%s in "%s"
+%s.%s.%s
+%s.%z
+%s: %s.%s
+%s: %s.%s.%s
+%s=?
+%z - %s
+'%.*q'
+("%s"
+."%.*s"
+.%.*s
+..%s
+/* %s */\x20
+0x%x:%s
+ANY(%s)
+INDEX %d
+INDEX %s
+[%lld]
+
+# names that a standard defines: algorithms, OIDs, ASN.1 and TLS labels, PEM lines, SQL keywords
+ AND\x20
+ EXISTS
+ UNIQUE
+ USING\x20
+AFTER
+BEFORE
+BEGIN
+CASCADE
+COMMIT
+CREATE\x20
+CREATE TABLE\x20
+DISTINCT
+EXCEPT
+FIRST
+GROUP BY
+INTEGER
+INTERSECT
+LAST
+LEFT
+LIMIT
+MATCH
+NO ACTION
+ORDER
+ORDER BY
+ORDER BY clause
+PRIMARY KEY
+RESTRICT
+RIGHT
+ROLLBACK
+ROWID
+SCAN
+SET DEFAULT
+SET NULL
+TABLE
+UNION
+UNION ALL
+UNIQUE
+UPDATE
+USING
+VIEW
+coalesce
+insert
+like
+trigger
+
+# error messages that many programs use
+Recursion limit
+cannot open file
+corrupt database
+database corruption
+integer overflow
+not authorized
+
+# other generic strings
+-- %s
+922337203685477580
+<expr>
+_init
+ady exists
+n progress
+ng as main database
+nolock
+saction
+
+# also in avro-c
+%s.%s
+
+# also in boost-json
+@USVWAVH
+
+# also in curl
+SETUP
+
+# also in czmq
+main
+
+# also in json-c
+replace
+
+# also in jsoncpp
+%.*f
+
+# also in libgit2
+cache
+master
+
+# also in libhv
+DELETE
+json
+
+# also in libxml2
+schema
+
+# also in mongoose
+%s%c%s
+
+# also in msvc_v143
+GROUP
+table
+temp
+
+# also in openssl
+always
+excluded
+file:
+generated
+
+# also in sdl2
+\\\\?\\
+normal
+view
+
+# also in curl, libarchive
+BINARY
+
+# also in curl, libhv
+SEARCH
+
+# also in libarchive, libgit2
+@VAVAWH
+
+# also in libbson, libxml2
+integer
+
+# also in libgit2, msvc_v143
+stat
+
+# also in raylib, sdl2
+@VAVH
+
+# also in boost-json, curl, libpcap
+syntax error
+
+# also in curl, libxml2, raylib
+@SUVAVAWH
+
+# also in libgit2, liblzma, nng
+@UWAVH
+
+# also in libgit2, libsndfile, nng
+@SVAVH
+
+# also in libpcap, libxml2, openssl
+[%d]
+
+# also in curl, libarchive, libpcap, zlib
+out of memory
+
+# also in jemalloc, json-c, mongoose, openssl
+%llu
+
+# also in libarchive, liblzma, libxml2, sdl2
+@SVWAVAWH
+
+# also in libgit2, msvc_v143, raylib, sdl2
+index
+
+# also in libsrt, openssl, poco, raylib
+invalid
+
+# also in libxml2, msvc_v143, raylib, sdl2
+count
+
+# also in boost-filesystem, boost-json, libgit2, libxml2, msvc_v143
+unknown error
+
+# also in boost-test, cello, msvc_v143, openssl, wolfssl
+\x20\x20\x20\x20
+
+# also in curl, libcoap, libmysql, mongoose, wolfssl
+localhost
+
+# also in libarchive, openssl, raylib, sail, sdl2
+mode
+
+# also in boost-test, curl, libevent, libgit2, libpcap, sdl2
+%s: %s
+
+# also in curl, libcoap, libhv, libmysql, mongoose, openssl
+%.*s
+
+# also in curl, czmq, libbson, libcoap, oniguruma, openssl, sail, wolfssl
+%02x
+
+# also in curl, czmq, libevent, libgit2, libmysql, mbedtls, nng, openssl
+%s%s
+
+# also in curl, libcoap, libev, libevent, libgit2, nng, openssl, sdl2
+@SUVWATAVAWH
+
+# also in czmq, libcoap, libevent, msvc_v143, openssl, raylib, tinyfiledialogs, wolfssl
+NULL
+
+# also in jemalloc, libarchive, libgit2, mongoose, msvc_v143, openssl, sail, sdl2
+size
+
+# also in avro-c, curl, jemalloc, json-c, libbson, libgit2, libmysql, mongoose, openssl
+%lld
+
+# also in cryptopp, curl, libarchive, libgit2, libsrt, libxml2, mongoose, msvc_v143, openssl, poco, raylib
+file
+
+# also in cryptopp, curl, czmq, flatcc, jemalloc, libarchive, libcoap, libhv, libimobiledevice, libxml2, mbedtls, openssl, wolfssl
+0123456789ABCDEF
+
+# also in avro-c, boost-json, czmq, duktape, jansson, json-c, jsoncpp, libbson, libhv, libxml2, mongoose, openssl, parson, poco
+null
+
+# also in curl, duktape, libarchive, libevent, libsndfile, libxml2, mbedtls, mongoose, msvc_v143, nng, openssl, poco, sail, sdl2
+none
+
+# also in czmq, libarchive, libevent, libgit2, libimobiledevice, liblzma, libmysql, libsndfile, libxml2, libzip, mbedtls, nng, openssl, raylib, sail, sdl2
+@SVWH
+
+# also in boost-json, curl, json-c, libarchive, libevent, libgit2, libhv, liblzma, libmysql, libsndfile, libxml2, libzip, lmdb, mongoose, nng, openssl, raylib, sdl2
+@SUVWATAUAVAWH
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sdl2
+false
+
+# also in avro-c, boost-json, cello, curl, czmq, expat, json-c, libarchive, libbson, libcoap, libevent, libgit2, libhv, libimobiledevice, liblzma, libmysql, libsndfile, libuv, libxml2, libzip, mbedtls, mongoose, nng, openssl, raylib, sail, sdl2
+@SUVWH
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libarchive, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sail, sdl2
+true

@@ -1,0 +1,194 @@
+# Strings of libevent.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in curl
+%%%02X
+
+# also in libhv
+%s %s HTTP/%d.%d\r\n
+HTTP/%d.%d %d %s\r\n
+LOCK
+MKCOL
+MOVE
+NtCancelIoFileEx
+NtCreateKeyedEvent
+NtReleaseKeyedEvent
+NtWaitForKeyedEvent
+PROPFIND
+PROPPATCH
+Switching Protocols
+UNLOCK
+getsockname
+text/html
+
+# also in libmysql
+GetAdaptersAddresses
+iphlpapi.dll
+
+# also in libpcap
+malloc
+
+# also in msvc_v143
+Close
+GetSystemTimePreciseAsFileTime
+signal
+
+# also in openssl
+%s: out of memory
+@SAVAWH
+
+# also in boost-filesystem, libhv
+NtCreateFile
+
+# also in curl, czmq
+domain
+
+# also in curl, libgit2
+0\r\n\r\n
+
+# also in curl, libhv
+%x\r\n
+100-continue
+Date
+Expect
+Proxy-Connection
+
+# also in czmq, msvc_v143
+%I64u
+
+# also in libarchive, libhv
+COPY
+
+# also in libarchive, sdl2
+@USVAWH
+
+# also in libcoap, libhv
+[%s]:%d
+
+# also in libcoap, libmysql
+read
+
+# also in libgit2, raylib
+filter
+
+# also in libhv, libuv
+NtDeviceIoControlFile
+RtlNtStatusToDosError
+
+# also in libhv, nng
+Sec-WebSocket-Accept
+
+# also in libpcap, openssl
+getaddrinfo
+
+# also in boost-serialization, libhv, mongoose
+&gt;
+&lt;
+
+# also in curl, libhv, openssl
+keep-alive
+
+# also in libbson, openssl, sail
+options
+
+# also in libcoap, libhv, nng
+websocket
+
+# also in libgit2, libhv, openssl
+PATCH
+
+# also in libhv, mongoose, nng
+Sec-WebSocket-Key
+Sec-WebSocket-Protocol
+
+# also in curl, czmq, libcoap, libhv
+%s:%d
+
+# also in curl, czmq, libmysql, tre
+No error
+
+# also in curl, libarchive, libhv, nng
+application/octet-stream
+
+# also in curl, libgit2, nng, sdl2
+%s: %s\r\n
+
+# also in curl, libhv, nng, openssl
+Connection
+Host
+close
+
+# also in czmq, libarchive, libhv, nng
+socket
+
+# also in apr, boost-serialization, libhv, libxml2, mongoose
+&amp;
+&quot;
+
+# also in apr, curl, czmq, libhv, libmysql
+127.0.0.1
+
+# also in curl, libcoap, libhv, libimobiledevice, nng
+Upgrade
+
+# also in curl, libgit2, libhv, mongoose, nng
+Transfer-Encoding
+
+# also in curl, libgit2, libhv, nng, wolfssl
+chunked
+
+# also in curl, libhv, mongoose, openssl, wolfssl
+%d.%d.%d.%d
+
+# also in czmq, jemalloc, libmysql, poco, sail
+debug
+
+# also in boost-iostreams, liblzma, libmysql, msvc_v143, nng, raylib
+kernel32.dll
+
+# also in boost-test, curl, libgit2, libpcap, sdl2, sqlite3
+%s: %s
+
+# also in curl, libgit2, libhv, libxml2, nng, openssl
+Content-Type
+
+# also in curl, libgit2, libhv, mongoose, nng, openssl
+Content-Length
+
+# also in curl, libgit2, libhv, openssl, poco, wolfssl
+https
+
+# also in curl, libgit2, libhv, nng, openssl, poco, wolfssl
+http
+
+# also in curl, czmq, libgit2, libmysql, mbedtls, nng, openssl, sqlite3
+%s%s
+
+# also in curl, libcoap, libev, libgit2, nng, openssl, sdl2, sqlite3
+@SUVWATAVAWH
+
+# also in czmq, libcoap, msvc_v143, openssl, raylib, sqlite3, tinyfiledialogs, wolfssl
+NULL
+
+# also in apr, cryptopp, curl, jemalloc, libarchive, libcoap, libgit2, libmysql, mongoose, openssl, poco, sdl2
+0123456789abcdef
+
+# also in boost-serialization, cryptopp, curl, flatcc, libarchive, libbson, libcoap, libgit2, mongoose, nng, openssl, tomcrypt
+ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
+
+# also in curl, duktape, libarchive, libsndfile, libxml2, mbedtls, mongoose, msvc_v143, nng, openssl, poco, sail, sdl2, sqlite3
+none
+
+# also in boost-json, expat, json-c, libarchive, libcoap, libgit2, liblzma, libmysql, libpcap, mbedtls, nng, openssl, raylib, sail, sdl2
+@SUVWAVH
+
+# also in czmq, libarchive, libgit2, libimobiledevice, liblzma, libmysql, libsndfile, libxml2, libzip, mbedtls, nng, openssl, raylib, sail, sdl2, sqlite3
+@SVWH
+
+# also in boost-json, curl, json-c, libarchive, libgit2, libhv, liblzma, libmysql, libsndfile, libxml2, libzip, lmdb, mongoose, nng, openssl, raylib, sdl2, sqlite3
+@SUVWATAUAVAWH
+
+# also in avro-c, boost-json, cello, curl, czmq, expat, json-c, libarchive, libbson, libcoap, libgit2, libhv, libimobiledevice, liblzma, libmysql, libsndfile, libuv, libxml2, libzip, mbedtls, mongoose, nng, openssl, raylib, sail, sdl2, sqlite3
+@SUVWH
