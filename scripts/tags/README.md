@@ -46,6 +46,11 @@ query_string.py     →  lookup GP tags     (debug / inspection)
 $ python scripts/tags/build_oss_db.py --libraries zlib curl --output-dir floss/tags/data/oss
 ```
 
+After the merge, the script removes the strings of the deny lists in `floss/tags/data/deny/` and logs a
+warning for strings that two or more databases still hold (see the
+[readme](../../floss/tags/data/oss/readme.md#deny-lists)). `--add-shared` adds those strings to the deny
+lists for review, and `--filter-only` applies the deny lists to the existing databases without a build.
+
 ## VirusTotal feed sampling
 
 `fetch_vt_hashes.py` downloads hashes for relevant file types from the VT feed over a time range (requires `virustotal3` and API credentials).

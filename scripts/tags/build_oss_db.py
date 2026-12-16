@@ -25,12 +25,17 @@ This script automates the "vcpkg & jh" technique described in readme.md:
 It is intentionally modular so the underlying extractor (jh today) can be
 swapped for a more minimal tool later without rewriting the orchestration.
 
-Strings are NOT deduped across libraries: a string observed in both zlib
-and curl (e.g. when zlib is vendored into curl) stays in both databases.
-The query tagger already emits one ``#<library>`` tag per matching
-database, so the consumer can see the overlap directly. Within a single
-library, the same string still collapses to one entry (when
-``--no-deduplicate`` is not passed).
+Within a single library, the same string collapses to one entry (when
+``--no-deduplicate`` is not passed). After the merge, the strings of each
+database's reviewed deny list (``floss/tags/data/deny/<database>.txt``) are
+removed from that database; this covers the extra databases, such as the
+MSVC CRT, too.
+
+A string that two or more databases still hold cannot tell the libraries
+apart. The script logs a warning for each database that has such strings, but
+does not remove them. ``--add-shared`` adds them to the deny lists, in blocks
+under a comment that lists the other databases, for a person to review.
+``--filter-only`` applies the deny lists to the existing databases without a build.
 """
 
 from __future__ import annotations
@@ -46,8 +51,9 @@ import logging
 import pathlib
 import argparse
 import subprocess
-from typing import Set, Dict, List, Tuple, Callable, Optional
-from dataclasses import dataclass
+from typing import Set, Dict, List, Tuple, Callable, Optional, Sequence
+from collections import Counter
+from dataclasses import field, dataclass
 
 from floss.tags import data_root
 
@@ -76,6 +82,8 @@ class BuildConfig:
     vcpkg_root: Optional[pathlib.Path]
     jh_path: Optional[pathlib.Path]
     lancelot_dir: Optional[pathlib.Path]
+    deny_dir: pathlib.Path
+    extra_databases: Tuple[pathlib.Path, ...] = ()
     deduplicate: bool = True
     continue_on_error: bool = False
 
@@ -599,6 +607,174 @@ def merge_entries(
     return list(seen.values())
 
 
+_DENY_UNESCAPES = {"\\": "\\", "t": "\t", "n": "\n", "r": "\r", "#": "#"}
+
+
+def _unescape_deny_line(line: str) -> str:
+    out: List[str] = []
+    i = 0
+    while i < len(line):
+        c = line[i]
+        if c != "\\":
+            out.append(c)
+            i += 1
+            continue
+        code = line[i + 1 : i + 2]
+        if code in _DENY_UNESCAPES:
+            out.append(_DENY_UNESCAPES[code])
+            i += 2
+        elif code == "x" and re.fullmatch(r"[0-9a-fA-F]{2}", line[i + 2 : i + 4]):
+            out.append(chr(int(line[i + 2 : i + 4], 16)))
+            i += 4
+        else:
+            raise ValueError(f"unknown escape sequence {line[i:i + 4]!r}")
+    return "".join(out)
+
+
+def parse_deny_list(text: str) -> List[str]:
+    """Parse the text of a deny list into its strings.
+
+    A line that starts with ``#`` is a comment and an empty line is ignored.
+    Each other line is one string. ``\\\\``, ``\\t``, ``\\n``, ``\\r``,
+    ``\\xNN`` and ``\\#`` (for a leading ``#``) stand for characters that a
+    line cannot hold. Trailing whitespace is an error, because editors remove
+    it silently: write ``\\x20`` instead.
+
+    Raises:
+        ValueError: if a line has trailing whitespace or an unknown escape sequence.
+    """
+    strings: List[str] = []
+    for number, line in enumerate(text.split("\n"), start=1):
+        line = line.removesuffix("\r")
+        if not line or line.startswith("#"):
+            continue
+        if line != line.rstrip(" \t"):
+            raise ValueError(f"line {number}: trailing whitespace, write it as \\x20 or \\t")
+        try:
+            strings.append(_unescape_deny_line(line))
+        except ValueError as exc:
+            raise ValueError(f"line {number}: {exc}") from exc
+    return strings
+
+
+def escape_deny_string(string: str) -> str:
+    """Render a string as one deny list line that `parse_deny_list` reads back as the same string.
+
+    Raises:
+        ValueError: if the string is empty, because an empty line is not a string.
+    """
+    if not string:
+        raise ValueError("a deny list cannot hold the empty string")
+    out: List[str] = []
+    for c in string:
+        if c == "\\":
+            out.append("\\\\")
+        elif c == "\t":
+            out.append("\\t")
+        elif c == "\n":
+            out.append("\\n")
+        elif c == "\r":
+            out.append("\\r")
+        elif ord(c) < 0x20 or ord(c) == 0x7F:
+            out.append(f"\\x{ord(c):02x}")
+        else:
+            out.append(c)
+    line = "".join(out)
+    if line.startswith("#"):
+        line = "\\" + line
+    kept = line.rstrip(" ")
+    return kept + "\\x20" * (len(line) - len(kept))
+
+
+def load_deny_lists(deny_dir: pathlib.Path) -> Dict[str, Set[str]]:
+    """Read the deny list of each database: ``<deny_dir>/<database>.txt``. A missing directory has none.
+
+    Raises:
+        BuildError: if a deny list cannot be parsed.
+    """
+    lists: Dict[str, Set[str]] = {}
+    for path in sorted(deny_dir.glob("*.txt")):
+        try:
+            lists[path.stem] = set(parse_deny_list(path.read_text(encoding="utf-8")))
+        except ValueError as exc:
+            raise BuildError(f"{path}: {exc}") from exc
+    return lists
+
+
+@dataclass
+class FilterResult:
+    databases: Dict[str, List[dict]]
+    num_denied: Dict[str, int]
+
+
+def filter_databases(databases: Dict[str, List[dict]], deny: Dict[str, Set[str]]) -> FilterResult:
+    """Remove the strings of each database's deny list from that database.
+
+    Raises:
+        BuildError: if a deny list has no database.
+    """
+    unknown = sorted(set(deny) - set(databases))
+    if unknown:
+        raise BuildError(f"deny lists without a database: {', '.join(unknown)}")
+    filtered: Dict[str, List[dict]] = {}
+    num_denied: Dict[str, int] = {}
+    for name, entries in databases.items():
+        denied = deny.get(name, set())
+        filtered[name] = [entry for entry in entries if entry["string"] not in denied]
+        if len(filtered[name]) != len(entries):
+            num_denied[name] = len(entries) - len(filtered[name])
+    return FilterResult(filtered, num_denied)
+
+
+def find_shared_strings(databases: Dict[str, List[dict]]) -> Dict[str, Dict[str, Tuple[str, ...]]]:
+    """Find, for each database, its strings that other databases also hold, with those other databases."""
+    holders: Dict[str, Set[str]] = {}
+    for name, entries in databases.items():
+        for entry in entries:
+            holders.setdefault(entry["string"], set()).add(name)
+    shared: Dict[str, Dict[str, Tuple[str, ...]]] = {}
+    for name, entries in databases.items():
+        for entry in entries:
+            others = tuple(sorted(holders[entry["string"]] - {name}))
+            if others:
+                shared.setdefault(name, {})[entry["string"]] = others
+    return shared
+
+
+def render_shared_deny_block(shared: Dict[str, Tuple[str, ...]]) -> str:
+    """Render deny list lines for shared strings, grouped under a comment such as ``# also in curl, openssl``."""
+    groups: Dict[Tuple[str, ...], List[str]] = {}
+    for string, others in shared.items():
+        groups.setdefault(others, []).append(string)
+    lines: List[str] = []
+    for others, strings in sorted(groups.items(), key=lambda group: (len(group[0]), group[0])):
+        lines += ["", f"# also in {', '.join(others)}"]
+        lines += [escape_deny_string(string) for string in sorted(strings)]
+    return "\n".join(lines) + "\n"
+
+
+def render_deny_list_header(name: str) -> str:
+    return (
+        f"# Strings of {name}.jsonl.gz that do not show that the library is in a program.\n"
+        "#\n"
+        "# build_oss_db.py removes them from the database. Format: see\n"
+        '# floss/tags/data/oss/readme.md, section "Deny lists".\n'
+    )
+
+
+def warn_shared_strings(databases: Dict[str, List[dict]], max_examples: int = 5) -> Dict[str, int]:
+    """Log a warning for each database whose strings other databases also hold. Returns the counts by database."""
+    shared = find_shared_strings(databases)
+    for name, strings in sorted(shared.items()):
+        examples = ", ".join(
+            f"{string!r} ({', '.join(others)})" for string, others in sorted(strings.items())[:max_examples]
+        )
+        logger.warning("%s: %d strings that other databases also hold, e.g. %s", name, len(strings), examples)
+    if shared:
+        logger.warning("run build_oss_db.py --add-shared to add them to the deny lists for review")
+    return {name: len(strings) for name, strings in shared.items()}
+
+
 # Max +/-/~ lines per library in the CI log summary (build_diff.txt).
 DIFF_MAX_LINES_PER_LIBRARY = 100
 # Shorter per-library cap for the PR description body.
@@ -876,30 +1052,177 @@ def write_library_database(
     converter: Converter,
     existing_entries: List[dict],
 ) -> LibraryMetrics:
-    """Write the per-library JSONL.gz and update metrics. Returns metrics.
+    """Write the per-library JSONL.gz and update metrics. Returns metrics."""
+    write_database(metrics.library, entries, output_dir / f"{metrics.library}.jsonl.gz", converter, existing_entries)
+    metrics.total_entries = len(entries)
+    return metrics
+
+
+def write_database(
+    name: str,
+    entries: List[dict],
+    output_path: pathlib.Path,
+    converter: Converter,
+    existing_entries: List[dict],
+) -> None:
+    """Write one database file, or remove it when it has no entries.
 
     Leaves the file untouched when ``existing_entries`` has the same canonical
     content, so a rebuild with no changes produces no git diff.
     """
-    output_path = output_dir / f"{metrics.library}.jsonl.gz"
-
     if not entries:
         if output_path.exists():
             output_path.unlink()
-        logger.info("%s: removed empty database %s", metrics.library, output_path)
+        logger.info("%s: removed empty database %s", name, output_path)
     elif serialize_entries(existing_entries) == serialize_entries(entries):
-        logger.info(
-            "%s: no entry changes; leaving %s untouched (%d entries)",
-            metrics.library,
-            output_path,
-            len(entries),
-        )
+        logger.info("%s: no entry changes; leaving %s untouched (%d entries)", name, output_path, len(entries))
     else:
         converter.write(entries, output_path)
-        logger.info("%s: wrote %s (%d entries)", metrics.library, output_path, len(entries))
+        logger.info("%s: wrote %s (%d entries)", name, output_path, len(entries))
 
-    metrics.total_entries = len(entries)
-    return metrics
+
+def _database_name(path: pathlib.Path) -> str:
+    # path.name looks like "<lib>.jsonl.gz"; Path.stem would only strip ".gz".
+    suffix = ".jsonl.gz"
+    if path.name.endswith(suffix):
+        return path.name[: -len(suffix)]
+    return path.stem
+
+
+def run_add_shared(config: BuildConfig) -> int:
+    """Add the strings that two or more databases hold, after the deny lists, to the deny lists. Changes no database.
+
+    Raises:
+        BuildError: if a deny list cannot be parsed or has no database.
+    """
+    paths = {_database_name(path): path for path in sorted(config.output_dir.glob("*.jsonl.gz"))}
+    for path in config.extra_databases:
+        if _database_name(path) in paths:
+            raise BuildError(f"two databases have the name {_database_name(path)}")
+        paths[_database_name(path)] = path
+    databases = {name: load_existing_entries(path) for name, path in paths.items()}
+    filtered = filter_databases(databases, load_deny_lists(config.deny_dir))
+    config.deny_dir.mkdir(parents=True, exist_ok=True)
+    for name, strings in sorted(find_shared_strings(filtered.databases).items()):
+        deny_path = config.deny_dir / f"{name}.txt"
+        text = deny_path.read_text(encoding="utf-8") if deny_path.exists() else render_deny_list_header(name)
+        deny_path.write_text(text + render_shared_deny_block(strings), encoding="utf-8")
+        logger.info("%s: added %d shared strings to %s", name, len(strings), deny_path)
+    return 0
+
+
+def run_filter(config: BuildConfig, converter: Converter) -> int:
+    """Apply the filters to the existing databases, without a build."""
+    config.output_dir.mkdir(parents=True, exist_ok=True)
+    write_databases(config, converter, [], {})
+    return 0
+
+
+def write_databases(
+    config: BuildConfig,
+    converter: Converter,
+    metrics: List[LibraryMetrics],
+    per_library_new: Dict[str, List[dict]],
+) -> None:
+    """Merge the new entries into the existing databases, apply the deny lists, and write the changed databases.
+
+    Raises:
+        BuildError: if a deny list cannot be parsed or has no database, or if two databases have the same name.
+    """
+    # Discover all existing .jsonl.gz databases in the output directory. These
+    # include libraries we are rebuilding (whose fresh entries will be merged
+    # in) and libraries we are leaving alone.
+    existing_files = sorted(config.output_dir.glob("*.jsonl.gz"))
+
+    # Snapshot pre-merge contents for rebuilt libraries so we can emit a
+    # human-readable text diff after writing (gzipped JSONL is opaque in PRs).
+    existing_by_lib: Dict[str, List[dict]] = {}
+    merged: Dict[str, List[dict]] = {}
+    for path in existing_files:
+        lib = _database_name(path)
+        existing = load_existing_entries(path)
+        existing_by_lib[lib] = existing
+        if lib in per_library_new:
+            merged[lib] = merge_entries(per_library_new[lib], existing, config.deduplicate)
+        elif existing:
+            merged[lib] = existing
+
+    # Libraries being built for the first time (no pre-existing file).
+    for lib, new_entries in per_library_new.items():
+        if lib not in merged:
+            merged[lib] = list(new_entries)
+
+    # The extra databases (such as the MSVC CRT) are not built here, but the
+    # filters cover them too.
+    extra_paths: Dict[str, pathlib.Path] = {}
+    for path in config.extra_databases:
+        name = _database_name(path)
+        if name in merged or name in extra_paths:
+            raise BuildError(f"two databases have the name {name}")
+        extra_paths[name] = path
+        existing_by_lib[name] = load_existing_entries(path)
+        merged[name] = existing_by_lib[name]
+
+    filtered = filter_databases(merged, load_deny_lists(config.deny_dir))
+    for name, count in sorted(filtered.num_denied.items()):
+        logger.info("%s: removed %d denied strings", name, count)
+    num_shared = warn_shared_strings(filtered.databases)
+
+    # Write rebuilt libraries, update their metrics, and collect entry diffs.
+    library_diffs: List[LibraryDiff] = []
+    for metric in metrics:
+        if metric.error:
+            logger.warning("%s: skipping database write due to build error", metric.library)
+            continue
+        entries = filtered.databases.get(metric.library, [])
+        old_entries = existing_by_lib.get(metric.library, [])
+        library_diffs.append(diff_library_entries(metric.library, old_entries, entries))
+        write_library_database(metric, entries, config.output_dir, converter, existing_entries=old_entries)
+
+    # A database that was not rebuilt changes when the filters remove strings from it.
+    built = {metric.library for metric in metrics}
+    for name in sorted(set(merged) - built):
+        entries = filtered.databases[name]
+        old_entries = existing_by_lib.get(name, [])
+        if serialize_entries(entries) == serialize_entries(old_entries):
+            continue
+        library_diffs.append(diff_library_entries(name, old_entries, entries))
+        path = extra_paths.get(name, config.output_dir / f"{name}.jsonl.gz")
+        write_database(name, entries, path, converter, old_entries)
+
+    summary = {
+        "triplet": config.triplet,
+        "compiler": config.compiler,
+        "profile": config.profile,
+        "libraries": [m.as_dict() for m in metrics],
+        "successful": sum(1 for m in metrics if not m.error),
+        "failed": sum(1 for m in metrics if m.error),
+        "num_denied": filtered.num_denied,
+        "num_shared": num_shared,
+    }
+
+    metrics_path = config.output_dir / "build_metrics.json"
+    metrics_path.write_text(json.dumps(summary, indent=2))
+    logger.info("wrote metrics to %s", metrics_path)
+
+    # Capped CI log summary (up to 100 change lines per library).
+    diff_text = format_build_diff(library_diffs, max_lines_per_library=DIFF_MAX_LINES_PER_LIBRARY)
+    diff_path = config.output_dir / "build_diff.txt"
+    diff_path.write_text(diff_text, encoding="utf-8")
+    logger.info("wrote entry-level diff to %s", diff_path)
+
+    # Markdown report for the GitHub PR description: ## heading per library,
+    # each with its own ```diff fence (20 change lines per library).
+    pr_diff_text = format_build_diff_markdown(library_diffs, max_lines_per_library=DIFF_PR_MAX_LINES_PER_LIBRARY)
+    pr_diff_path = config.output_dir / "build_diff_pr.txt"
+    pr_diff_path.write_text(pr_diff_text, encoding="utf-8")
+    logger.info("wrote PR entry-level diff to %s", pr_diff_path)
+
+    # Log a short preview so local/CI logs also surface the change.
+    for line in pr_diff_text.splitlines()[:30]:
+        logger.info("diff: %s", line)
+    if pr_diff_text.count("\n") > 30:
+        logger.info("diff: ... (see %s / %s for full reports)", diff_path, pr_diff_path)
 
 
 def run_build(
@@ -931,82 +1254,7 @@ def run_build(
             if not config.continue_on_error:
                 break
 
-    # Discover all existing .jsonl.gz databases in the output directory. These
-    # include libraries we are rebuilding (whose fresh entries will be merged
-    # in) and libraries we are leaving alone. Strings are NOT deduped across
-    # libraries: a string that appears in both zlib and curl (e.g. when zlib
-    # is vendored into curl) stays in both databases. The query tagger already
-    # emits one #library tag per matching database, so the consumer can see
-    # the overlap directly.
-    existing_files = sorted(config.output_dir.glob("*.jsonl.gz"))
-
-    def _lib_name_from_path(p: pathlib.Path) -> str:
-        # p.name looks like "<lib>.jsonl.gz"; Path.stem would only strip ".gz".
-        suffix = ".jsonl.gz"
-        if p.name.endswith(suffix):
-            return p.name[: -len(suffix)]
-        return p.stem
-
-    # Snapshot pre-merge contents for rebuilt libraries so we can emit a
-    # human-readable text diff after writing (gzipped JSONL is opaque in PRs).
-    existing_by_lib: Dict[str, List[dict]] = {}
-    merged: Dict[str, List[dict]] = {}
-    for path in existing_files:
-        lib = _lib_name_from_path(path)
-        existing = load_existing_entries(path)
-        existing_by_lib[lib] = existing
-        if lib in per_library_new:
-            merged[lib] = merge_entries(per_library_new[lib], existing, config.deduplicate)
-        elif existing:
-            merged[lib] = existing
-
-    # Libraries being built for the first time (no pre-existing file).
-    for lib, new_entries in per_library_new.items():
-        if lib not in merged:
-            merged[lib] = list(new_entries)
-
-    # Write rebuilt libraries, update their metrics, and collect entry diffs.
-    library_diffs: List[LibraryDiff] = []
-    for metric in metrics:
-        if metric.error:
-            logger.warning("%s: skipping database write due to build error", metric.library)
-            continue
-        entries = merged.get(metric.library, [])
-        old_entries = existing_by_lib.get(metric.library, [])
-        library_diffs.append(diff_library_entries(metric.library, old_entries, entries))
-        write_library_database(metric, entries, config.output_dir, converter, existing_entries=old_entries)
-
-    summary = {
-        "triplet": config.triplet,
-        "compiler": config.compiler,
-        "profile": config.profile,
-        "libraries": [m.as_dict() for m in metrics],
-        "successful": sum(1 for m in metrics if not m.error),
-        "failed": sum(1 for m in metrics if m.error),
-    }
-
-    metrics_path = config.output_dir / "build_metrics.json"
-    metrics_path.write_text(json.dumps(summary, indent=2))
-    logger.info("wrote metrics to %s", metrics_path)
-
-    # Capped CI log summary (up to 100 change lines per library).
-    diff_text = format_build_diff(library_diffs, max_lines_per_library=DIFF_MAX_LINES_PER_LIBRARY)
-    diff_path = config.output_dir / "build_diff.txt"
-    diff_path.write_text(diff_text, encoding="utf-8")
-    logger.info("wrote entry-level diff to %s", diff_path)
-
-    # Markdown report for the GitHub PR description: ## heading per library,
-    # each with its own ```diff fence (20 change lines per library).
-    pr_diff_text = format_build_diff_markdown(library_diffs, max_lines_per_library=DIFF_PR_MAX_LINES_PER_LIBRARY)
-    pr_diff_path = config.output_dir / "build_diff_pr.txt"
-    pr_diff_path.write_text(pr_diff_text, encoding="utf-8")
-    logger.info("wrote PR entry-level diff to %s", pr_diff_path)
-
-    # Log a short preview so local/CI logs also surface the change.
-    for line in pr_diff_text.splitlines()[:30]:
-        logger.info("diff: %s", line)
-    if pr_diff_text.count("\n") > 30:
-        logger.info("diff: ... (see %s / %s for full reports)", diff_path, pr_diff_path)
+    write_databases(config, converter, metrics, per_library_new)
 
     if failed:
         successful = sum(1 for m in metrics if not m.error)
@@ -1110,6 +1358,31 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         help="directory containing lancelot source; jh will be built if --jh-path is not given",
     )
     parser.add_argument(
+        "--deny-dir",
+        type=pathlib.Path,
+        default=data_root() / "deny",
+        help="directory of the deny lists, one <database>.txt per database",
+    )
+    parser.add_argument(
+        "--extra-database",
+        type=pathlib.Path,
+        action="append",
+        dest="extra_databases",
+        default=None,
+        help="database outside --output-dir that the filters also cover (repeat for more); "
+        "default: the MSVC CRT database",
+    )
+    parser.add_argument(
+        "--filter-only",
+        action="store_true",
+        help="build nothing; apply the deny lists to the existing databases",
+    )
+    parser.add_argument(
+        "--add-shared",
+        action="store_true",
+        help="build nothing; add the strings that two or more databases hold to the deny lists, for review",
+    )
+    parser.add_argument(
         "--no-deduplicate",
         action="store_true",
         help="emit one JSON object per JSONL row instead of one per unique string",
@@ -1136,20 +1409,29 @@ def main(argv: Optional[List[str]] = None) -> int:
         triplet=args.triplet,
         compiler=args.compiler,
         profile=args.profile,
-        libraries=[lib.strip() for lib in args.libraries if lib.strip()],
+        libraries=[lib.strip() for lib in args.libraries or [] if lib.strip()],
         output_dir=args.output_dir.resolve(),
         vcpkg_root=args.vcpkg_root.resolve() if args.vcpkg_root else None,
         jh_path=args.jh_path.resolve() if args.jh_path else None,
         lancelot_dir=args.lancelot_dir.resolve() if args.lancelot_dir else None,
+        deny_dir=args.deny_dir.resolve(),
+        extra_databases=tuple(
+            p.resolve() for p in (args.extra_databases or [data_root() / "crt" / "msvc_v143.jsonl.gz"])
+        ),
         deduplicate=not args.no_deduplicate,
         continue_on_error=args.continue_on_error,
     )
 
     logger.info("configuration: %s", config)
 
+    converter = Converter(deduplicate=config.deduplicate)
+    if args.add_shared:
+        return run_add_shared(config)
+    if args.filter_only:
+        return run_filter(config, converter)
+
     vcpkg = Vcpkg(config.vcpkg_root)
     jh = JHExtractor(config.jh_path, config.lancelot_dir)
-    converter = Converter(deduplicate=config.deduplicate)
 
     return run_build(config, vcpkg, jh, converter)
 
