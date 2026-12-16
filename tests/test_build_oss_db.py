@@ -966,6 +966,14 @@ def test_escape_deny_string_round_trips(string):
     assert build_oss_db.parse_deny_list(line + "\n") == [string]
 
 
+def test_repository_deny_lists_parse_and_have_a_database():
+    deny = build_oss_db.load_deny_lists(data_root() / "deny")
+    paths = [*(data_root() / "oss").glob("*.jsonl.gz"), data_root() / "crt" / "msvc_v143.jsonl.gz"]
+    databases = {path.name.removesuffix(".jsonl.gz") for path in paths}
+    assert deny
+    assert set(deny) <= databases
+
+
 def _write_db(path: pathlib.Path, library: str, strings):
     path.parent.mkdir(parents=True, exist_ok=True)
     with gzip.open(path, "wt", encoding="utf-8") as f:
@@ -994,9 +1002,10 @@ def test_run_build_warns_about_strings_that_two_databases_hold_and_keeps_them(tm
 
     assert rc == 0
     assert _strings(tmp_path / "zlib.jsonl.gz") == {"invalid distance code", "true"}
-    warnings = [r.getMessage() for r in records]
-    assert any(m.startswith("zlib: 1 strings") and "'true' (curl)" in m for m in warnings)
-    assert any(m.startswith("curl: 1 strings") and "'true' (zlib)" in m for m in warnings)
+    assert _strings(tmp_path / "curl.jsonl.gz") == {"CLIENT libcurl", "true"}
+    summary = json.loads((tmp_path / "build_metrics.json").read_text())
+    assert summary["num_shared"] == {"zlib": 1, "curl": 1}
+    assert any("'true'" in r.getMessage() for r in records)
 
 
 def test_run_build_removes_denied_strings_from_their_database_only(tmp_path):
@@ -1011,7 +1020,7 @@ def test_run_build_removes_denied_strings_from_their_database_only(tmp_path):
     assert _strings(tmp_path / "libhv.jsonl.gz") == {"libhv/1.3", "localhost"}
 
 
-def test_run_build_filters_extra_databases(tmp_path):
+def test_run_build_applies_deny_lists_to_extra_databases(tmp_path):
     crt = tmp_path / "crt" / "msvc_v143.jsonl.gz"
     _write_db(crt, "msvc", ["bad allocation", "Unknown exception", "_CrtDbgReport"])
     (tmp_path / "deny").mkdir()
