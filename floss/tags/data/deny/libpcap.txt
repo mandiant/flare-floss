@@ -1,0 +1,96 @@
+# Strings of libpcap.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# common words and generic phrases
+multiple matches
+standard output
+
+# short tokens and byte fragments
+@SUVWATAV
+@SUVWATAW
+
+# format strings with little literal text
+ (%lu)
+%d-%d
+%s: %.*s
+%s: %s (%.*s)
+%u %u %u %u\n
+(%lu)
+Error %d
+
+# operating system names: Windows API, DLLs, environment variables, libc functions
+WSAStartup() failed
+_fdopen
+_open_osfhandle
+strerror_s() error
+
+# error messages that many programs use
+Unknown error: %d
+atexit failed
+memory exhausted
+not enough core
+
+# other generic strings
+1.10.1
+1.10.6
+1.10.7
+bad buffer in yy_scan_bytes()
+fatal error - scanner input buffer overflow
+fatal flex scanner internal error--end of buffer missed
+fatal flex scanner internal error--no action found
+input in flex scanner failed
+out of dynamic memory in yy_create_buffer()
+out of dynamic memory in yy_get_next_buffer()
+out of dynamic memory in yy_scan_buffer()
+out of dynamic memory in yy_scan_bytes()
+out of dynamic memory in yyensure_buffer_stack()
+yyset_column called with no buffer
+yyset_lineno called with no buffer
+
+# also in cryptopp
+division by zero
+
+# also in libevent
+malloc
+
+# also in openssl
+65535
+\\ws2_32
+\\wship6
+freeaddrinfo
+getnameinfo
+
+# also in curl, sdl2
+0x%x
+
+# also in libevent, openssl
+getaddrinfo
+
+# also in boost-json, curl, sqlite3
+syntax error
+
+# also in libxml2, openssl, sdl2
+%s: %s\n
+
+# also in libxml2, openssl, sqlite3
+[%d]
+
+# also in curl, libarchive, sqlite3, zlib
+out of memory
+
+# also in curl, libgit2, openssl, poco
+host
+
+# also in duktape, libgit2, sail, sdl2
+stream
+
+# also in mbedtls, msvc_v143, raylib, sdl2
+%d.%d
+
+# also in boost-test, curl, libevent, libgit2, sdl2, sqlite3
+%s: %s
+
+# also in boost-json, expat, json-c, libarchive, libcoap, libevent, libgit2, liblzma, libmysql, mbedtls, nng, openssl, raylib, sail, sdl2
+@SUVWAVH

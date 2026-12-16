@@ -1,0 +1,15 @@
+# Strings of detours.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# operating system names: Windows API, DLLs, environment variables, libc functions
+ImagehlpApiVersionEx
+SymFromName
+SymGetModuleInfo64
+SymGetOptions
+SymInitialize
+SymLoadModule64
+SymSetOptions
+WINDIR
+_CorExeMain

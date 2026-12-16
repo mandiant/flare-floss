@@ -1,0 +1,7 @@
+# Strings of libyaml.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in mongoose
+write error

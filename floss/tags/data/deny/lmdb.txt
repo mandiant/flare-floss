@@ -1,0 +1,7 @@
+# Strings of lmdb.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in boost-json, curl, json-c, libarchive, libevent, libgit2, libhv, liblzma, libmysql, libsndfile, libxml2, libzip, mongoose, nng, openssl, raylib, sdl2, sqlite3
+@SUVWATAUAVAWH

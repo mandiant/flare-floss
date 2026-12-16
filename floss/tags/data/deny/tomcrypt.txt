@@ -1,0 +1,58 @@
+# Strings of tomcrypt.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# common words and generic phrases
+Successful
+
+# names that a standard defines: algorithms, OIDs, ASN.1 and TLS labels, PEM lines, SQL keywords
+camellia
+cast5
+expand 32-byte k
+sha224
+sha3-224
+sha384
+sha512-224
+sha512-256
+tiger
+twofish
+whirlpool
+
+# operating system names: Windows API, DLLs, environment variables, libc functions
+Microsoft Base Cryptographic Provider v1.0
+
+# other generic strings
+Ladies and Gentlemen of the class of '99: If I could offer you only one tip for the future, sunscreen would be it.
+
+# also in liblzma
+@SATAUAVH
+
+# also in openssl
+blowfish
+rmd160
+seed
+
+# also in wolfssl
+chacha20
+
+# also in curl, libgit2
+password
+
+# also in libarchive, libsodium
+sha512
+
+# also in libarchive, openssl
+sha256
+
+# also in libarchive, libgit2, openssl
+sha1
+
+# also in mbedtls, openssl, wolfssl
+SHA3-224
+
+# also in apr, boost-graph, jemalloc, libarchive, libgit2, openssl
+0123456789
+
+# also in boost-serialization, cryptopp, curl, flatcc, libarchive, libbson, libcoap, libevent, libgit2, mongoose, nng, openssl
+ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/

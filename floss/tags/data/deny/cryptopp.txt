@@ -1,0 +1,245 @@
+# Strings of cryptopp.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# common words and generic phrases
+ for this key
+ identifier
+ is larger than\x20
+ parallelization\x20
+ reading file
+ short
+ was called before\x20
+" not used
+', stored '
+BlockSize
+Cofactor
+Comment
+Cost
+Curve
+FileTime
+Iterations
+KeySize
+Modulus
+Prime1
+Prime2
+PrivateExponent
+PublicExponent
+Purpose
+Repeat
+Rounds
+Salt
+SecretKey
+Seed
+TableSize
+Terminator
+Tweak
+Uppercase
+passphrase
+test message
+
+# short tokens and byte fragments
+(@4\x20
+0000000000000000000000000000000000000000
+000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000
+000000000000000000000000000000000000000000000000000000000000
+0000000000000000000000000000000000000000000000000000000000000000
+000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+8@O\x20
+91)!
+:2*"
+<PI\x20
+<pT\x20
+D0\\\x20
+DSA/
+MAC(
+PSS-
+Ts\ne
+e not valid
+ecoding error
+er "
+g error
+gorithm
+hannels
+heck error
+is:\x20
+istance
+k error
+n by zero
+null code
+r*p\x20
+rror
+ter:
+tion
+tionary
+w input
+xAO |AO\x20
+
+# names that a standard defines: algorithms, OIDs, ASN.1 and TLS labels, PEM lines, SQL keywords
+5AC635D8AA3A93E7B3EBBD55769886BC651D06B0CC53B0F63BCE3C3E27D2604B
+Adler32
+B3312FA7E23EE7E4988E056BE3F82D19181D9C6EFE8141120314088F5013875AC656398D8A2ED19D2A85C8EDD3EC2AEF
+B4050A850C04B3ABF54132565044B0B7D7BFD8BA270B39432355FFB4
+BLAKE2b
+BLAKE2s
+CRC32
+CRC32C
+ChaCha
+FFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551
+FFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFC
+FFFFFFFF00000001000000000000000000000000FFFFFFFFFFFFFFFFFFFFFFFF
+FFFFFFFFFFFFFFFFFFFFFFFFFFFF16A2E0B8F03E13DD29455C5C2A3D
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFFFFFFFFFFFFFFFFFFFE
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF000000000000000000000001
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFC7634D81F4372DDF581A0DB248B0A77AECEC196ACCC52973
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFFFF0000000000000000FFFFFFFC
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFFFF0000000000000000FFFFFFFF
+SHA-384
+SHA-512
+Salsa20
+XChaCha20
+
+# operating system names: Windows API, DLLs, environment variables, libc functions
+BCryptGenRandom
+
+# error messages that many programs use
+ operation failed
+
+# other generic strings
+000102030405060708090a0b0c0d0e0f
+2b7e151628aed2a6abf7158809cf4f3c
+6bc1bee22e409f96e93d7e117393172aae2d8a571e03ac9c9eb76fac45af8e5130c81c46a35ce411e5fbc1191a0a52eff69f2445df4f9b17ad2b417be66c3710
+A9993E364706816ABA3E25717850C26C9CD0D89D
+ABCDEFGHIJKMNPQRSTUVWXYZ23456789
+AESNI
+Power9
+RDRAND
+RDSEED
+SHANI
+SSE4.1
+SSE4.2
+SSSE3
+Sample #2
+ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad
+ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f
+f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff
+
+# also in boost-test
+ file
+Info
+failed
+
+# also in cello
+lock
+
+# also in libgit2
+BCryptOpenAlgorithmProvider
+valid
+
+# also in libhv
+vector<bool> too long
+
+# also in libpcap
+division by zero
+
+# also in msvc_v143
+FileName
+Separator
+
+# also in openssl
+DES-EDE3
+MGF1
+SHA-1
+SHA-224
+SHA-256
+
+# also in curl, libsrt
+ bytes
+
+# also in czmq, json-c
+test
+
+# also in libxml2, msvc_v143
+element
+
+# also in openssl, wolfssl
+ECDSA
+
+# also in avro-c, msvc_v143, wolfssl
+333333
+
+# also in msvc_v143, sdl2, wolfssl
+UUUUUU
+
+# also in jsoncpp, libhv, libsrt, poco
+deque<T> too long
+
+# also in boost-graph, boost-test, boost-wave, libhv, libmysql, libsrt, poco
+list too long
+
+# also in boost-container, boost-iostreams, boost-json, boost-thread, boost-wave, libmysql, msvc_v143, sail
+bad allocation
+
+# also in libxml2, mbedtls, msvc_v143, openssl, poco, raylib, sail, sdl2
+Unknown
+
+# also in boost-filesystem, boost-graph, boost-serialization, boost-test, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+invalid string position
+
+# also in boost-graph, boost-serialization, boost-test, boost-thread, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+map/set too long
+
+# also in curl, libarchive, libgit2, libsrt, libxml2, mongoose, msvc_v143, openssl, poco, raylib, sqlite3
+file
+
+# also in apr, curl, flatcc, libgit2, libsrt, libuv, libxml2, mbedtls, mongoose, nng, openssl, wolfssl
+unknown
+
+# also in apr, curl, jemalloc, libarchive, libcoap, libevent, libgit2, libmysql, mongoose, openssl, poco, sdl2
+0123456789abcdef
+
+# also in boost-filesystem, boost-graph, boost-json, boost-serialization, boost-test, boost-wave, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+bad locale name
+
+# also in boost-filesystem, boost-graph, boost-serialization, boost-test, boost-thread, boost-wave, jsoncpp, libhv, libmysql, libsrt, poco, sail
+vector too long
+
+# also in boost-graph, boost-json, boost-serialization, boost-test, boost-wave, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+ios_base::badbit set
+ios_base::eofbit set
+ios_base::failbit set
+
+# also in boost-serialization, curl, flatcc, libarchive, libbson, libcoap, libevent, libgit2, mongoose, nng, openssl, tomcrypt
+ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/
+
+# also in boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-wave, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+bad cast
+
+# also in boost-filesystem, boost-test, czmq, jsoncpp, libbson, libgit2, libsndfile, libxml2, mongoose, msvc_v143, openssl, poco, sail
+error
+
+# also in boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-wave, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+iostream
+iostream stream error
+
+# also in curl, czmq, flatcc, jemalloc, libarchive, libcoap, libhv, libimobiledevice, libxml2, mbedtls, openssl, sqlite3, wolfssl
+0123456789ABCDEF
+
+# also in boost-chrono, boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+bad array new length
+
+# also in boost-chrono, boost-container, boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+Unknown exception
+
+# also in boost-chrono, boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, duktape, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+string too long
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sdl2, sqlite3
+false
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libarchive, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sail, sdl2, sqlite3
+true

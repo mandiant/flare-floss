@@ -1,0 +1,8 @@
+# Strings of bzip2.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# format strings with little literal text
+ {0x%08x, 0x%08x}
+codes %d\n

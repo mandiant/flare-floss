@@ -1,0 +1,165 @@
+# Strings of jemalloc.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# common words and generic phrases
+ race
+Arenas
+Page size
+aborting
+active
+active:
+allocated
+allocations
+arenas
+bins
+bins:
+decay
+destroyed
+dirty
+dirty:
+disabling
+epoch
+extents
+hooks
+junk
+large
+large:
+mapped
+mapped:
+merged
+nmalloc
+npages
+nthreads
+num_threads
+page
+regs
+resident
+resident:
+retain
+small
+small:
+sweeps
+total
+total:
+uptime
+util
+xmalloc
+zero
+
+# short tokens and byte fragments
+0@\n 4@\n\x20
+4@\n\x20
+@UVAUAVH
+base:
+prof
+tP$ xP$ |P$\x20
+|`,\x20
+
+# format strings with little literal text
+  t%llu:\x20
+ %s(%u)
+ %s(%u)\n
+ %s(%u)X%u
+"%s"
+"%s":%s
+%%%d%s
+%%%s
+%%-%d%s
+%llu: %llu [%llu: %llu]
+%s.%d.%llu.json
+0.%u
+0.0%u
+0.00%u
+
+# error messages that many programs use
+Use after free error\n
+
+# other generic strings
+                     ---\n
+(#/sec)
+
+# also in curl
+@SUAVAWH
+Version
+
+# also in czmq
+metadata
+
+# also in libarchive
+threads
+
+# also in libgit2
+config
+stats
+
+# also in libsodium
+internal
+
+# also in libxml2
+duration
+
+# also in sail
+fill
+
+# also in sdl2
+abort
+released
+
+# also in libmysql, sdl2
+0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ
+
+# also in sail, sdl2
+mutex
+
+# also in curl, duktape, msvc_v143
+0123456789abcdefghijklmnopqrstuvwxyz
+
+# also in czmq, libgit2, libxml2
+base
+
+# also in libxml2, openssl, sdl2
+time
+
+# also in json-c, mongoose, openssl, sqlite3
+%llu
+
+# also in czmq, libevent, libmysql, poco, sail
+debug
+
+# also in apr, boost-graph, libarchive, libgit2, openssl, tomcrypt
+0123456789
+
+# also in czmq, libev, libmysql, mongoose, openssl, sdl2
+@SVH
+
+# also in czmq, libgit2, msvc_v143, openssl, sail, sdl2
+info
+
+# also in hiredis, libgit2, libimobiledevice, libxml2, openssl, sdl2
+%s:\x20
+
+# also in boost-graph, curl, duktape, libxml2, openssl, poco, sdl2
+default
+
+# also in boost-serialization, boost-test, curl, czmq, msvc_v143, openssl, raylib, sail
+version
+
+# also in libarchive, libgit2, mongoose, msvc_v143, openssl, sail, sdl2, sqlite3
+size
+
+# also in avro-c, curl, json-c, libbson, libgit2, libmysql, mongoose, openssl, sqlite3
+%lld
+
+# also in apr, cryptopp, curl, libarchive, libcoap, libevent, libgit2, libmysql, mongoose, openssl, poco, sdl2
+0123456789abcdef
+
+# also in cryptopp, curl, czmq, flatcc, libarchive, libcoap, libhv, libimobiledevice, libxml2, mbedtls, openssl, sqlite3, wolfssl
+0123456789ABCDEF
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jansson, json-c, jsoncpp, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sdl2, sqlite3
+false
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jansson, json-c, jsoncpp, libarchive, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sail, sdl2, sqlite3
+true

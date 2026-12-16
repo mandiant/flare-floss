@@ -1,0 +1,211 @@
+# Strings of czmq.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in boost-graph
+endpoint
+
+# also in boost-test
+stderr
+stdout
+
+# also in curl
+GSSAPI
+PLAIN
+PORT
+
+# also in duktape
+pointer
+
+# also in jemalloc
+metadata
+
+# also in libbson
+writer
+
+# also in libhv
+255.255.255.255
+UNSUBSCRIBE
+bind
+
+# also in libimobiledevice
+Hello
+Password
+
+# also in libsrt
+ACCEPTED
+CLOSED
+LISTENING
+STREAM
+created
+
+# also in msvc_v143
+STATUS
+
+# also in openssl
+LOAD
+organization
+server
+
+# also in poco
+%Y-%m-%d %H:%M:%S
+notice
+
+# also in sdl2
+@UVH
+DISCONNECTED
+
+# also in sqlite3
+main
+
+# also in zyre
+$TERM
+%s:     API command=%s
+CONFIGURE
+CURVE
+FATAL ERROR at %s:%u\n
+Hello, World
+Life is short but Now lasts for ever
+OK (skipping test, no UDP broadcasting)\n
+OUT OF MEMORY (malloc returned NULL)\n
+PUBLISH
+START
+World
+
+# also in cello, libarchive
+root
+
+# also in cryptopp, json-c
+test
+
+# also in curl, libevent
+domain
+
+# also in hiredis, oniguruma
+\\x%02x
+
+# also in libarchive, libbson
+base64
+
+# also in libarchive, sdl2
+@USVWH
+
+# also in libevent, msvc_v143
+%I64u
+
+# also in libgit2, openssl
+email
+
+# also in libgit2, zyre
+global
+
+# also in libhv, zyre
+BIND
+SUBSCRIBE
+VERBOSE
+
+# also in libsrt, sdl2
+CONNECTED
+
+# also in openssl, wolfssl
+%*s%s\n
+
+# also in boost-graph, curl, libgit2
+alpha
+
+# also in brotli, libsrt, openssl
+INVALID
+
+# also in curl, libarchive, openssl
+header
+
+# also in expat, openssl, sdl2
+@UWH
+
+# also in jemalloc, libgit2, libxml2
+base
+
+# also in libcoap, libxml2, msvc_v143
+(NULL)
+
+# also in openssl, sail, wolfssl
+%02X
+
+# also in curl, libcoap, libevent, libhv
+%s:%d
+
+# also in curl, libevent, libmysql, tre
+No error
+
+# also in curl, libgit2, libhv, zyre
+CONNECT
+
+# also in curl, mongoose, openssl, raylib
+%s/%s
+
+# also in libarchive, libevent, libhv, nng
+socket
+
+# also in apr, curl, libevent, libhv, libmysql
+127.0.0.1
+
+# also in boost-test, libxml2, openssl, poco, sail
+warning
+
+# also in jemalloc, libevent, libmysql, poco, sail
+debug
+
+# also in libbson, libmysql, msvc_v143, openssl, sail
+context
+
+# also in libsrt, nng, openssl, raylib, wolfssl
+NONE
+
+# also in jemalloc, libev, libmysql, mongoose, openssl, sdl2
+@SVH
+
+# also in jemalloc, libgit2, msvc_v143, openssl, sail, sdl2
+info
+
+# also in boost-serialization, boost-test, curl, jemalloc, msvc_v143, openssl, raylib, sail
+version
+
+# also in curl, libbson, libcoap, oniguruma, openssl, sail, sqlite3, wolfssl
+%02x
+
+# also in curl, libevent, libgit2, libmysql, mbedtls, nng, openssl, sqlite3
+%s%s
+
+# also in libarchive, liblzma, libsrt, mbedtls, msvc_v143, openssl, raylib, sdl2
+UNKNOWN
+
+# also in libcoap, libevent, msvc_v143, openssl, raylib, sqlite3, tinyfiledialogs, wolfssl
+NULL
+
+# also in json-c, libbson, libgit2, libhv, libxml2, msvc_v143, poco, sail, sdl2
+value
+
+# also in jsoncpp, libarchive, libgit2, libhv, libxml2, mongoose, msvc_v143, openssl, poco, raylib, sail, sdl2
+name
+
+# also in boost-filesystem, boost-test, cryptopp, jsoncpp, libbson, libgit2, libsndfile, libxml2, mongoose, msvc_v143, openssl, poco, sail
+error
+
+# also in cryptopp, curl, flatcc, jemalloc, libarchive, libcoap, libhv, libimobiledevice, libxml2, mbedtls, openssl, sqlite3, wolfssl
+0123456789ABCDEF
+
+# also in avro-c, boost-json, duktape, jansson, json-c, jsoncpp, libbson, libhv, libxml2, mongoose, openssl, parson, poco, sqlite3
+null
+
+# also in libarchive, libevent, libgit2, libimobiledevice, liblzma, libmysql, libsndfile, libxml2, libzip, mbedtls, nng, openssl, raylib, sail, sdl2, sqlite3
+@SVWH
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, flatcc, jansson, jemalloc, json-c, jsoncpp, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sdl2, sqlite3
+false
+
+# also in avro-c, boost-json, cello, curl, expat, json-c, libarchive, libbson, libcoap, libevent, libgit2, libhv, libimobiledevice, liblzma, libmysql, libsndfile, libuv, libxml2, libzip, mbedtls, mongoose, nng, openssl, raylib, sail, sdl2, sqlite3
+@SUVWH
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, flatcc, jansson, jemalloc, json-c, jsoncpp, libarchive, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sail, sdl2, sqlite3
+true

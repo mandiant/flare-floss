@@ -1,0 +1,372 @@
+# Strings of sdl2.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in cello
+\n\n%s\n\n
+
+# also in czmq
+@UVH
+DISCONNECTED
+
+# also in jemalloc
+abort
+released
+
+# also in libarchive
+@SWATAUAWH
+@USVWATAUH
+@UVAUAVAWH
+Windows
+
+# also in libbson
+handle
+
+# also in libgit2
+callback
+quiet
+spec
+
+# also in liblzma
+@SUWAWH
+
+# also in libsndfile
+@WATAVAWH
+
+# also in msvc_v143
+ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz
+CloseTouchInputHandle
+GetTouchInputInfo
+RegisterTouchWindow
+RoInitialize
+RoUninitialize
+TaskDialogIndirect
+WaitOnAddress
+WakeByAddressSingle
+area
+dummy
+software
+windows
+
+# also in openssl
+@SUVWAUAVH
+desc
+
+# also in poco
+times
+
+# also in raylib
+AvRevertMmThreadCharacteristics
+COLOR
+CoCreateInstance
+CoInitialize
+GL_ARB_ES3_1_compatibility
+GL_ARB_ES3_2_compatibility
+GL_ARB_ES3_compatibility
+GL_ARB_debug_output
+GL_ARB_fragment_shader
+GL_ARB_multitexture
+GL_ARB_shader_objects
+GL_ARB_shading_language_100
+GL_ARB_texture_non_power_of_two
+GL_ARB_vertex_shader
+GL_EXT_framebuffer_object
+POSITION
+TEXCOORD
+glActiveTexture
+glActiveTextureARB
+glAttachObjectARB
+glAttachShader
+glBindAttribLocation
+glBindBuffer
+glBindFramebuffer
+glBindFramebufferEXT
+glBindTexture
+glBlendEquation
+glBlendEquationSeparate
+glBlendFuncSeparate
+glBufferData
+glBufferSubData
+glCheckFramebufferStatus
+glCheckFramebufferStatusEXT
+glClear
+glClearColor
+glCompileShader
+glCompileShaderARB
+glCreateProgram
+glCreateProgramObjectARB
+glCreateShader
+glCreateShaderObjectARB
+glDebugMessageCallbackARB
+glDeleteBuffers
+glDeleteFramebuffers
+glDeleteFramebuffersEXT
+glDeleteObjectARB
+glDeleteProgram
+glDeleteShader
+glDeleteTextures
+glDepthFunc
+glDisable
+glDisableVertexAttribArray
+glDrawArrays
+glEnable
+glEnableVertexAttribArray
+glFinish
+glFramebufferTexture2D
+glFramebufferTexture2DEXT
+glGenBuffers
+glGenFramebuffers
+glGenFramebuffersEXT
+glGenTextures
+glGetAttribLocation
+glGetError
+glGetFloatv
+glGetInfoLogARB
+glGetIntegerv
+glGetObjectParameterivARB
+glGetPointerv
+glGetProgramInfoLog
+glGetProgramiv
+glGetShaderInfoLog
+glGetShaderiv
+glGetString
+glGetStringi
+glGetUniformLocation
+glGetUniformLocationARB
+glLineWidth
+glLinkProgram
+glLinkProgramARB
+glPixelStorei
+glPointSize
+glReadBuffer
+glReadPixels
+glScissor
+glShaderBinary
+glShaderSource
+glShaderSourceARB
+glTexImage2D
+glTexParameteri
+glTexSubImage2D
+glUniform1fARB
+glUniform1i
+glUniform1iARB
+glUniform4f
+glUniformMatrix4fv
+glUseProgram
+glUseProgramObjectARB
+glVertexAttribPointer
+glViewport
+
+# also in sail
+best
+palette
+pixels
+
+# also in sqlite3
+\\\\?\\
+normal
+view
+
+# also in curl, libarchive
+%s %s
+
+# also in curl, libcoap
+%s (%d)
+
+# also in curl, libpcap
+0x%x
+
+# also in czmq, libarchive
+@USVWH
+
+# also in czmq, libsrt
+CONNECTED
+
+# also in jemalloc, libmysql
+0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ
+
+# also in jemalloc, sail
+mutex
+
+# also in libarchive, libevent
+@USVAWH
+
+# also in libarchive, libgit2
+ignore
+
+# also in libarchive, libxml2
+ASCII
+UTF-16LE
+
+# also in libarchive, libzip
+@SUVWATAVH
+
+# also in libbson, msvc_v143
+format
+
+# also in libcoap, libgit2
+@SUVWAUAVAWH
+
+# also in libgit2, msvc_v143
+AcquireSRWLockExclusive
+ReleaseSRWLockExclusive
+
+# also in msvc_v143, raylib
+color
+
+# also in msvc_v143, sail
+height
+points
+rect
+width
+
+# also in nng, raylib
+@USVWATAVAWH
+
+# also in raylib, sqlite3
+@VAVH
+
+# also in boost-graph, libarchive, libxml2
+strict
+
+# also in cryptopp, msvc_v143, wolfssl
+UUUUUU
+
+# also in curl, libgit2, libsndfile
+@UVWH
+
+# also in czmq, expat, openssl
+@UWH
+
+# also in duktape, libbson, libcoap
+undefined
+
+# also in jemalloc, libxml2, openssl
+time
+
+# also in libpcap, libxml2, openssl
+%s: %s\n
+
+# also in libsndfile, libzip, openssl
+@SUVW
+
+# also in curl, libevent, libgit2, nng
+%s: %s\r\n
+
+# also in duktape, libgit2, libpcap, sail
+stream
+
+# also in libarchive, liblzma, libxml2, sqlite3
+@SVWAVAWH
+
+# also in libarchive, libxml2, msvc_v143, poco
+UTF-8
+
+# also in libgit2, libimobiledevice, sail, wolfssl
+%02x\x20
+
+# also in libgit2, libsndfile, nng, sail
+@UVWAVH
+
+# also in libgit2, mongoose, msvc_v143, sail
+result
+
+# also in libgit2, msvc_v143, raylib, sqlite3
+index
+
+# also in libmysql, libuv, nng, poco
+SetThreadDescription
+
+# also in libpcap, mbedtls, msvc_v143, raylib
+%d.%d
+
+# also in libxml2, msvc_v143, raylib, sqlite3
+count
+
+# also in cello, libgit2, libmysql, msvc_v143, openssl
+auto
+
+# also in libarchive, openssl, raylib, sail, sqlite3
+mode
+
+# also in apr, boost-test, duktape, libgit2, libmysql, openssl
+(null)
+
+# also in boost-filesystem, boost-json, boost-thread, boost-wave, libsrt, msvc_v143
+generic
+
+# also in boost-test, curl, libevent, libgit2, libpcap, sqlite3
+%s: %s
+
+# also in cello, libhv, libxml2, msvc_v143, poco, sail
+start
+
+# also in curl, libarchive, libzip, openssl, wolfssl, zlib
+%s%s%s
+
+# also in czmq, jemalloc, libev, libmysql, mongoose, openssl
+@SVH
+
+# also in czmq, jemalloc, libgit2, msvc_v143, openssl, sail
+info
+
+# also in hiredis, jemalloc, libgit2, libimobiledevice, libxml2, openssl
+%s:\x20
+
+# also in avro-c, duktape, libarchive, libsrt, libxml2, openssl, raylib
+type
+
+# also in boost-graph, curl, duktape, jemalloc, libxml2, openssl, poco
+default
+
+# also in boost-chrono, boost-filesystem, boost-json, boost-thread, boost-wave, libgit2, libxml2, msvc_v143
+system
+
+# also in cryptopp, libxml2, mbedtls, msvc_v143, openssl, poco, raylib, sail
+Unknown
+
+# also in curl, libcoap, libev, libevent, libgit2, nng, openssl, sqlite3
+@SUVWATAVAWH
+
+# also in czmq, libarchive, liblzma, libsrt, mbedtls, msvc_v143, openssl, raylib
+UNKNOWN
+
+# also in hiredis, jansson, libarchive, libgit2, libmysql, mongoose, poco, raylib
+Out of memory
+
+# also in jemalloc, libarchive, libgit2, mongoose, msvc_v143, openssl, sail, sqlite3
+size
+
+# also in curl, libarchive, libcoap, libgit2, libmysql, libsrt, nng, openssl, wolfssl
+@USVWATAUAVAWH
+
+# also in czmq, json-c, libbson, libgit2, libhv, libxml2, msvc_v143, poco, sail
+value
+
+# also in apr, cryptopp, curl, jemalloc, libarchive, libcoap, libevent, libgit2, libmysql, mongoose, openssl, poco
+0123456789abcdef
+
+# also in czmq, jsoncpp, libarchive, libgit2, libhv, libxml2, mongoose, msvc_v143, openssl, poco, raylib, sail
+name
+
+# also in curl, duktape, libarchive, libevent, libsndfile, libxml2, mbedtls, mongoose, msvc_v143, nng, openssl, poco, sail, sqlite3
+none
+
+# also in boost-json, expat, json-c, libarchive, libcoap, libevent, libgit2, liblzma, libmysql, libpcap, mbedtls, nng, openssl, raylib, sail
+@SUVWAVH
+
+# also in czmq, libarchive, libevent, libgit2, libimobiledevice, liblzma, libmysql, libsndfile, libxml2, libzip, mbedtls, nng, openssl, raylib, sail, sqlite3
+@SVWH
+
+# also in boost-json, curl, json-c, libarchive, libevent, libgit2, libhv, liblzma, libmysql, libsndfile, libxml2, libzip, lmdb, mongoose, nng, openssl, raylib, sqlite3
+@SUVWATAUAVAWH
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sqlite3
+false
+
+# also in avro-c, boost-json, cello, curl, czmq, expat, json-c, libarchive, libbson, libcoap, libevent, libgit2, libhv, libimobiledevice, liblzma, libmysql, libsndfile, libuv, libxml2, libzip, mbedtls, mongoose, nng, openssl, raylib, sail, sqlite3
+@SUVWH
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libarchive, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sail, sqlite3
+true

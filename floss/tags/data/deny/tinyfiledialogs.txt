@@ -1,0 +1,22 @@
+# Strings of tinyfiledialogs.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in cello
+%s\n\n
+
+# also in cunit
+\n\n%s\n
+
+# also in msvc_v143
+DISPLAY
+
+# also in libuv, poco
+RtlGetVersion
+
+# also in apr, libmysql, libsndfile
+TEMP
+
+# also in czmq, libcoap, libevent, msvc_v143, openssl, raylib, sqlite3, wolfssl
+NULL

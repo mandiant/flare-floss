@@ -1,0 +1,309 @@
+# Strings of raylib.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in boost-test
+RegCloseKey
+RegQueryValueExA
+Win32
+
+# also in curl
+@UVWAUAVH
+@VATAUAVAWH
+
+# also in duktape
+unsupported
+
+# also in jansson
+advapi32.dll
+
+# also in libarchive
+@UATAUAVAWH
+user32.dll
+
+# also in libgit2
+attributes
+entry
+exclude
+note
+values
+
+# also in libhv
+image/jpeg
+image/png
+
+# also in libsndfile
+@SATAU
+@SUWAVAW
+
+# also in msvc_v143
+NORMAL
+images
+nodes
+range
+
+# also in nng
+%s\\%s
+
+# also in openssl
+generator
+strength
+unknown code
+
+# also in poco
+33s?
+rotation
+
+# also in sail
+RIFF
+extensions
+matrix
+scale
+
+# also in sdl2
+AvRevertMmThreadCharacteristics
+COLOR
+CoCreateInstance
+CoInitialize
+GL_ARB_ES3_1_compatibility
+GL_ARB_ES3_2_compatibility
+GL_ARB_ES3_compatibility
+GL_ARB_debug_output
+GL_ARB_fragment_shader
+GL_ARB_multitexture
+GL_ARB_shader_objects
+GL_ARB_shading_language_100
+GL_ARB_texture_non_power_of_two
+GL_ARB_vertex_shader
+GL_EXT_framebuffer_object
+POSITION
+TEXCOORD
+glActiveTexture
+glActiveTextureARB
+glAttachObjectARB
+glAttachShader
+glBindAttribLocation
+glBindBuffer
+glBindFramebuffer
+glBindFramebufferEXT
+glBindTexture
+glBlendEquation
+glBlendEquationSeparate
+glBlendFuncSeparate
+glBufferData
+glBufferSubData
+glCheckFramebufferStatus
+glCheckFramebufferStatusEXT
+glClear
+glClearColor
+glCompileShader
+glCompileShaderARB
+glCreateProgram
+glCreateProgramObjectARB
+glCreateShader
+glCreateShaderObjectARB
+glDebugMessageCallbackARB
+glDeleteBuffers
+glDeleteFramebuffers
+glDeleteFramebuffersEXT
+glDeleteObjectARB
+glDeleteProgram
+glDeleteShader
+glDeleteTextures
+glDepthFunc
+glDisable
+glDisableVertexAttribArray
+glDrawArrays
+glEnable
+glEnableVertexAttribArray
+glFinish
+glFramebufferTexture2D
+glFramebufferTexture2DEXT
+glGenBuffers
+glGenFramebuffers
+glGenFramebuffersEXT
+glGenTextures
+glGetAttribLocation
+glGetError
+glGetFloatv
+glGetInfoLogARB
+glGetIntegerv
+glGetObjectParameterivARB
+glGetPointerv
+glGetProgramInfoLog
+glGetProgramiv
+glGetShaderInfoLog
+glGetShaderiv
+glGetString
+glGetStringi
+glGetUniformLocation
+glGetUniformLocationARB
+glLineWidth
+glLinkProgram
+glLinkProgramARB
+glPixelStorei
+glPointSize
+glReadBuffer
+glReadPixels
+glScissor
+glShaderBinary
+glShaderSource
+glShaderSourceARB
+glTexImage2D
+glTexParameteri
+glTexSubImage2D
+glUniform1fARB
+glUniform1i
+glUniform1iARB
+glUniform4f
+glUniformMatrix4fv
+glUseProgram
+glUseProgramObjectARB
+glVertexAttribPointer
+glViewport
+
+# also in curl, libbson
+LIST
+
+# also in curl, libhv
+connect
+
+# also in curl, msvc_v143
+SIZE
+
+# also in libarchive, mongoose
+@UWATAVAWH
+
+# also in libevent, libgit2
+filter
+
+# also in libgit2, libxml2
+head
+
+# also in libgit2, sail
+target
+
+# also in libmysql, libxml2
+include
+
+# also in mbedtls, openssl
+UUUUUUUUUUUUUUUU
+
+# also in msvc_v143, openssl
+point
+
+# also in msvc_v143, sdl2
+color
+
+# also in nng, sdl2
+@USVWATAVAWH
+
+# also in openssl, sail
+output
+
+# also in sdl2, sqlite3
+@VAVH
+
+# also in curl, libxml2, sqlite3
+@SUVAVAWH
+
+# also in libgit2, libhv, nng
+https://
+
+# also in libhv, nng, openssl
+DEBUG
+INFO
+
+# also in boost-graph, libxml2, msvc_v143, sail
+node
+
+# also in curl, czmq, mongoose, openssl
+%s/%s
+
+# also in libarchive, libbson, mongoose, sail
+offset
+
+# also in libgit2, libxml2, poco, sail
+source
+
+# also in libgit2, msvc_v143, openssl, sail
+input
+
+# also in libgit2, msvc_v143, sdl2, sqlite3
+index
+
+# also in libpcap, mbedtls, msvc_v143, sdl2
+%d.%d
+
+# also in libsrt, openssl, poco, sqlite3
+invalid
+
+# also in libxml2, msvc_v143, sdl2, sqlite3
+count
+
+# also in czmq, libsrt, nng, openssl, wolfssl
+NONE
+
+# also in libarchive, openssl, sail, sdl2, sqlite3
+mode
+
+# also in libhv, libmysql, nng, oniguruma, openssl
+ERROR
+
+# also in libimobiledevice, libxml2, msvc_v143, openssl, zyre
+Name
+
+# also in libxml2, msvc_v143, nng, openssl, wolfssl
+http://
+
+# also in boost-iostreams, libevent, liblzma, libmysql, msvc_v143, nng
+kernel32.dll
+
+# also in duktape, libbson, libgit2, msvc_v143, sail, wolfssl
+buffer
+
+# also in avro-c, duktape, libarchive, libsrt, libxml2, openssl, sdl2
+type
+
+# also in boost-serialization, boost-test, curl, czmq, jemalloc, msvc_v143, openssl, sail
+version
+
+# also in cryptopp, libxml2, mbedtls, msvc_v143, openssl, poco, sail, sdl2
+Unknown
+
+# also in curl, json-c, libarchive, libbson, libgit2, openssl, poco, sail
+path
+
+# also in czmq, libarchive, liblzma, libsrt, mbedtls, msvc_v143, openssl, sdl2
+UNKNOWN
+
+# also in czmq, libcoap, libevent, msvc_v143, openssl, sqlite3, tinyfiledialogs, wolfssl
+NULL
+
+# also in hiredis, jansson, libarchive, libgit2, libmysql, mongoose, poco, sdl2
+Out of memory
+
+# also in boost-graph, libarchive, libbson, libgit2, libxml2, msvc_v143, openssl, poco, sail
+data
+
+# also in boost-filesystem, boost-json, boost-thread, boost-wave, curl, libbson, libcoap, libmysql, libuv, tre
+Unknown error
+
+# also in cryptopp, curl, libarchive, libgit2, libsrt, libxml2, mongoose, msvc_v143, openssl, poco, sqlite3
+file
+
+# also in czmq, jsoncpp, libarchive, libgit2, libhv, libxml2, mongoose, msvc_v143, openssl, poco, sail, sdl2
+name
+
+# also in boost-json, expat, json-c, libarchive, libcoap, libevent, libgit2, liblzma, libmysql, libpcap, mbedtls, nng, openssl, sail, sdl2
+@SUVWAVH
+
+# also in czmq, libarchive, libevent, libgit2, libimobiledevice, liblzma, libmysql, libsndfile, libxml2, libzip, mbedtls, nng, openssl, sail, sdl2, sqlite3
+@SVWH
+
+# also in boost-json, curl, json-c, libarchive, libevent, libgit2, libhv, liblzma, libmysql, libsndfile, libxml2, libzip, lmdb, mongoose, nng, openssl, sdl2, sqlite3
+@SUVWATAUAVAWH
+
+# also in avro-c, boost-json, cello, curl, czmq, expat, json-c, libarchive, libbson, libcoap, libevent, libgit2, libhv, libimobiledevice, liblzma, libmysql, libsndfile, libuv, libxml2, libzip, mbedtls, mongoose, nng, openssl, sail, sdl2, sqlite3
+@SUVWH

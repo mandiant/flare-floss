@@ -1,0 +1,65 @@
+# Strings of avro-c.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in libarchive
+lzma
+
+# also in libxml2
+union
+
+# also in msvc_v143
+ %02X
+record
+
+# also in openssl
+@UVWATAVAWH
+
+# also in sqlite3
+%s.%s
+
+# also in curl, libarchive
+deflate
+
+# also in curl, libbson
+bytes
+
+# also in libxml2, openssl
+fixed
+
+# also in cryptopp, msvc_v143, wolfssl
+333333
+
+# also in duktape, libbson, libxml2
+boolean
+
+# also in libarchive, libxml2, msvc_v143
+long
+
+# also in libbson, libgit2, msvc_v143
+array
+
+# also in libbson, libxml2, msvc_v143
+double
+
+# also in libxml2, msvc_v143, sail
+float
+
+# also in duktape, jansson, libbson, libgit2, libxml2, msvc_v143
+string
+
+# also in boost-iostreams, curl, libarchive, libgit2, libzip, poco, zlib
+1.3.2
+
+# also in duktape, libarchive, libsrt, libxml2, openssl, raylib, sdl2
+type
+
+# also in curl, jemalloc, json-c, libbson, libgit2, libmysql, mongoose, openssl, sqlite3
+%lld
+
+# also in boost-json, czmq, duktape, jansson, json-c, jsoncpp, libbson, libhv, libxml2, mongoose, openssl, parson, poco, sqlite3
+null
+
+# also in boost-json, cello, curl, czmq, expat, json-c, libarchive, libbson, libcoap, libevent, libgit2, libhv, libimobiledevice, liblzma, libmysql, libsndfile, libuv, libxml2, libzip, mbedtls, mongoose, nng, openssl, raylib, sail, sdl2, sqlite3
+@SUVWH

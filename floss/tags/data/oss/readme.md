@@ -108,3 +108,40 @@ entries are combined with the existing entries (new entries win on
 string collisions, which is the right behavior when the library version
 changes).
 
+## Deny lists
+
+A library tag is useful only when its strings are specific to the library. Each database can have a
+reviewed deny list in `floss/tags/data/deny/` with the same name, for example `curl.txt` for
+`curl.jsonl.gz` and `msvc_v143.txt` for the CRT database (`floss/tags/data/crt/msvc_v143.jsonl.gz`).
+After the merge, `build_oss_db.py` removes the strings of each deny list from its database. Use a
+deny list for strings that occur in many programs that do not contain the library, such as
+`localhost` or `HOME` in curl.
+
+The format is UTF-8 text with one string on each line, matched exactly. A line that starts with `#`
+is a comment, and an empty line is ignored. These escape sequences stand for characters that a line
+cannot hold: `\\`, `\t`, `\n`, `\r`, `\xNN`, and `\#` for a string that starts with `#`. A line
+with trailing whitespace is an error, because editors remove it silently; write `\x20` for a
+trailing space.
+
+```
+# generic host names
+localhost
+127.0.0.1
+# HTTP request line with a trailing space
+GET\x20
+```
+
+A string that two or more databases hold cannot tell the libraries apart. After each build, the
+script logs a warning for each database that still has such strings, but it does not remove them.
+To review them, add them to the deny lists, check the diff, and apply the deny lists to the
+databases:
+
+```console
+$ python scripts/tags/build_oss_db.py --add-shared
+$ git diff floss/tags/data/deny/
+$ python scripts/tags/build_oss_db.py --filter-only
+```
+
+`--add-shared` appends the shared strings of each database in blocks under a comment that lists
+the other databases, for example `# also in curl, openssl`. Delete the lines of strings that the
+database must keep, for example when one library contains a copy of another library's code.

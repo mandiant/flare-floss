@@ -1,0 +1,53 @@
+# Strings of liblzma.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# short tokens and byte fragments
+@SUVAVH
+@UWAVL
+
+# operating system names: Windows API, DLLs, environment variables, libc functions
+GlobalMemoryStatusEx
+
+# error messages that many programs use
+Value out of range
+
+# also in libsndfile
+@SAUAVAWH
+
+# also in openssl
+@VWAV
+
+# also in sdl2
+@SUWAWH
+
+# also in tomcrypt
+@SATAUAVH
+
+# also in wolfssl
+Memory allocation failed
+
+# also in libgit2, nng, sqlite3
+@UWAVH
+
+# also in libarchive, libxml2, sdl2, sqlite3
+@SVWAVAWH
+
+# also in boost-iostreams, libevent, libmysql, msvc_v143, nng, raylib
+kernel32.dll
+
+# also in czmq, libarchive, libsrt, mbedtls, msvc_v143, openssl, raylib, sdl2
+UNKNOWN
+
+# also in boost-json, expat, json-c, libarchive, libcoap, libevent, libgit2, libmysql, libpcap, mbedtls, nng, openssl, raylib, sail, sdl2
+@SUVWAVH
+
+# also in czmq, libarchive, libevent, libgit2, libimobiledevice, libmysql, libsndfile, libxml2, libzip, mbedtls, nng, openssl, raylib, sail, sdl2, sqlite3
+@SVWH
+
+# also in boost-json, curl, json-c, libarchive, libevent, libgit2, libhv, libmysql, libsndfile, libxml2, libzip, lmdb, mongoose, nng, openssl, raylib, sdl2, sqlite3
+@SUVWATAUAVAWH
+
+# also in avro-c, boost-json, cello, curl, czmq, expat, json-c, libarchive, libbson, libcoap, libevent, libgit2, libhv, libimobiledevice, libmysql, libsndfile, libuv, libxml2, libzip, mbedtls, mongoose, nng, openssl, raylib, sail, sdl2, sqlite3
+@SUVWH

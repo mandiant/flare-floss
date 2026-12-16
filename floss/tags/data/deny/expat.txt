@@ -1,0 +1,19 @@
+# Strings of expat.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in libxml2
+http://www.w3.org/XML/1998/namespace
+
+# also in nng
+@SUWAVH
+
+# also in czmq, openssl, sdl2
+@UWH
+
+# also in boost-json, json-c, libarchive, libcoap, libevent, libgit2, liblzma, libmysql, libpcap, mbedtls, nng, openssl, raylib, sail, sdl2
+@SUVWAVH
+
+# also in avro-c, boost-json, cello, curl, czmq, json-c, libarchive, libbson, libcoap, libevent, libgit2, libhv, libimobiledevice, liblzma, libmysql, libsndfile, libuv, libxml2, libzip, mbedtls, mongoose, nng, openssl, raylib, sail, sdl2, sqlite3
+@SUVWH

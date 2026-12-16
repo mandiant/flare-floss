@@ -1,0 +1,35 @@
+# Strings of jansson.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in duktape
+invalid escape
+invalid token
+
+# also in raylib
+advapi32.dll
+
+# also in duktape, libgit2
+object
+
+# also in boost-json, duktape, json-c, libbson, libxml2
+Infinity
+
+# also in boost-wave, libhv, libuv, msvc_v143, openssl
+<unknown>
+
+# also in avro-c, duktape, libbson, libgit2, libxml2, msvc_v143
+string
+
+# also in hiredis, libarchive, libgit2, libmysql, mongoose, poco, raylib, sdl2
+Out of memory
+
+# also in avro-c, boost-json, czmq, duktape, json-c, jsoncpp, libbson, libhv, libxml2, mongoose, openssl, parson, poco, sqlite3
+null
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jemalloc, json-c, jsoncpp, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sdl2, sqlite3
+false
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jemalloc, json-c, jsoncpp, libarchive, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sail, sdl2, sqlite3
+true

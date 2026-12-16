@@ -16,6 +16,9 @@ import gzip
 import json
 import logging
 import pathlib
+import dataclasses
+
+import pytest
 
 import scripts.tags.build_oss_db as build_oss_db
 from floss.tags import data_root
@@ -458,6 +461,7 @@ def _make_config(output_dir, libraries, *, continue_on_error=False):
         vcpkg_root=None,
         jh_path=None,
         lancelot_dir=None,
+        deny_dir=output_dir / "deny",
         deduplicate=True,
         continue_on_error=continue_on_error,
     )
@@ -921,3 +925,157 @@ def test_run_build_leaves_unchanged_database_untouched(tmp_path):
     assert converter.write_calls == []
     assert path.read_bytes() == before
     assert "No entry-level changes detected" in (tmp_path / "build_diff.txt").read_text(encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------
+# deny lists
+# ---------------------------------------------------------------------------
+
+
+def test_parse_deny_list_skips_comments_and_empty_lines():
+    text = "# generic words\n\nlocalhost\n#HOME\nHOME\n"
+    assert build_oss_db.parse_deny_list(text) == ["localhost", "HOME"]
+
+
+def test_parse_deny_list_reads_crlf_line_ends():
+    assert build_oss_db.parse_deny_list("# comment\r\nlocalhost\r\nHOME\r\n") == ["localhost", "HOME"]
+
+
+def test_parse_deny_list_decodes_escape_sequences():
+    text = "\\#include\nGET\\x20\n\\r\\n\\r\\n\ntab\\there\nC:\\\\Windows\n"
+    assert build_oss_db.parse_deny_list(text) == ["#include", "GET ", "\r\n\r\n", "tab\there", "C:\\Windows"]
+
+
+def test_parse_deny_list_rejects_trailing_whitespace():
+    with pytest.raises(ValueError, match="line 2"):
+        build_oss_db.parse_deny_list("localhost\nGET \n")
+
+
+def test_parse_deny_list_rejects_unknown_escape():
+    with pytest.raises(ValueError, match="line 1"):
+        build_oss_db.parse_deny_list("C:\\Windows\n")
+
+
+@pytest.mark.parametrize(
+    "string",
+    ["#include", "GET ", "  ", "\r\n\r\n", "a\tb", "C:\\Windows\\", "\x01\x7f", "caf\u00e9", "%s:%s", " lead"],
+)
+def test_escape_deny_string_round_trips(string):
+    line = build_oss_db.escape_deny_string(string)
+    assert "\n" not in line
+    assert build_oss_db.parse_deny_list(line + "\n") == [string]
+
+
+def test_repository_deny_lists_parse_and_have_a_database():
+    deny = build_oss_db.load_deny_lists(data_root() / "deny")
+    paths = [*(data_root() / "oss").glob("*.jsonl.gz"), data_root() / "crt" / "msvc_v143.jsonl.gz"]
+    databases = {path.name.removesuffix(".jsonl.gz") for path in paths}
+    assert deny
+    assert set(deny) <= databases
+
+
+def _write_db(path: pathlib.Path, library: str, strings):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with gzip.open(path, "wt", encoding="utf-8") as f:
+        for s in strings:
+            f.write(json.dumps(build_oss_db.make_db_entry(s, library, "1.0", "f.c", "fn")) + "\n")
+
+
+def _strings(path: pathlib.Path):
+    return {e["string"] for e in _read_gz_jsonl(path)}
+
+
+def _stub_build_strings(strings_by_library):
+    def build(library, config, vcpkg, jh, converter):
+        metrics = build_oss_db.LibraryMetrics(library=library, version="1.0", triplet=config.triplet)
+        entries = [build_oss_db.make_db_entry(s, library, "1.0", "f.c", "fn") for s in strings_by_library[library]]
+        return metrics, entries
+
+    return build
+
+
+def test_run_build_warns_about_strings_that_two_databases_hold_and_keeps_them(tmp_path):
+    records = _capture_warnings("build_oss_db")
+    build = _stub_build_strings({"zlib": ["invalid distance code", "true"], "curl": ["CLIENT libcurl", "true"]})
+
+    rc = _invoke_run_build(tmp_path, ["zlib", "curl"], build_library_fn=build)
+
+    assert rc == 0
+    assert _strings(tmp_path / "zlib.jsonl.gz") == {"invalid distance code", "true"}
+    assert _strings(tmp_path / "curl.jsonl.gz") == {"CLIENT libcurl", "true"}
+    summary = json.loads((tmp_path / "build_metrics.json").read_text())
+    assert summary["num_shared"] == {"zlib": 1, "curl": 1}
+    assert any("'true'" in r.getMessage() for r in records)
+
+
+def test_run_build_removes_denied_strings_from_their_database_only(tmp_path):
+    (tmp_path / "deny").mkdir()
+    (tmp_path / "deny" / "curl.txt").write_text("# generic\nlocalhost\n", encoding="utf-8")
+    build = _stub_build_strings({"curl": ["CLIENT libcurl", "localhost"], "libhv": ["libhv/1.3", "localhost"]})
+
+    rc = _invoke_run_build(tmp_path, ["curl", "libhv"], build_library_fn=build)
+
+    assert rc == 0
+    assert _strings(tmp_path / "curl.jsonl.gz") == {"CLIENT libcurl"}
+    assert _strings(tmp_path / "libhv.jsonl.gz") == {"libhv/1.3", "localhost"}
+
+
+def test_run_build_applies_deny_lists_to_extra_databases(tmp_path):
+    crt = tmp_path / "crt" / "msvc_v143.jsonl.gz"
+    _write_db(crt, "msvc", ["bad allocation", "Unknown exception", "_CrtDbgReport"])
+    (tmp_path / "deny").mkdir()
+    (tmp_path / "deny" / "msvc_v143.txt").write_text("Unknown exception\n", encoding="utf-8")
+    config = dataclasses.replace(_make_config(tmp_path, ["cryptopp"]), extra_databases=(crt,))
+
+    rc = build_oss_db.run_build(
+        config,
+        _FakeVcpkg(),  # type: ignore[arg-type]
+        _FakeJH(),  # type: ignore[arg-type]
+        build_oss_db.Converter(),
+        build_library_fn=_stub_build_strings({"cryptopp": ["Crypto++ RNG"]}),
+    )
+
+    assert rc == 0
+    assert _strings(crt) == {"bad allocation", "_CrtDbgReport"}
+
+
+def test_run_build_rejects_deny_list_without_database(tmp_path):
+    (tmp_path / "deny").mkdir()
+    (tmp_path / "deny" / "crul.txt").write_text("localhost\n", encoding="utf-8")
+
+    with pytest.raises(build_oss_db.BuildError, match="crul"):
+        _invoke_run_build(tmp_path, ["curl"], build_library_fn=_stub_build_strings({"curl": ["localhost"]}))
+
+
+def test_run_filter_applies_deny_lists_without_a_build(tmp_path):
+    _write_db(tmp_path / "curl.jsonl.gz", "curl", ["CLIENT libcurl", "localhost"])
+    (tmp_path / "deny").mkdir()
+    (tmp_path / "deny" / "curl.txt").write_text("localhost\n", encoding="utf-8")
+
+    rc = build_oss_db.run_filter(_make_config(tmp_path, []), build_oss_db.Converter())
+
+    assert rc == 0
+    assert _strings(tmp_path / "curl.jsonl.gz") == {"CLIENT libcurl"}
+
+
+def test_run_add_shared_adds_shared_strings_to_each_deny_list_with_the_other_databases(tmp_path):
+    _write_db(tmp_path / "zlib.jsonl.gz", "zlib", ["invalid distance code", "out of memory", "1.3.2"])
+    _write_db(tmp_path / "curl.jsonl.gz", "curl", ["CLIENT libcurl", "out of memory", "1.3.2", "true"])
+    _write_db(tmp_path / "openssl.jsonl.gz", "openssl", ["OpenSSL 3.0.7", "true"])
+    (tmp_path / "deny").mkdir()
+    (tmp_path / "deny" / "curl.txt").write_text("# generic\n1.3.2\n", encoding="utf-8")
+
+    rc = build_oss_db.run_add_shared(_make_config(tmp_path, []))
+
+    assert rc == 0
+    zlib_text = (tmp_path / "deny" / "zlib.txt").read_text(encoding="utf-8")
+    curl_text = (tmp_path / "deny" / "curl.txt").read_text(encoding="utf-8")
+    # "1.3.2" is in curl's deny list already, so it is no longer shared.
+    assert set(build_oss_db.parse_deny_list(zlib_text)) == {"out of memory"}
+    assert "# also in curl\nout of memory\n" in zlib_text
+    assert curl_text.startswith("# generic\n1.3.2\n")
+    assert set(build_oss_db.parse_deny_list(curl_text)) == {"1.3.2", "out of memory", "true"}
+    assert "# also in openssl\ntrue\n" in curl_text
+    assert "# also in zlib\nout of memory\n" in curl_text
+    # The databases do not change.
+    assert _strings(tmp_path / "zlib.jsonl.gz") == {"invalid distance code", "out of memory", "1.3.2"}

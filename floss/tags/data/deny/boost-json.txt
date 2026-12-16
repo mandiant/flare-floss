@@ -1,0 +1,101 @@
+# Strings of boost-json.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in openssl
+\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n
+@USVWAVAWH
+
+# also in sqlite3
+@USVWAVH
+
+# also in hiredis, libbson
+infinity
+
+# also in curl, libpcap, sqlite3
+syntax error
+
+# also in json-c, libbson, libxml2
+-Infinity
+
+# also in boost-chrono, boost-filesystem, boost-thread, boost-wave
+ in function '
+(unknown source location)
+:%lu
+Unknown error (%d)
+Unknown interop error %d
+std:
+std:unknown
+
+# also in libhv, libmysql, libsrt, poco
+00010203040506070809101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899
+
+# also in boost-chrono, boost-filesystem, boost-thread, boost-wave, msvc_v143
+ at\x20
+
+# also in boost-filesystem, libgit2, libxml2, msvc_v143, sqlite3
+unknown error
+
+# also in boost-test, libsodium, mongoose, openssl, wolfssl
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+# also in duktape, jansson, json-c, libbson, libxml2
+Infinity
+
+# also in libarchive, libsndfile, mbedtls, openssl, wolfssl
+\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20
+
+# also in boost-filesystem, boost-thread, boost-wave, libsrt, msvc_v143, sdl2
+generic
+
+# also in boost-chrono, boost-filesystem, boost-thread, boost-wave, libgit2, libxml2, msvc_v143, sdl2
+system
+
+# also in boost-container, boost-iostreams, boost-thread, boost-wave, cryptopp, libmysql, msvc_v143, sail
+bad allocation
+
+# also in boost-filesystem, boost-thread, boost-wave, curl, libbson, libcoap, libmysql, libuv, raylib, tre
+Unknown error
+
+# also in boost-filesystem, boost-graph, boost-serialization, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+bad locale name
+
+# also in boost-graph, boost-serialization, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+ios_base::badbit set
+ios_base::eofbit set
+ios_base::failbit set
+
+# also in boost-filesystem, boost-graph, boost-iostreams, boost-serialization, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco
+bad cast
+
+# also in boost-graph, boost-iostreams, boost-serialization, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+iostream
+iostream stream error
+
+# also in avro-c, czmq, duktape, jansson, json-c, jsoncpp, libbson, libhv, libxml2, mongoose, openssl, parson, poco, sqlite3
+null
+
+# also in expat, json-c, libarchive, libcoap, libevent, libgit2, liblzma, libmysql, libpcap, mbedtls, nng, openssl, raylib, sail, sdl2
+@SUVWAVH
+
+# also in boost-chrono, boost-filesystem, boost-graph, boost-iostreams, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+bad array new length
+
+# also in boost-chrono, boost-container, boost-filesystem, boost-graph, boost-iostreams, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+Unknown exception
+
+# also in boost-chrono, boost-filesystem, boost-graph, boost-iostreams, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, duktape, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+string too long
+
+# also in curl, json-c, libarchive, libevent, libgit2, libhv, liblzma, libmysql, libsndfile, libxml2, libzip, lmdb, mongoose, nng, openssl, raylib, sdl2, sqlite3
+@SUVWATAUAVAWH
+
+# also in binn, boost-graph, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sdl2, sqlite3
+false
+
+# also in avro-c, cello, curl, czmq, expat, json-c, libarchive, libbson, libcoap, libevent, libgit2, libhv, libimobiledevice, liblzma, libmysql, libsndfile, libuv, libxml2, libzip, mbedtls, mongoose, nng, openssl, raylib, sail, sdl2, sqlite3
+@SUVWH
+
+# also in binn, boost-graph, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libarchive, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sail, sdl2, sqlite3
+true

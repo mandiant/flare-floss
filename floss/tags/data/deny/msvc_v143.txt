@@ -1,0 +1,2197 @@
+# Strings of msvc_v143.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# common words and generic phrases
+ Block:\x20
+ Want:\x20
+ and name \\
+ days,\x20
+ elements
+ hours,\x20
+ minutes and\x20
+ named\x20
+ noexcept
+ volatile
+ vt =\x20
+ with handle\x20
+*** error ***
+*unknown*
+ANTIALIASED
+AREA
+Accelerators
+Active
+Aero
+Appearance
+Application menu
+Automatic
+Automation
+BACK
+BARS
+BLACK
+BOLD
+BORDER
+BORDERS
+BOTTOM
+BUTTON
+BUTTONS
+Back
+BackColor
+Black
+Border
+BorderStyle
+Button
+Buttons
+CAPTION
+CATEGORY
+CLEARTYPE
+COLORS
+COMBO
+COMBOBOX
+CONTEXT
+Caption
+Check
+ComboBox
+Contents
+DEMIBOLD
+DONTCARE
+DRAFT
+DUMMY
+Database
+Docking
+DoubleClick
+EDIT
+EXTRABOLD
+EXTRALIGHT
+Edit
+Execute
+FLAGS
+File:\x20
+Flags
+Floating
+Font
+FontBold
+FontItalic
+FontName
+FontSize
+FontStrikethru
+FontUnderline
+ForeColor
+Forward
+GLOBALS
+Gray
+Group
+HEADER
+HEAVY
+HYPERLINK
+HashVal
+Highlight
+Highlighted
+IMAGE
+INFINITY
+IconSize
+Internet
+IsFloating
+IsMinimized
+IsVisible
+Jump
+LIGHT
+Light
+ListBox
+MAIN
+MENU
+MENUBAR
+MINUS
+Major
+MenuBar
+MenuPopup
+Minor
+Mouse
+NUMBER
+Normal
+Object\x20
+Open
+Other
+PANEL
+PLUS
+POPUP
+PROGRESS
+PROOF
+Panes
+Pause
+Press
+Pressed
+Property
+RESIZEBAR
+RIBBON
+RIBBONBAR
+Rarely
+Recent File
+SEMIBOLD
+SEPARATOR
+SIZEBOX
+SLIDER
+SMALL
+STATUSBAR
+STYLE
+Scale Factor:\x20
+Selection
+Settings
+State
+State:
+Static
+Switch
+System
+TABS
+TASK
+TEAR
+THIN
+THUMB
+TOOLBAR
+TOOLTIP
+TYPE
+Text
+ToolBars
+Tools
+Tooltips
+Treatment
+ULTRABOLD
+ULTRALIGHT
+Uncheck
+VERSION
+Visible
+White
+WndProc
+Workspace
+_Version
+args
+bitmap
+blend
+border
+borders
+bound
+bounds:
+bstr
+buff
+button
+colors
+column
+combo
+combobox
+complete
+corners
+dest
+dispatch
+document\x20
+drawing
+edit
+enabled
+event
+graphics
+helper
+hwnd
+item
+lcid
+loading
+margins
+menu
+message =\x20
+metallic
+nBytes
+nCols
+nCount
+nField
+nFlags
+nIndex
+nItem
+nLeft
+nLen
+nLength
+nMin
+nOffset
+nPage
+nResult
+nSize
+nVal
+nValue
+nWritten
+notify
+nullptr
+operator
+pBar
+pBits
+pBrush
+pBtn
+pButton
+pCache
+pColl
+pContext
+pCursor
+pData
+pidl
+printInfo
+private:\x20
+proc
+prompt
+protected:\x20
+pt =\x20
+public:\x20
+ratio
+rect =\x20
+rect1
+rect2
+relation
+returnValue
+royale
+rvaTarget
+settings
+short\x20
+signed\x20
+startup
+static\x20
+strId
+strPrompt
+strTitle
+strVal
+struct\x20
+style =\x20
+tResult
+template\x20
+this\x20
+time =\x20
+timeNow
+timeOld
+timeT
+uiCount
+union\x20
+unsigned\x20
+unused
+varEmpty
+varIndex
+varResult
+varRet
+varTemp
+version=\\
+virtual\x20
+void
+void\x20
+volatile
+volatile\x20
+wChar
+wCount
+wait
+wchar_t
+win64
+windowSize
+with\x20
+
+# short tokens and byte fragments
+  * $ * ( * , * 0 * 4 * 8 * < * @ * D * H * L * P * T * X * \\\\ *\x20
+  4 $ 4 ( 4 , 4 0 4 4 4 8 4 < 4 @ 4 D 4 H 4\x20
+  7 $ 7 ( 7 , 7 0 7 4 7 8 7 < 7 @ 7 D 7 H 7 L 7 P 7 T 7 X 7 \\\\ 7 ` 7 d 7 h 7 l 7 p 7 t 7 x 7 | 7\x20
+  K $ K ( K , K 0 K 4 K 8 K < K @ K D K H K L K P K T K X K \\\\ K ` K d K h K l K p K t K x K | K\x20
+ !y $!y (!y ,!y 0!y 4!y 8!y <!y @!y D!y H!y L!y P!y T!y X!y \\\\!y `!y d!y h!y l!y\x20
+ #& $#& (#& ,#& 0#& 4#& 8#& <#& @#& D#& H#& L#& P#& T#& X#& \\\\#& `#& d#& h#& l#& p#& t#& x#& |#&\x20
+ %4 $%4 (%4 ,%4 0%4 4%4 8%4 <%4 @%4 D%4 H%4 L%4 P%4 T%4 X%4 \\\\%4 `%4 d%4 h%4 l%4 p%4 t%4 x%4 |%4\x20
+ /dde
+ 19 $19 (19 ,19 019 419 819 <19 @19 D19 H19 L19 P19 T19 X19 \\\\19 `19 d19 h19 l19 p19 t19 x19 |19\x20
+ 2, $2, (2, ,2, 02, 42, 82, <2, @2, D2, H2, L2, P2, T2, X2, \\\\2, `2, d2, h2, l2, p2, t2, x2, |2,\x20
+ 27 $27 (27 ,27 027 427 827 <27 @27 D27 H27 L27 P27 T27 X27 \\\\27 `27 d27 h27 l27 p27 t27 x27 |27\x20
+ 29 $29 (29 ,29 029 429 829 <29 @29 D29 H29 L29 P29 T29 X29 \\\\29 `29 d29 h29 l29 p29 t29 x29 |29\x20
+ 2\\r $2\\r (2\\r ,2\\r 02\\r 42\\r 82\\r <2\\r @2\\r D2\\r H2\\r L2\\r P2\\r T2\\r X2\\r \\\\2\\r `2\\r d2\\r h2\\r l2\\r p2\\r t2\\r x2\\r |2\\r\x20
+ 3# $3# (3# ,3# 03# 43# 83# <3# @3# D3# H3# L3# P3# T3# X3# \\\\3# `3# d3# h3# l3# p3# t3# x3# |3#\x20
+ 3_ $3_ (3_ ,3_ 03_ 43_ 83_ <3_ @3_ D3_ H3_ L3_ P3_ T3_ X3_ \\\\3_ `3_ d3_ h3_ l3_ p3_ t3_ x3_\x20
+ 6< $6< (6< ,6< 06< 46< 86< <6< @6< D6< H6< L6< P6< T6< X6< \\\\6< `6< d6< h6< l6< p6< t6< x6< |6<\x20
+ 6D $6D (6D ,6D 06D 46D 86D <6D @6D D6D H6D L6D P6D T6D X6D \\\\6D `6D d6D h6D l6D p6D t6D x6D |6D\x20
+ 7+ $7+ (7+ ,7+ 07+ 47+ 87+ <7+ @7+ D7+ H7+ L7+ P7+ T7+ X7+ \\\\7+ `7+ d7+ h7+ l7+ p7+ t7+ x7+ |7+\x20
+ 7; $7; (7; ,7; 07; 47; 87; <7; @7; D7; H7; L7; P7; T7; X7; \\\\7; `7; d7; h7; l7; p7; t7; x7; |7;\x20
+ >>>>> ]
+ ??\x20
+ B1 $B1 (B1 ,B1 0B1 4B1 8B1 <B1 @B1 DB1 HB1 LB1 PB1 TB1 XB1 \\\\B1 `B1 dB1 hB1 lB1 pB1 tB1 xB1 |B1\x20
+ C, $C, (C, ,C, 0C, 4C, 8C, <C, @C, DC, HC, LC, PC, TC, XC, \\\\C, `C, dC, hC, lC, pC, tC, xC, |C,\x20
+ C. $C. (C. ,C. 0C. 4C. 8C. <C. @C. DC. HC. LC. PC. TC. XC. \\\\C. `C. dC. hC. lC. pC.\x20
+ E& $E& (E& ,E& 0E& 4E& 8E& <E& @E& DE& HE& LE& PE& TE& XE& \\\\E& `E& dE& hE& lE& pE& tE& xE& |E&\x20
+ Q9 $Q9 (Q9 ,Q9 0Q9 4Q9 8Q9 <Q9 @Q9 DQ9 HQ9 LQ9 PQ9 TQ9 XQ9 \\\\Q9 `Q9 dQ9 hQ9 lQ9 pQ9 tQ9 xQ9 |Q9\x20
+ R$ $R$ (R$ ,R$ 0R$ 4R$ 8R$ <R$ @R$ DR$ HR$ LR$ PR$ TR$ XR$ \\\\R$ `R$ dR$ hR$ lR$ pR$ tR$ xR$ |R$\x20
+ RJ $RJ (RJ ,RJ 0RJ 4RJ 8RJ <RJ @RJ DRJ HRJ LRJ PRJ TRJ XRJ \\\\RJ `RJ dRJ hRJ lRJ pRJ tRJ xRJ |RJ\x20
+ R\\r $R\\r (R\\r ,R\\r 0R\\r 4R\\r 8R\\r <R\\r @R\\r DR\\r HR\\r LR\\r PR\\r TR\\r XR\\r \\\\R\\r `R\\r dR\\r hR\\r lR\\r pR\\r tR\\r xR\\r |R\\r\x20
+ S$ $S$ (S$ ,S$ 0S$ 4S$ 8S$ <S$ @S$ DS$\x20
+ U& $U& (U& ,U& 0U& 4U& 8U& <U& @U& DU& HU& LU& PU& TU& XU& \\\\U& `U& dU& hU& lU& pU& tU& xU& |U&\x20
+ UE $UE (UE ,UE 0UE 4UE 8UE <UE @UE DUE HUE LUE PUE TUE XUE \\\\UE `UE dUE hUE lUE pUE tUE xUE |UE\x20
+ W+ $W+ (W+ ,W+ 0W+ 4W+ 8W+ <W+ @W+ DW+ HW+ LW+ PW+ TW+ XW+ \\\\W+ `W+ dW+ hW+ lW+ pW+ tW+ xW+ |W+\x20
+ \\"4 $\\"4 (\\"4 ,\\"4 0\\"4 4\\"4 8\\"4 <\\"4 @\\"4 D\\"4 H\\"4 L\\"4 P\\"4 T\\"4 X\\"4 \\\\\\"4 `\\"4 d\\"4 h\\"4 l\\"4 p\\"4 t\\"4 x\\"4 |\\"4\x20
+ \\"?\x20
+ b+ $b+ (b+ ,b+ 0b+ 4b+ 8b+ <b+ @b+ Db+ Hb+ Lb+ Pb+ Tb+ Xb+ \\\\b+ `b+ db+ hb+ lb+ pb+ tb+ xb+ |b+\x20
+ cJ $cJ (cJ ,cJ 0cJ 4cJ 8cJ <cJ @cJ DcJ HcJ LcJ PcJ TcJ XcJ \\\\cJ `cJ dcJ hcJ lcJ pcJ tcJ xcJ |cJ\x20
+ g; $g; (g; ,g; 0g; 4g; 8g; <g; @g; Dg; Hg; Lg; Pg; Tg; Xg; \\\\g; `g; dg; hg; lg; pg; tg; xg; |g;\x20
+ rD $rD (rD ,rD 0rD 4rD 8rD <rD @rD DrD HrD LrD PrD TrD XrD \\\\rD `rD drD hrD lrD prD trD xrD |rD\x20
+ s0 $s0 (s0 ,s0 0s0 4s0 8s0 <s0 @s0 Ds0 Hs0 Ls0 Ps0 Ts0 Xs0\x20
+ s1 $s1 (s1 ,s1 0s1 4s1 8s1 <s1 @s1 Ds1 Hs1 Ls1 Ps1 Ts1 Xs1 \\\\s1 `s1 ds1 hs1 ls1 ps1 ts1 xs1 |s1\x20
+ sE $sE (sE ,sE 0sE 4sE 8sE <sE @sE DsE HsE LsE PsE TsE XsE \\\\sE `sE dsE hsE lsE psE tsE xsE |sE\x20
+ sM $sM (sM ,sM 0sM 4sM 8sM <sM @sM DsM HsM LsM PsM TsM XsM \\\\sM `sM dsM hsM lsM psM tsM xsM |sM\x20
+ tD $tD (tD ,tD 0tD 4tD 8tD <tD @tD DtD HtD LtD PtD TtD XtD \\D `tD dtD htD ltD ptD ttD xtD |tD\x20
+ uE $uE (uE ,uE 0uE 4uE 8uE <uE @uE DuE HuE LuE PuE TuE XuE \\\\uE `uE duE huE luE puE tuE xuE |uE\x20
+ vM $vM (vM ,vM 0vM 4vM 8vM <vM @vM DvM HvM LvM PvM TvM XvM \\\\vM `vM dvM hvM lvM pvM tvM xvM |vM\x20
+ w> $w> (w> ,w> 0w> 4w> 8w> <w> @w> Dw> Hw> Lw> Pw> Tw> Xw> \\\\w> `w> dw> hw> lw> pw> tw> xw> |w>\x20
+$!0 (!0 ,!0 0!0 4!0 8!0 <!0 @!0 D!0 H!0 L!0 P!0 T!0 X!0 \\\\!0 `!0 d!0 h!0 l!0 p!0 t!0 x!0 |!0\x20
+$#& (#& ,#& 0#& 4#& 8#& <#& @#& D#& H#& L#& P#& T#& X#& \\\\#& `#& d#& h#& l#& p#& t#& x#& |#&\x20
+$#? (#? ,#? 0#? 4#? 8#? <#? @#? D#? H#? L#? P#? T#? X#? \\\\#? `#? d#? h#? l#? p#? t#? x#? |#?\x20
+$#@ (#@ ,#@ 0#@ 4#@ 8#@ <#@ @#@ D#@ H#@ L#@ P#@ T#@ X#@ \\\\#@ `#@ d#@ h#@ l#@ p#@ t#@ x#@ |#@\x20
+$+xv
+$0 (0 ,0 00\x20
+$0, (0, ,0, 00, 40, 80, <0, @0, D0, H0, L0, P0, T0, X0, \\\\0, `0, d0, h0, l0, p0, t0, x0, |0,\x20
+$0D (0D ,0D 00D 40D 80D <0D @0D D0D H0D L0D P0D T0D X0D \\\\0D `0D d0D h0D l0D p0D t0D x0D |0D\x20
+$19\x20
+$2% (2% ,2% 02% 42% 82% <2% @2% D2% H2% L2% P2% T2% X2% \\\\2% `2% d2% h2% l2% p2% t2% x2% |2%\x20
+$27 (27 ,27 027 427 827 <27 @27 D27 H27 L27 P27 T27 X27 \\\\27 `27 d27 h27 l27 p27 t27 x27 |27\x20
+$29 (29 ,29 029 429 829 <29 @29 D29 H29 L29 P29 T29 X29 \\\\29 `29 d29 h29 l29 p29 t29 x29 |29\x20
+$2\\r (2\\r ,2\\r 02\\r 42\\r 82\\r <2\\r @2\\r D2\\r H2\\r L2\\r P2\\r T2\\r X2\\r \\\\2\\r `2\\r d2\\r h2\\r l2\\r p2\\r t2\\r x2\\r |2\\r\x20
+$3# (3# ,3# 03# 43# 83# <3# @3# D3# H3# L3# P3# T3# X3# \\\\3# `3# d3# h3# l3# p3# t3# x3# |3#\x20
+$6< (6< ,6< 06< 46< 86< <6< @6< D6< H6< L6< P6< T6< X6< \\\\6< `6< d6< h6< l6< p6< t6< x6< |6<\x20
+$7+ (7+ ,7+ 07+ 47+ 87+ <7+ @7+ D7+ H7+ L7+ P7+ T7+ X7+ \\\\7+ `7+ d7+ h7+ l7+ p7+ t7+ x7+ |7+\x20
+$E& (E& ,E& 0E& 4E& 8E& <E& @E& DE& HE& LE& PE& TE& XE& \\\\E& `E& dE& hE& lE& pE& tE& xE& |E&\x20
+$E< (E< ,E< 0E< 4E< 8E< <E< @E< DE< HE< LE< PE< TE< XE< \\\\E< `E< dE< hE< lE< pE< tE< xE< |E<\x20
+$E> (E> ,E> 0E> 4E> 8E> <E> @E> DE> HE> LE> PE> TE> XE> \\\\E> `E> dE> hE> lE> pE> tE> xE> |E>\x20
+$PD (PD ,PD 0PD 4PD 8PD <PD @PD DPD HPD LPD PPD TPD XPD \\\\PD `PD dPD hPD lPD pPD tPD xPD |PD\x20
+$P\\r (P\\r ,P\\r 0P\\r 4P\\r 8P\\r <P\\r @P\\r DP\\r HP\\r LP\\r PP\\r TP\\r XP\\r \\\\P\\r `P\\r dP\\r hP\\r lP\\r pP\\r tP\\r xP\\r |P\\r\x20
+$Q9\x20
+$RJ (RJ ,RJ 0RJ 4RJ 8RJ <RJ @RJ DRJ HRJ LRJ PRJ TRJ XRJ \\\\RJ `RJ dRJ hRJ lRJ pRJ tRJ xRJ |RJ\x20
+$R\\r (R\\r ,R\\r 0R\\r 4R\\r 8R\\r <R\\r @R\\r DR\\r HR\\r LR\\r PR\\r TR\\r XR\\r \\\\R\\r `R\\r dR\\r hR\\r lR\\r pR\\r tR\\r xR\\r |R\\r\x20
+$TJ (TJ ,TJ 0TJ 4TJ 8TJ <TJ @TJ DTJ HTJ LTJ PTJ TTJ XTJ \\\\TJ `TJ dTJ hTJ lTJ pTJ tTJ xTJ |TJ\x20
+$U& (U& ,U& 0U& 4U& 8U& <U& @U& DU& HU& LU& PU& TU& XU& \\\\U& `U& dU& hU& lU& pU& tU& xU& |U&\x20
+$UE (UE ,UE 0UE 4UE 8UE <UE @UE DUE HUE LUE PUE TUE XUE \\\\UE `UE dUE hUE lUE pUE tUE xUE |UE\x20
+$W+ (W+ ,W+ 0W+ 4W+ 8W+ <W+ @W+ DW+ HW+ LW+ PW+ TW+ XW+ \\\\W+ `W+ dW+ hW+ lW+ pW+ tW+ xW+ |W+\x20
+$b+ (b+ ,b+ 0b+ 4b+ 8b+ <b+ @b+ Db+ Hb+ Lb+ Pb+ Tb+ Xb+ \\\\b+ `b+ db+ hb+ lb+ pb+ tb+ xb+ |b+\x20
+$cJ (cJ ,cJ 0cJ 4cJ 8cJ <cJ @cJ DcJ HcJ LcJ PcJ TcJ XcJ \\\\cJ `cJ dcJ hcJ lcJ pcJ tcJ xcJ |cJ\x20
+$cP (cP ,cP 0cP 4cP 8cP <cP @cP DcP HcP LcP PcP TcP XcP \\\\cP `cP dcP hcP lcP pcP tcP xcP |cP\x20
+$e+ (e+ ,e+ 0e+ 4e+ 8e+ <e+ @e+ De+ He+ Le+ Pe+ Te+ Xe+ \\\\e+ `e+ de+ he+ le+ pe+ te+ xe+ |e+\x20
+$r= (r= ,r= 0r= 4r= 8r= <r= @r= Dr= Hr= Lr= Pr= Tr= Xr= \\\\r= `r= dr= hr= lr= pr= tr= xr= |r=\x20
+$rD (rD ,rD 0rD 4rD 8rD <rD @rD DrD HrD LrD PrD TrD XrD \\\\rD `rD drD hrD lrD prD trD xrD |rD\x20
+$s' (s' ,s' 0s' 4s' 8s' <s' @s' Ds' Hs' Ls' Ps' Ts' Xs' \\\\s' `s' ds' hs' ls' ps' ts' xs' |s'\x20
+$sM (sM ,sM 0sM 4sM 8sM <sM @sM DsM HsM LsM PsM TsM XsM \\\\sM `sM dsM hsM lsM psM tsM xsM |sM\x20
+$uE (uE ,uE 0uE 4uE 8uE <uE @uE DuE HuE LuE PuE TuE XuE \\\\uE `uE duE huE luE puE tuE xuE |uE\x20
+$vM (vM ,vM 0vM 4vM 8vM <vM @vM DvM HvM LvM PvM TvM XvM \\\\vM `vM dvM hvM lvM pvM tvM xvM |vM\x20
+$w> (w> ,w> 0w> 4w> 8w> <w> @w> Dw> Hw> Lw> Pw> Tw> Xw> \\\\w> `w> dw> hw> lw> pw> tw> xw> |w>\x20
+$x: (x: ,x: 0x: 4x: 8x: <x: @x: Dx: Hx: Lx: Px: Tx: Xx: \\\\x: `x: dx: hx: lx: px: tx: xx: |x:\x20
+%D,3
+( 2 , 2 0 2 4 2 8 2 < 2 @ 2 D 2 H 2 L 2 P 2 T 2 X 2 \\\\ 2 ` 2 d 2 h 2 l 2 p 2 t 2 x 2 | 2\x20
+(#& ,#& 0#& 4#& 8#& <#& @#& D#& H#& L#& P#& T#& X#& \\\\#& `#& d#& h#& l#& p#& t#& x#& |#&\x20
+(#? ,#? 0#? 4#? 8#? <#? @#? D#? H#? L#? P#? T#? X#? \\\\#? `#? d#? h#? l#? p#? t#? x#? |#?\x20
+(#@ ,#@ 0#@ 4#@ 8#@ <#@ @#@ D#@ H#@ L#@ P#@ T#@ X#@ \\\\#@ `#@ d#@ h#@ l#@ p#@ t#@ x#@ |#@\x20
+(19 ,19 019 419 819 <19 @19 D19 H19 L19 P19 T19 X19 \\\\19 `19 d19 h19 l19 p19 t19 x19 |19\x20
+(1? ,1? 01? 41? 81? <1? @1?\x20
+(2% ,2% 02% 42% 82% <2% @2% D2% H2% L2% P2% T2% X2% \\\\2% `2% d2% h2% l2% p2% t2% x2% |2%\x20
+(27 ,27 027 427 827 <27 @27 D27 H27 L27 P27 T27 X27 \\\\27 `27 d27 h27 l27 p27 t27 x27 |27\x20
+(29 ,29 029 429 829 <29 @29 D29 H29 L29 P29 T29 X29 \\\\29 `29 d29 h29 l29 p29 t29 x29 |29\x20
+(2\\r ,2\\r 02\\r 42\\r 82\\r <2\\r @2\\r D2\\r H2\\r L2\\r P2\\r T2\\r X2\\r \\\\2\\r `2\\r d2\\r h2\\r l2\\r p2\\r t2\\r x2\\r |2\\r\x20
+(3# ,3# 03# 43# 83# <3# @3# D3# H3# L3# P3# T3# X3# \\\\3# `3# d3# h3# l3# p3# t3# x3# |3#\x20
+(3$ ,3$ 03$ 43$ 83$ <3$ @3$ D3$ H3$ L3$ P3$ T3$ X3$ \\\\3$\x20
+(6< ,6< 06< 46< 86< <6< @6< D6< H6< L6< P6< T6< X6< \\\\6< `6< d6< h6< l6< p6< t6< x6< |6<\x20
+(7+ ,7+ 07+ 47+ 87+ <7+ @7+ D7+ H7+ L7+ P7+ T7+ X7+ \\\\7+ `7+ d7+ h7+ l7+ p7+ t7+ x7+ |7+\x20
+(>@A
+(@ ,@ 0@ 4@ 8@ <@ @@ D@ H@ L@ P@ T@ X@ \\\\@ `@ d@ h@ l@ p@ t@ x@ |@\x20
+(@T ,@T 0@T 4@T 8@T <@T @@T D@T H@T L@T P@T T@T X@T \\\\@T `@T d@T h@T l@T p@T t@T x@T |@T\x20
+(A> ,A> 0A> 4A> 8A> <A> @A> DA> HA> LA> PA> TA> XA> \\\\A> `A> dA>\x20
+(CY ,CY 0CY 4CY 8CY <CY @CY DCY HCY LCY PCY TCY XCY \\\\CY `CY dCY hCY lCY pCY tCY xCY |CY\x20
+(D< ,D< 0D< 4D< 8D< <D< @D< DD< HD< LD< PD< TD< XD< \\\\D< `D< dD< hD< lD< pD< tD< xD< |D<\x20
+(E& ,E& 0E& 4E& 8E& <E& @E& DE& HE& LE& PE& TE& XE& \\\\E& `E& dE& hE& lE& pE& tE& xE& |E&\x20
+(E< ,E< 0E< 4E< 8E< <E< @E< DE< HE< LE< PE< TE< XE< \\\\E< `E< dE< hE< lE< pE< tE< xE< |E<\x20
+(E> ,E> 0E> 4E> 8E> <E> @E> DE> HE> LE> PE> TE> XE> \\\\E> `E> dE> hE> lE> pE> tE> xE> |E>\x20
+(Q9 ,Q9 0Q9 4Q9 8Q9 <Q9 @Q9 DQ9 HQ9 LQ9 PQ9 TQ9 XQ9 \\\\Q9 `Q9 dQ9 hQ9 lQ9 pQ9 tQ9 xQ9 |Q9\x20
+(RJ ,RJ 0RJ 4RJ 8RJ <RJ @RJ DRJ HRJ LRJ PRJ TRJ XRJ \\\\RJ `RJ dRJ hRJ lRJ pRJ tRJ xRJ |RJ\x20
+(S4 ,S4 0S4 4S4 8S4 <S4 @S4 DS4 HS4 LS4 PS4 TS4 XS4 \\\\S4 `S4 dS4 hS4 lS4 pS4 tS4 xS4 |S4\x20
+(U& ,U& 0U& 4U& 8U& <U& @U& DU& HU& LU& PU& TU& XU& \\\\U& `U& dU& hU& lU& pU& tU& xU& |U&\x20
+(UE ,UE 0UE 4UE 8UE <UE @UE DUE HUE LUE PUE TUE XUE \\\\UE `UE dUE hUE lUE pUE tUE xUE |UE\x20
+(W+ ,W+ 0W+ 4W+ 8W+ <W+ @W+ DW+ HW+ LW+ PW+ TW+ XW+ \\\\W+ `W+ dW+ hW+ lW+ pW+ tW+ xW+ |W+\x20
+(`) ,`) 0`) 4`) 8`) <`) @`) D`) H`) L`) P`) T`) X`) \\\\`) ``) d`) h`) l`) p`) t`) x`) |`)\x20
+(b+ ,b+ 0b+ 4b+ 8b+ <b+ @b+ Db+ Hb+ Lb+ Pb+ Tb+ Xb+ \\\\b+ `b+ db+ hb+ lb+ pb+ tb+ xb+ |b+\x20
+(c- ,c- 0c- 4c- 8c- <c- @c- Dc- Hc- Lc- Pc- Tc- Xc- \\\\c- `c- dc- hc- lc- pc- tc- xc- |c-\x20
+(cJ ,cJ 0cJ 4cJ 8cJ <cJ @cJ DcJ HcJ LcJ PcJ TcJ XcJ \\\\cJ `cJ dcJ hcJ lcJ pcJ tcJ xcJ |cJ\x20
+(e+ ,e+ 0e+ 4e+ 8e+ <e+ @e+ De+ He+ Le+ Pe+ Te+ Xe+ \\\\e+ `e+ de+ he+ le+ pe+ te+ xe+ |e+\x20
+(knN
+(q. ,q. 0q. 4q. 8q. <q. @q. Dq. Hq. Lq. Pq. Tq. Xq. \\\\q. `q. dq.\x20
+(q\\r ,q\\r 0q\\r 4q\\r 8q\\r <q\\r @q\\r Dq\\r Hq\\r Lq\\r Pq\\r Tq\\r Xq\\r \\\\q\\r `q\\r dq\\r hq\\r lq\\r pq\\r tq\\r xq\\r |q\\r\x20
+(r) ,r) 0r) 4r) 8r) <r) @r) Dr) Hr) Lr) Pr) Tr) Xr) \\\\r)\x20
+(r= ,r= 0r= 4r= 8r= <r= @r= Dr= Hr= Lr= Pr= Tr= Xr= \\\\r= `r= dr= hr= lr= pr= tr= xr= |r=\x20
+(rD ,rD 0rD 4rD 8rD <rD @rD DrD HrD LrD PrD TrD XrD \\\\rD `rD drD hrD lrD prD trD xrD |rD\x20
+(s0 ,s0 0s0 4s0 8s0 <s0 @s0 Ds0 Hs0 Ls0 Ps0 Ts0 Xs0 \\\\s0 `s0 ds0 hs0 ls0 ps0 ts0 xs0 |s0\x20
+(sE ,sE 0sE 4sE 8sE <sE @sE DsE HsE LsE PsE TsE XsE \\\\sE `sE dsE hsE lsE psE tsE xsE |sE\x20
+(sM ,sM 0sM 4sM 8sM <sM @sM DsM HsM LsM PsM TsM XsM \\\\sM `sM dsM hsM lsM psM tsM xsM |sM\x20
+(tD ,tD 0tD 4tD 8tD <tD @tD DtD HtD LtD PtD TtD XtD \\D `tD dtD htD ltD ptD ttD xtD |tD\x20
+(uE ,uE 0uE 4uE 8uE <uE @uE DuE HuE LuE PuE TuE XuE \\\\uE `uE duE huE luE puE tuE xuE |uE\x20
+(vM ,vM 0vM 4vM 8vM <vM @vM DvM HvM LvM PvM TvM XvM \\\\vM `vM dvM hvM lvM pvM tvM xvM |vM\x20
+(w> ,w> 0w> 4w> 8w> <w> @w> Dw> Hw> Lw> Pw> Tw> Xw> \\\\w> `w> dw> hw> lw> pw> tw> xw> |w>\x20
+(x: ,x: 0x: 4x: 8x: <x: @x: Dx: Hx: Lx: Px: Tx: Xx: \\\\x: `x: dx: hx: lx: px: tx: xx: |x:\x20
+) JNN
+)9rZ
+*?<>|
++v$x+v$xv$+xv+$xv$+x+$vx+$vx$v+x+$vx$+vx+v $+v $v $+v +$v $++$ v+$ v$ v++$ v$+ v+xv$+ v$v$ +v+ $v$ ++x$v+ $v$v ++ $v$ +v
+, B\x20
+, Lo =\x20
+, R\x20
+, T\x20
+,#' 0#' 4#' 8#' <#' @#' D#' H#' L#' P#' T#' X#' \\\\#'\x20
+,#@ 0#@ 4#@ 8#@ <#@ @#@ D#@ H#@ L#@ P#@ T#@ X#@ \\\\#@ `#@ d#@ h#@ l#@ p#@ t#@ x#@ |#@\x20
+,...
+,1#\x20
+,1,\x20
+,19 019 419 819 <19 @19 D19 H19 L19 P19 T19 X19 \\\\19 `19 d19 h19 l19 p19 t19 x19 |19\x20
+,2# 02# 42# 82# <2# @2# D2# H2# L2# P2# T2# X2# \\\\2# `2# d2# h2# l2# p2# t2# x2# |2#\x20
+,27 027 427 827 <27 @27 D27 H27 L27 P27 T27 X27 \\\\27 `27 d27 h27 l27 p27 t27 x27 |27\x20
+,29 029 429 829 <29 @29 D29 H29 L29 P29 T29 X29 \\\\29 `29 d29 h29 l29 p29 t29 x29 |29\x20
+,2\\r 02\\r 42\\r 82\\r <2\\r @2\\r D2\\r H2\\r L2\\r P2\\r T2\\r X2\\r \\\\2\\r `2\\r d2\\r h2\\r l2\\r p2\\r t2\\r x2\\r |2\\r\x20
+,3# 03# 43# 83# <3# @3# D3# H3# L3# P3# T3# X3# \\\\3# `3# d3# h3# l3# p3# t3# x3# |3#\x20
+,3? 03? 43? 83? <3? @3? D3? H3? L3? P3? T3? X3? \\\\3? `3? d3? h3? l3? p3? t3? x3? |3?\x20
+,6< 06< 46< 86< <6< @6< D6< H6< L6< P6< T6< X6< \\\\6< `6< d6< h6< l6< p6< t6< x6< |6<\x20
+,7+ 07+ 47+ 87+ <7+ @7+ D7+ H7+ L7+ P7+ T7+ X7+ \\\\7+ `7+ d7+ h7+ l7+ p7+ t7+ x7+ |7+\x20
+,@ 0@ 4@ 8@ <@ @@ D@ H@ L@ P@ T@ X@ \\\\@ `@ d@ h@ l@ p@ t@ x@ |@\x20
+,@3 0@3 4@3 8@3 <@3 @@3 D@3 H@3 L@3 P@3 T@3 X@3 \\\\@3 `@3 d@3 h@3 l@3 p@3 t@3 x@3 |@3\x20
+,D< 0D< 4D< 8D< <D< @D< DD< HD< LD< PD< TD< XD< \\\\D< `D< dD< hD< lD< pD< tD< xD< |D<\x20
+,E& 0E& 4E& 8E& <E& @E& DE& HE& LE& PE& TE& XE& \\\\E& `E& dE& hE& lE& pE& tE& xE& |E&\x20
+,E< 0E< 4E< 8E< <E< @E< DE< HE< LE< PE< TE< XE< \\\\E< `E< dE< hE< lE< pE< tE< xE< |E<\x20
+,E> 0E> 4E> 8E> <E> @E> DE> HE> LE> PE> TE> XE> \\\\E> `E> dE> hE> lE> pE> tE> xE> |E>\x20
+,P1 0P1 4P1 8P1 <P1 @P1 DP1 HP1 LP1 PP1 TP1 XP1 \\\\P1 `P1 dP1 hP1 lP1 pP1 tP1 xP1 |P1\x20
+,PE 0PE 4PE 8PE <PE @PE DPE HPE LPE PPE TPE XPE \\\\PE `PE dPE hPE lPE pPE tPE xPE |PE\x20
+,Q9 0Q9 4Q9 8Q9 <Q9 @Q9 DQ9 HQ9 LQ9 PQ9 TQ9 XQ9 \\\\Q9 `Q9 dQ9 hQ9 lQ9 pQ9 tQ9 xQ9 |Q9\x20
+,R% 0R% 4R% 8R% <R% @R% DR% HR% LR% PR% TR% XR% \\\\R% `R%\x20
+,R, 0R, 4R, 8R, <R, @R, DR, HR, LR, PR, TR, XR, \\\\R, `R,\x20
+,U& 0U& 4U& 8U& <U& @U& DU& HU& LU& PU& TU& XU& \\\\U& `U& dU& hU& lU& pU& tU& xU& |U&\x20
+,UE 0UE 4UE 8UE <UE @UE DUE HUE LUE PUE TUE XUE \\\\UE `UE dUE hUE lUE pUE tUE xUE |UE\x20
+,W+ 0W+ 4W+ 8W+ <W+ @W+ DW+ HW+ LW+ PW+ TW+ XW+ \\\\W+ `W+ dW+ hW+ lW+ pW+ tW+ xW+ |W+\x20
+,`- 0`- 4`- 8`- <`- @`- D`- H`- L`- P`- T`- X`- \\\\`- ``- d`- h`- l`- p`- t`- x`- |`-\x20
+,`.\x20
+,`9\x20
+,b+ 0b+ 4b+ 8b+ <b+ @b+ Db+ Hb+ Lb+ Pb+ Tb+ Xb+ \\\\b+ `b+ db+ hb+ lb+ pb+ tb+ xb+ |b+\x20
+,c- 0c- 4c- 8c- <c- @c- Dc- Hc- Lc- Pc- Tc- Xc- \\\\c- `c- dc- hc- lc- pc- tc- xc- |c-\x20
+,e+ 0e+ 4e+ 8e+ <e+ @e+ De+ He+ Le+ Pe+ Te+ Xe+ \\\\e+ `e+ de+ he+ le+ pe+ te+ xe+ |e+\x20
+,g! 0g! 4g! 8g! <g! @g! Dg! Hg! Lg! Pg! Tg! Xg! \\\\g! `g! dg! hg! lg! pg! tg! xg! |g!\x20
+,g.\x20
+,g`\x20
+,p) 0p) 4p) 8p) <p) @p) Dp) Hp) Lp) Pp) Tp) Xp) \\\\p) `p) dp) hp) lp) pp) tp) xp) |p)\x20
+,q/ 0q/ 4q/ 8q/ <q/ @q/ Dq/ Hq/ Lq/ Pq/ Tq/ Xq/ \\\\q/ `q/ dq/ hq/\x20
+,rD 0rD 4rD 8rD <rD @rD DrD HrD LrD PrD TrD XrD \\\\rD `rD drD hrD lrD prD trD xrD |rD\x20
+,s' 0s' 4s' 8s' <s' @s' Ds' Hs' Ls' Ps' Ts' Xs' \\\\s' `s' ds' hs' ls' ps' ts' xs' |s'\x20
+,s0 0s0 4s0 8s0 <s0 @s0 Ds0 Hs0 Ls0 Ps0 Ts0 Xs0 \\\\s0 `s0 ds0 hs0 ls0 ps0 ts0 xs0 |s0\x20
+,sM 0sM 4sM 8sM <sM @sM DsM HsM LsM PsM TsM XsM \\\\sM `sM dsM hsM lsM psM tsM xsM |sM\x20
+,tD 0tD 4tD 8tD <tD @tD DtD HtD LtD PtD TtD XtD \\D `tD dtD htD ltD ptD ttD xtD |tD\x20
+,tK 0tK 4tK 8tK <tK @tK DtK HtK LtK PtK TtK XtK \\K `tK dtK htK ltK ptK ttK xtK |tK\x20
+,uE 0uE 4uE 8uE <uE @uE DuE HuE LuE PuE TuE XuE \\\\uE `uE duE huE luE puE tuE xuE |uE\x20
+,uF 0uF 4uF 8uF <uF @uF DuF HuF LuF PuF TuF XuF \\\\uF `uF duF huF luF puF tuF xuF |uF\x20
+,vM 0vM 4vM 8vM <vM @vM DvM HvM LvM PvM TvM XvM \\\\vM `vM dvM hvM lvM pvM tvM xvM |vM\x20
+,w> 0w> 4w> 8w> <w> @w> Dw> Hw> Lw> Pw> Tw> Xw> \\\\w> `w> dw> hw> lw> pw> tw> xw> |w>\x20
+----------
+.CHM
+.HLP
+.INI
+0#@ 4#@ 8#@ <#@ @#@ D#@ H#@ L#@ P#@ T#@ X#@ \\\\#@ `#@ d#@ h#@ l#@ p#@ t#@ x#@ |#@\x20
+00000
+01234567890ABCDEFabcdef
+019 419 819 <19 @19 D19 H19 L19 P19 T19 X19 \\\\19 `19 d19 h19 l19 p19 t19 x19 |19\x20
+02# 42# 82# <2# @2# D2# H2# L2# P2# T2# X2# \\\\2# `2# d2# h2# l2# p2# t2# x2# |2#\x20
+027 427 827 <27 @27 D27 H27 L27 P27 T27 X27 \\\\27 `27 d27 h27 l27 p27 t27 x27 |27\x20
+029 429 829 <29 @29 D29 H29 L29 P29 T29 X29 \\\\29 `29 d29 h29 l29 p29 t29 x29 |29\x20
+02\\r 42\\r 82\\r <2\\r @2\\r D2\\r H2\\r L2\\r P2\\r T2\\r X2\\r \\\\2\\r `2\\r d2\\r h2\\r l2\\r p2\\r t2\\r x2\\r |2\\r\x20
+03# 43# 83# <3# @3# D3# H3# L3# P3# T3# X3# \\\\3# `3# d3# h3# l3# p3# t3# x3# |3#\x20
+03? 43? 83? <3? @3? D3? H3? L3? P3? T3? X3? \\\\3? `3? d3? h3? l3? p3? t3? x3? |3?\x20
+06< 46< 86< <6< @6< D6< H6< L6< P6< T6< X6< \\\\6< `6< d6< h6< l6< p6< t6< x6< |6<\x20
+0@\\r 4@\\r 8@\\r <@\\r @@\\r D@\\r H@\\r L@\\r P@\\r T@\\r X@\\r \\\\@\\r `@\\r d@\\r h@\\r l@\\r p@\\r t@\\r x@\\r |@\\r\x20
+0C  4C  8C  <C  @C  DC  HC  LC  PC  TC  XC  \\\\C  `C  dC  hC  lC  pC  tC  xC  |C\x20\x20
+0C; 4C; 8C; <C; @C; DC; HC; LC; PC; TC; XC; \\\\C; `C; dC; hC; lC; pC; tC; xC; |C;\x20
+0D! 4D! 8D! <D! @D! DD! HD! LD! PD! TD! XD! \\\\D! `D! dD! hD! lD! pD! tD! xD! |D!\x20
+0D< 4D< 8D< <D< @D< DD< HD< LD< PD< TD< XD< \\\\D< `D< dD< hD< lD< pD< tD< xD< |D<\x20
+0De 4De 8De <De @De DDe HDe LDe PDe TDe XDe \\\\De `De dDe hDe lDe\x20
+0E& 4E& 8E& <E& @E& DE& HE& LE& PE& TE& XE& \\\\E& `E& dE& hE& lE& pE& tE& xE& |E&\x20
+0E< 4E< 8E< <E< @E< DE< HE< LE< PE< TE< XE< \\\\E< `E< dE< hE< lE< pE< tE< xE< |E<\x20
+0E> 4E> 8E> <E> @E> DE> HE> LE> PE> TE> XE> \\\\E> `E> dE> hE> lE> pE> tE> xE> |E>\x20
+0P 4P 8P <P @P DP HP LP\x20
+0Q9 4Q9 8Q9 <Q9 @Q9 DQ9 HQ9 LQ9 PQ9 TQ9 XQ9 \\\\Q9 `Q9 dQ9 hQ9 lQ9 pQ9 tQ9 xQ9 |Q9\x20
+0R$\x20
+0RJ 4RJ 8RJ <RJ @RJ DRJ HRJ LRJ PRJ TRJ XRJ \\\\RJ `RJ dRJ hRJ lRJ pRJ tRJ xRJ |RJ\x20
+0R\\r 4R\\r 8R\\r <R\\r @R\\r DR\\r HR\\r LR\\r PR\\r TR\\r XR\\r \\\\R\\r `R\\r dR\\r hR\\r lR\\r pR\\r tR\\r xR\\r |R\\r\x20
+0SJ 4SJ 8SJ <SJ @SJ DSJ HSJ LSJ PSJ TSJ XSJ \\\\SJ `SJ dSJ hSJ lSJ pSJ tSJ xSJ |SJ\x20
+0T+ 4T+ 8T+ <T+ @T+ DT+ HT+ LT+ PT+ TT+ XT+ \\\\T+ `T+\x20
+0U& 4U& 8U& <U& @U& DU& HU& LU& PU& TU& XU& \\\\U& `U& dU& hU& lU& pU& tU& xU& |U&\x20
+0UE 4UE 8UE <UE @UE DUE HUE LUE PUE TUE XUE \\\\UE `UE dUE hUE lUE pUE tUE xUE |UE\x20
+0\\"5 4\\"5 8\\"5 <\\"5 @\\"5 D\\"5 H\\"5 L\\"5 P\\"5 T\\"5 X\\"5 \\\\\\"5 `\\"5 d\\"5 h\\"5 l\\"5 p\\"5 t\\"5 x\\"5 |\\"5\x20
+0` 4` 8` <` @` D` H` L` P` T` X` \\\\` `` d` h` l` p` t` x` |`\x20
+0`\\r 4`\\r 8`\\r <`\\r @`\\r\x20
+0b+ 4b+ 8b+ <b+ @b+ Db+ Hb+ Lb+ Pb+ Tb+ Xb+ \\\\b+ `b+ db+ hb+ lb+ pb+ tb+ xb+ |b+\x20
+0c- 4c- 8c- <c- @c- Dc- Hc- Lc- Pc- Tc- Xc- \\\\c- `c- dc- hc- lc- pc- tc- xc- |c-\x20
+0cJ 4cJ 8cJ <cJ @cJ DcJ HcJ LcJ PcJ TcJ XcJ \\\\cJ `cJ dcJ hcJ lcJ pcJ tcJ xcJ |cJ\x20
+0d< 4d< 8d< <d< @d< Dd< Hd< Ld< Pd< Td< Xd< \\\\d< `d< dd< hd< ld< pd< td< xd< |d<\x20
+0e+ 4e+ 8e+ <e+ @e+ De+ He+ Le+ Pe+ Te+ Xe+ \\\\e+ `e+ de+ he+ le+ pe+ te+ xe+ |e+\x20
+0g! 4g! 8g! <g! @g! Dg! Hg! Lg! Pg! Tg! Xg! \\\\g! `g! dg! hg! lg! pg! tg! xg! |g!\x20
+0r= 4r= 8r= <r= @r= Dr= Hr= Lr= Pr= Tr= Xr= \\\\r= `r= dr= hr= lr= pr= tr= xr= |r=\x20
+0rD 4rD 8rD <rD @rD DrD HrD LrD PrD TrD XrD \\\\rD `rD drD hrD lrD prD trD xrD |rD\x20
+0s' 4s' 8s' <s' @s' Ds' Hs' Ls' Ps' Ts' Xs' \\\\s' `s' ds' hs' ls' ps' ts' xs' |s'\x20
+0s0 4s0 8s0 <s0 @s0 Ds0 Hs0 Ls0 Ps0 Ts0 Xs0 \\\\s0 `s0 ds0 hs0 ls0 ps0 ts0 xs0 |s0\x20
+0tK 4tK 8tK <tK @tK DtK HtK LtK PtK TtK XtK \\K `tK dtK htK ltK ptK ttK xtK |tK\x20
+0uE 4uE 8uE <uE @uE DuE HuE LuE PuE TuE XuE \\\\uE `uE duE huE luE puE tuE xuE |uE\x20
+0vM 4vM 8vM <vM @vM DvM HvM LvM PvM TvM XvM \\\\vM `vM dvM hvM lvM pvM tvM xvM |vM\x20
+0w> 4w> 8w> <w> @w> Dw> Hw> Lw> Pw> Tw> Xw> \\\\w> `w> dw> hw> lw> pw> tw> xw> |w>\x20
+4 \\r 8 \\r < \\r @ \\r D \\r H \\r L \\r P \\r T \\r X \\r \\\\ \\r ` \\r d \\r h \\r l \\r p \\r t \\r x \\r | \\r\x20
+4!% 8!% <!% @!% D!% H!% L!% P!% T!% X!% \\\\!% `!% d!% h!%\x20
+4!V 8!V <!V @!V D!V H!V L!V P!V T!V X!V \\\\!V `!V d!V h!V l!V p!V t!V x!V |!V\x20
+4#@ 8#@ <#@ @#@ D#@ H#@ L#@ P#@ T#@ X#@ \\\\#@ `#@ d#@ h#@ l#@ p#@ t#@ x#@ |#@\x20
+4#\\r 8#\\r <#\\r @#\\r D#\\r H#\\r L#\\r P#\\r T#\\r X#\\r \\\\#\\r `#\\r d#\\r h#\\r l#\\r p#\\r t#\\r x#\\r |#\\r\x20
+40  80  <0  @0  D0  H0  L0  P0  T0  X0  \\\\0  `0  d0  h0  l0\x20\x20
+40! 80! <0! @0! D0! H0! L0! P0! T0! X0! \\\\0! `0! d0! h0! l0! p0! t0! x0! |0!\x20
+42# 82# <2# @2# D2# H2# L2# P2# T2# X2# \\\\2# `2# d2# h2# l2# p2# t2# x2# |2#\x20
+427 827 <27 @27 D27 H27 L27 P27 T27 X27 \\\\27 `27 d27 h27 l27 p27 t27 x27 |27\x20
+429 829 <29 @29 D29 H29 L29 P29 T29 X29 \\\\29 `29 d29 h29 l29 p29 t29 x29 |29\x20
+42\\r 82\\r <2\\r @2\\r D2\\r H2\\r L2\\r P2\\r T2\\r X2\\r \\\\2\\r `2\\r d2\\r h2\\r l2\\r p2\\r t2\\r x2\\r |2\\r\x20
+43# 83# <3# @3# D3# H3# L3# P3# T3# X3# \\\\3# `3# d3# h3# l3# p3# t3# x3# |3#\x20
+43+ 83+ <3+ @3+ D3+ H3+ L3+ P3+ T3+ X3+ \\\\3+ `3+ d3+ h3+ l3+\x20
+43? 83? <3? @3? D3? H3? L3? P3? T3? X3? \\\\3? `3? d3? h3? l3? p3? t3? x3? |3?\x20
+46; 86; <6; @6; D6; H6; L6; P6; T6; X6; \\\\6; `6; d6; h6; l6; p6; t6; x6; |6;\x20
+46< 86< <6< @6< D6< H6< L6< P6< T6< X6< \\\\6< `6< d6< h6< l6< p6< t6< x6< |6<\x20
+47+ 87+ <7+ @7+ D7+ H7+ L7+ P7+ T7+ X7+ \\\\7+ `7+ d7+ h7+ l7+ p7+ t7+ x7+ |7+\x20
+4B+ 8B+ <B+ @B+ DB+ HB+ LB+ PB+ TB+ XB+ \\\\B+ `B+ dB+ hB+ lB+ pB+ tB+ xB+ |B+\x20
+4C  8C  <C  @C  DC  HC  LC  PC  TC  XC  \\\\C  `C  dC  hC  lC  pC  tC  xC  |C\x20\x20
+4C\\" 8C\\" <C\\" @C\\" DC\\" HC\\" LC\\" PC\\" TC\\" XC\\" \\\\C\\" `C\\" dC\\" hC\\" lC\\" pC\\" tC\\" xC\\" |C\\"\x20
+4D! 8D! <D! @D! DD! HD! LD! PD! TD! XD! \\\\D! `D! dD! hD! lD! pD! tD! xD! |D!\x20
+4E< 8E< <E< @E< DE< HE< LE< PE< TE< XE< \\\\E< `E< dE< hE< lE< pE< tE< xE< |E<\x20
+4E> 8E> <E> @E> DE> HE> LE> PE> TE> XE> \\\\E> `E> dE> hE> lE> pE> tE> xE> |E>\x20
+4P\\r 8P\\r <P\\r @P\\r DP\\r HP\\r LP\\r PP\\r TP\\r XP\\r \\\\P\\r `P\\r dP\\r hP\\r lP\\r pP\\r tP\\r xP\\r |P\\r\x20
+4RJ 8RJ <RJ @RJ DRJ HRJ LRJ PRJ TRJ XRJ \\\\RJ `RJ dRJ hRJ lRJ pRJ tRJ xRJ |RJ\x20
+4S( 8S( <S( @S( DS( HS( LS( PS( TS( XS( \\\\S( `S( dS( hS( lS( pS( tS( xS( |S(\x20
+4W+ 8W+ <W+ @W+ DW+ HW+ LW+ PW+ TW+ XW+ \\\\W+ `W+ dW+ hW+ lW+ pW+ tW+ xW+ |W+\x20
+4` 8` <` @` D` H` L` P` T` X` \\\\` `` d` h` l` p` t` x` |`\x20
+4a\\r\x20
+4b+ 8b+ <b+ @b+ Db+ Hb+ Lb+ Pb+ Tb+ Xb+ \\\\b+ `b+ db+ hb+ lb+ pb+ tb+ xb+ |b+\x20
+4b, 8b, <b, @b, Db, Hb, Lb, Pb, Tb, Xb, \\\\b, `b, db, hb, lb,\x20
+4c 8c <c\x20
+4c( 8c( <c( @c( Dc( Hc( Lc( Pc( Tc( Xc( \\\\c( `c( dc( hc( lc( pc( tc( xc( |c(\x20
+4c.\x20
+4cJ 8cJ <cJ @cJ DcJ HcJ LcJ PcJ TcJ XcJ \\\\cJ `cJ dcJ hcJ lcJ pcJ tcJ xcJ |cJ\x20
+4cR 8cR <cR @cR DcR HcR LcR PcR TcR XcR \\\\cR `cR dcR hcR lcR pcR tcR\x20
+4c`\x20
+4d< 8d< <d< @d< Dd< Hd< Ld< Pd< Td< Xd< \\\\d< `d< dd< hd< ld< pd< td< xd< |d<\x20
+4e+ 8e+ <e+ @e+ De+ He+ Le+ Pe+ Te+ Xe+ \\\\e+ `e+ de+ he+ le+ pe+ te+ xe+ |e+\x20
+4f; 8f; <f; @f; Df; Hf; Lf; Pf; Tf; Xf; \\\\f; `f; df; hf; lf; pf; tf; xf; |f;\x20
+4q1 8q1 <q1 @q1 Dq1 Hq1 Lq1 Pq1 Tq1 Xq1 \\\\q1 `q1 dq1 hq1 lq1 pq1\x20
+4r= 8r= <r= @r= Dr= Hr= Lr= Pr= Tr= Xr= \\\\r= `r= dr= hr= lr= pr= tr= xr= |r=\x20
+4s' 8s' <s' @s' Ds' Hs' Ls' Ps' Ts' Xs' \\\\s' `s' ds' hs' ls' ps' ts' xs' |s'\x20
+4sQ 8sQ <sQ @sQ DsQ HsQ LsQ PsQ TsQ XsQ \\\\sQ `sQ dsQ hsQ lsQ psQ tsQ xsQ |sQ\x20
+4tK 8tK <tK @tK DtK HtK LtK PtK TtK XtK \\K `tK dtK htK ltK ptK ttK xtK |tK\x20
+4uF 8uF <uF @uF DuF HuF LuF PuF TuF XuF \\\\uF `uF duF huF luF puF tuF xuF |uF\x20
+4vM 8vM <vM @vM DvM HvM LvM PvM TvM XvM \\\\vM `vM dvM hvM lvM pvM tvM xvM |vM\x20
+4w> 8w> <w> @w> Dw> Hw> Lw> Pw> Tw> Xw> \\\\w> `w> dw> hw> lw> pw> tw> xw> |w>\x20
+8  <  @  D  H  L  P  T  X  \\\\  `  d  h  l  p  t  x  |\x20\x20
+8 2 < 2 @ 2 D 2 H 2 L 2 P 2 T 2 X 2 \\\\ 2 ` 2 d 2 h 2 l 2 p 2 t 2 x 2 | 2\x20
+8!#\x20
+8#@ <#@ @#@ D#@ H#@ L#@ P#@ T#@ X#@ \\\\#@ `#@ d#@ h#@ l#@ p#@ t#@ x#@ |#@\x20
+8#A <#A @#A D#A H#A L#A P#A T#A X#A \\\\#A `#A d#A h#A l#A p#A t#A x#A |#A\x20
+802 <02 @02 D02 H02 L02 P02 T02 X02 \\\\02 `02 d02 h02 l02 p02 t02 x02 |02\x20
+80D <0D @0D D0D H0D L0D P0D T0D X0D \\\\0D `0D d0D h0D l0D p0D t0D x0D |0D\x20
+80G <0G @0G D0G H0G L0G P0G T0G X0G \\\\0G `0G d0G h0G l0G p0G t0G x0G |0G\x20
+81\x20
+81)\x20
+818 <18 @18 D18 H18 L18 P18 T18 X18 \\\\18 `18 d18 h18 l18 p18 t18 x18 |18\x20
+82$ <2$ @2$ D2$ H2$ L2$ P2$ T2$ X2$ \\\\2$ `2$ d2$ h2$ l2$\x20
+82\\r <2\\r @2\\r D2\\r H2\\r L2\\r P2\\r T2\\r X2\\r \\\\2\\r `2\\r d2\\r h2\\r l2\\r p2\\r t2\\r x2\\r |2\\r\x20
+83# <3# @3# D3# H3# L3# P3# T3# X3# \\\\3# `3# d3# h3# l3# p3# t3# x3# |3#\x20
+84; <4; @4; D4; H4; L4; P4; T4; X4; \\\\4; `4; d4; h4; l4; p4;\x20
+85V <5V @5V D5V H5V L5V P5V T5V X5V \\\\5V `5V d5V h5V l5V p5V t5V x5V |5V\x20
+86; <6; @6; D6; H6; L6; P6; T6; X6; \\\\6; `6; d6; h6; l6; p6; t6; x6; |6;\x20
+86< <6< @6< D6< H6< L6< P6< T6< X6< \\\\6< `6< d6< h6< l6< p6< t6< x6< |6<\x20
+87+ <7+ @7+ D7+ H7+ L7+ P7+ T7+ X7+ \\\\7+ `7+ d7+ h7+ l7+ p7+ t7+ x7+ |7+\x20
+8@% <@% @@% D@% H@% L@% P@% T@% X@% \\\\@% `@% d@% h@% l@% p@% t@% x@% |@%\x20
+8A%\x20
+8A.\x20
+8C  <C  @C  DC  HC  LC  PC  TC  XC  \\\\C  `C  dC  hC  lC  pC  tC  xC  |C\x20\x20
+8C\\" <C\\" @C\\" DC\\" HC\\" LC\\" PC\\" TC\\" XC\\" \\\\C\\" `C\\" dC\\" hC\\" lC\\" pC\\" tC\\" xC\\" |C\\"\x20
+8D! <D! @D! DD! HD! LD! PD! TD! XD! \\\\D! `D! dD! hD! lD! pD! tD! xD! |D!\x20
+8E& <E& @E& DE& HE& LE& PE& TE& XE& \\\\E& `E& dE& hE& lE& pE& tE& xE& |E&\x20
+8P <P @P DP HP LP PP TP XP \\\\P `P dP hP lP pP tP xP\x20
+8P$ <P$ @P$ DP$ HP$ LP$ PP$ TP$ XP$ \\\\P$ `P$ dP$ hP$ lP$ pP$ tP$ xP$ |P$\x20
+8PG <PG @PG DPG HPG LPG PPG TPG XPG \\\\PG `PG dPG hPG lPG pPG tPG xPG |PG\x20
+8RJ <RJ @RJ DRJ HRJ LRJ PRJ TRJ XRJ \\\\RJ `RJ dRJ hRJ lRJ pRJ tRJ xRJ |RJ\x20
+8SD <SD @SD DSD HSD LSD PSD TSD XSD \\\\SD `SD dSD hSD lSD pSD tSD xSD |SD\x20
+8SF <SF @SF DSF HSF LSF PSF TSF XSF \\\\SF `SF dSF hSF lSF pSF tSF xSF |SF\x20
+8U& <U& @U& DU& HU& LU& PU& TU& XU& \\\\U& `U& dU& hU& lU& pU& tU& xU& |U&\x20
+8UE <UE @UE DUE HUE LUE PUE TUE XUE \\\\UE `UE dUE hUE lUE pUE tUE xUE |UE\x20
+8W+ <W+ @W+ DW+ HW+ LW+ PW+ TW+ XW+ \\\\W+ `W+ dW+ hW+ lW+ pW+ tW+ xW+ |W+\x20
+8\\"& <\\"& @\\"& D\\"& H\\"& L\\"& P\\"& T\\"& X\\"& \\\\\\"& `\\"& d\\"& h\\"& l\\"& p\\"& t\\"& x\\"& |\\"&\x20
+8` <` @` D` H` L` P` T` X` \\\\` `` d` h` l` p` t` x` |`\x20
+8b+ <b+ @b+ Db+ Hb+ Lb+ Pb+ Tb+ Xb+ \\\\b+ `b+ db+ hb+ lb+ pb+ tb+ xb+ |b+\x20
+8cJ <cJ @cJ DcJ HcJ LcJ PcJ TcJ XcJ \\\\cJ `cJ dcJ hcJ lcJ pcJ tcJ xcJ |cJ\x20
+8d< <d< @d< Dd< Hd< Ld< Pd< Td< Xd< \\\\d< `d< dd< hd< ld< pd< td< xd< |d<\x20
+8f; <f; @f; Df; Hf; Lf; Pf; Tf; Xf; \\\\f; `f; df; hf; lf; pf; tf; xf; |f;\x20
+8g. <g. @g. Dg. Hg. Lg. Pg. Tg. Xg. \\\\g. `g. dg. hg. lg. pg. tg. xg. |g.\x20
+8g` <g` @g` Dg` Hg` Lg` Pg` Tg` Xg` \\\\g` `g` dg` hg` lg` pg` tg` xg` |g`\x20
+8p <p @p Dp Hp Lp Pp Tp Xp \\\\p `p dp hp lp pp tp xp |p\x20
+8p' <p' @p' Dp' Hp' Lp' Pp' Tp' Xp' \\\\p' `p' dp' hp' lp' pp' tp' xp' |p'\x20
+8r= <r= @r= Dr= Hr= Lr= Pr= Tr= Xr= \\\\r= `r= dr= hr= lr= pr= tr= xr= |r=\x20
+8s' <s' @s' Ds' Hs' Ls' Ps' Ts' Xs' \\\\s' `s' ds' hs' ls' ps' ts' xs' |s'\x20
+8sQ <sQ @sQ DsQ HsQ LsQ PsQ TsQ XsQ \\\\sQ `sQ dsQ hsQ lsQ psQ tsQ xsQ |sQ\x20
+8tK <tK @tK DtK HtK LtK PtK TtK XtK \\K `tK dtK htK ltK ptK ttK xtK |tK\x20
+8uE <uE @uE DuE HuE LuE PuE TuE XuE \\\\uE `uE duE huE luE puE tuE xuE |uE\x20
+8uF <uF @uF DuF HuF LuF PuF TuF XuF \\\\uF `uF duF huF luF puF tuF xuF |uF\x20
+8v& <v& @v& Dv& Hv& Lv& Pv& Tv& Xv& \\\\v& `v& dv& hv& lv& pv& tv& xv& |v&\x20
+8w> <w> @w> Dw> Hw> Lw> Pw> Tw> Xw> \\\\w> `w> dw> hw> lw> pw> tw> xw> |w>\x20
+9D}H
+<  @  D  H  L  P  T  X  \\\\  `  d  h  l  p  t  x  |\x20\x20
+<!' @!' D!' H!' L!' P!' T!' X!' \\\\!' `!' d!' h!' l!' p!'\x20
+<!V @!V D!V H!V L!V P!V T!V X!V \\\\!V `!V d!V h!V l!V p!V t!V x!V |!V\x20
+<#4 @#4 D#4 H#4 L#4 P#4 T#4 X#4 \\\\#4 `#4 d#4 h#4 l#4 p#4 t#4\x20
+<#@ @#@ D#@ H#@ L#@ P#@ T#@ X#@ \\\\#@ `#@ d#@ h#@ l#@ p#@ t#@ x#@ |#@\x20
+<$O\x20
+<0 @0 D0 H0 L0 P0 T0 X0 \\\\0 `0 d0 h0 l0 p0 t0 x0 |0\x20
+<09 @09 D09 H09 L09 P09 T09 X09 \\\\09 `09 d09 h09 l09 p09 t09 x09 |09\x20
+<0L @0L D0L H0L L0L P0L T0L X0L \\\\0L `0L d0L h0L l0L p0L t0L x0L |0L\x20
+<1'\x20
+<2# @2# D2# H2# L2# P2# T2# X2# \\\\2# `2# d2# h2# l2# p2# t2# x2# |2#\x20
+<27 @27 D27 H27 L27 P27 T27 X27 \\\\27 `27 d27 h27 l27 p27 t27 x27 |27\x20
+<29 @29 D29 H29 L29 P29 T29 X29 \\\\29 `29 d29 h29 l29 p29 t29 x29 |29\x20
+<2\\r @2\\r D2\\r H2\\r L2\\r P2\\r T2\\r X2\\r \\\\2\\r `2\\r d2\\r h2\\r l2\\r p2\\r t2\\r x2\\r |2\\r\x20
+<6; @6; D6; H6; L6; P6; T6; X6; \\\\6; `6; d6; h6; l6; p6; t6; x6; |6;\x20
+<@% @@% D@% H@% L@% P@% T@% X@% \\\\@% `@% d@% h@% l@% p@% t@% x@% |@%\x20
+<A$ @A$ DA$ HA$ LA$ PA$ TA$ XA$ \\\\A$ `A$ dA$ hA$ lA$ pA$ tA$\x20
+<D! @D! DD! HD! LD! PD! TD! XD! \\\\D! `D! dD! hD! lD! pD! tD! xD! |D!\x20
+<P @P DP HP LP PP TP XP \\\\P `P dP hP lP pP tP xP\x20
+<P$ @P$ DP$ HP$ LP$ PP$ TP$ XP$ \\\\P$ `P$ dP$ hP$ lP$ pP$ tP$ xP$ |P$\x20
+<P9 @P9 DP9 HP9 LP9 PP9 TP9 XP9 \\\\P9 `P9 dP9 hP9 lP9 pP9 tP9 xP9 |P9\x20
+<R @R DR\x20
+<RJ @RJ DRJ HRJ LRJ PRJ TRJ XRJ \\\\RJ `RJ dRJ hRJ lRJ pRJ tRJ xRJ |RJ\x20
+<\\"-\x20
+<`# @`# D`# H`# L`# P`# T`# X`# \\\\`# ``# d`# h`# l`# p`# t`# x`# |`#\x20
+<`' @`' D`' H`' L`' P`' T`' X`' \\\\`' ``' d`' h`' l`' p`' t`' x`' |`'\x20
+<b+ @b+ Db+ Hb+ Lb+ Pb+ Tb+ Xb+ \\\\b+ `b+ db+ hb+ lb+ pb+ tb+ xb+ |b+\x20
+<c, @c, Dc, Hc, Lc, Pc, Tc, Xc, \\\\c, `c, dc, hc, lc, pc, tc, xc, |c,\x20
+<cJ @cJ DcJ HcJ LcJ PcJ TcJ XcJ \\\\cJ `cJ dcJ hcJ lcJ pcJ tcJ xcJ |cJ\x20
+<d) @d) Dd) Hd) Ld) Pd) Td) Xd) \\\\d) `d) dd) hd) ld)\x20
+<d< @d< Dd< Hd< Ld< Pd< Td< Xd< \\\\d< `d< dd< hd< ld< pd< td< xd< |d<\x20
+<f; @f; Df; Hf; Lf; Pf; Tf; Xf; \\\\f; `f; df; hf; lf; pf; tf; xf; |f;\x20
+<p @p Dp Hp Lp Pp Tp Xp \\\\p `p dp hp lp pp tp xp |p\x20
+<p) @p) Dp) Hp) Lp) Pp) Tp) Xp) \\\\p) `p) dp) hp) lp) pp) tp) xp) |p)\x20
+<r= @r= Dr= Hr= Lr= Pr= Tr= Xr= \\\\r= `r= dr= hr= lr= pr= tr= xr= |r=\x20
+<s' @s' Ds' Hs' Ls' Ps' Ts' Xs' \\\\s' `s' ds' hs' ls' ps' ts' xs' |s'\x20
+<tK @tK DtK HtK LtK PtK TtK XtK \\K `tK dtK htK ltK ptK ttK xtK |tK\x20
+<uF @uF DuF HuF LuF PuF TuF XuF \\\\uF `uF duF huF luF puF tuF xuF |uF\x20
+<w> @w> Dw> Hw> Lw> Pw> Tw> Xw> \\\\w> `w> dw> hw> lw> pw> tw> xw> |w>\x20
+=!?I
+=Zs3
+>t0K
+??_C
+@!V D!V H!V L!V P!V T!V X!V \\\\!V `!V d!V h!V l!V p!V t!V x!V |!V\x20
+@#- D#- H#- L#- P#- T#- X#- \\\\#- `#- d#- h#- l#- p#- t#- x#-\x20
+@#@ D#@ H#@ L#@ P#@ T#@ X#@ \\\\#@ `#@ d#@ h#@ l#@ p#@ t#@ x#@ |#@\x20
+@09 D09 H09 L09 P09 T09 X09 \\\\09 `09 d09 h09 l09 p09 t09 x09 |09\x20
+@0L D0L H0L L0L P0L T0L X0L \\\\0L `0L d0L h0L l0L p0L t0L x0L |0L\x20
+@27 D27 H27 L27 P27 T27 X27 \\\\27 `27 d27 h27 l27 p27 t27 x27 |27\x20
+@29 D29 H29 L29 P29 T29 X29 \\\\29 `29 d29 h29 l29 p29 t29 x29 |29\x20
+@2\\r D2\\r H2\\r L2\\r P2\\r T2\\r X2\\r \\\\2\\r `2\\r d2\\r h2\\r l2\\r p2\\r t2\\r x2\\r |2\\r\x20
+@3,\x20
+@3? D3? H3? L3? P3? T3? X3? \\\\3? `3? d3? h3? l3? p3? t3? x3? |3?\x20
+@3f\x20
+@6, D6, H6, L6, P6, T6, X6, \\\\6, `6, d6, h6, l6, p6, t6, x6, |6,\x20
+@6; D6; H6; L6; P6; T6; X6; \\\\6; `6; d6; h6; l6; p6; t6; x6; |6;\x20
+@6< D6< H6< L6< P6< T6< X6< \\\\6< `6< d6< h6< l6< p6< t6< x6< |6<\x20
+@6f D6f H6f L6f P6f T6f X6f \\\\6f `6f d6f h6f l6f p6f t6f x6f |6f\x20
+@@- D@- H@- L@- P@- T@- X@- \\\\@- `@- d@- h@- l@- p@- t@- x@- |@-\x20
+@A+\x20
+@B1 DB1 HB1 LB1 PB1 TB1 XB1 \\\\B1 `B1 dB1 hB1 lB1 pB1 tB1 xB1 |B1\x20
+@B<\x20
+@C  DC  HC  LC  PC  TC  XC  \\\\C  `C  dC  hC  lC  pC  tC  xC  |C\x20\x20
+@C= DC= HC= LC= PC= TC= XC= \\\\C= `C= dC= hC= lC= pC= tC= xC= |C=\x20
+@E< DE< HE< LE< PE< TE< XE< \\\\E< `E< dE< hE< lE< pE< tE< xE< |E<\x20
+@E> DE> HE> LE> PE> TE> XE> \\\\E> `E> dE> hE> lE> pE> tE> xE> |E>\x20
+@P$ DP$ HP$ LP$ PP$ TP$ XP$ \\\\P$ `P$ dP$ hP$ lP$ pP$ tP$ xP$ |P$\x20
+@P9 DP9 HP9 LP9 PP9 TP9 XP9 \\\\P9 `P9 dP9 hP9 lP9 pP9 tP9 xP9 |P9\x20
+@P\\r DP\\r HP\\r LP\\r PP\\r TP\\r XP\\r \\\\P\\r `P\\r dP\\r hP\\r lP\\r pP\\r tP\\r xP\\r |P\\r\x20
+@Q$\x20
+@R DR HR LR PR TR XR \\\\R `R dR hR lR pR tR xR |R\x20
+@RJ DRJ HRJ LRJ PRJ TRJ XRJ \\\\RJ `RJ dRJ hRJ lRJ pRJ tRJ xRJ |RJ\x20
+@` D` H` L` P` T` X` \\\\` `` d`\x20
+@` D` H` L` P` T` X` \\\\` `` d` h` l` p` t` x` |`\x20
+@`) D`) H`) L`) P`) T`) X`) \\\\`) ``) d`) h`) l`) p`) t`) x`) |`)\x20
+@b+ Db+ Hb+ Lb+ Pb+ Tb+ Xb+ \\\\b+ `b+ db+ hb+ lb+ pb+ tb+ xb+ |b+\x20
+@cJ DcJ HcJ LcJ PcJ TcJ XcJ \\\\cJ `cJ dcJ hcJ lcJ pcJ tcJ xcJ |cJ\x20
+@d7 Dd7 Hd7 Ld7 Pd7 Td7 Xd7 \\\\d7 `d7 dd7 hd7 ld7 pd7 td7 xd7 |d7\x20
+@e+ De+ He+ Le+ Pe+ Te+ Xe+ \\\\e+ `e+ de+ he+ le+ pe+ te+ xe+ |e+\x20
+@f; Df; Hf; Lf; Pf; Tf; Xf; \\\\f; `f; df; hf; lf; pf; tf; xf; |f;\x20
+@qw Dqw Hqw Lqw Pqw Tqw Xqw \\\\qw `qw dqw hqw lqw pqw tqw xqw |qw\x20
+@r Dr Hr Lr Pr Tr Xr \\\\r `r dr hr lr pr tr xr |r\x20
+@r= Dr= Hr= Lr= Pr= Tr= Xr= \\\\r= `r= dr= hr= lr= pr= tr= xr= |r=\x20
+@s' Ds' Hs' Ls' Ps' Ts' Xs' \\\\s' `s' ds' hs' ls' ps' ts' xs' |s'\x20
+@tK DtK HtK LtK PtK TtK XtK \\K `tK dtK htK ltK ptK ttK xtK |tK\x20
+@uF DuF HuF LuF PuF TuF XuF \\\\uF `uF duF huF luF puF tuF xuF |uF\x20
+@w> Dw> Hw> Lw> Pw> Tw> Xw> \\\\w> `w> dw> hw> lw> pw> tw> xw> |w>\x20
+Alt,\x20
+Bars
+CV:\x20
+D  H  L  P  T  X  \\\\  `  d  h  l\x20\x20
+D 1 H 1 L 1 P 1 T 1 X 1 \\\\ 1 ` 1 d 1 h 1 l 1 p 1 t 1 x 1 | 1\x20
+D 2 H 2 L 2 P 2 T 2 X 2 \\\\ 2 ` 2 d 2 h 2 l 2 p 2 t 2 x 2 | 2\x20
+D 7 H 7 L 7 P 7 T 7 X 7 \\\\ 7 ` 7 d 7 h 7 l 7 p 7 t 7 x 7 | 7\x20
+D#  H#  L#  P#  T#  X#  \\\\#  `#\x20\x20
+D#! H#! L#! P#! T#! X#! \\\\#! `#! d#! h#! l#! p#! t#! x#! |#!\x20
+D0% H0% L0% P0% T0% X0% \\\\0% `0% d0% h0% l0% p0% t0% x0% |0%\x20
+D0L H0L L0L P0L T0L X0L \\\\0L `0L d0L h0L l0L p0L t0L x0L |0L\x20
+D1L H1L L1L P1L T1L X1L \\\\1L `1L d1L h1L l1L p1L t1L x1L |1L\x20
+D2) H2) L2) P2) T2) X2) \\\\2) `2) d2) h2) l2) p2) t2) x2) |2)\x20
+D27 H27 L27 P27 T27 X27 \\\\27 `27 d27 h27 l27 p27 t27 x27 |27\x20
+D29 H29 L29 P29 T29 X29 \\\\29 `29 d29 h29 l29 p29 t29 x29 |29\x20
+D2V\x20
+D3$ H3$ L3$ P3$ T3$ X3$ \\\\3$ `3$ d3$ h3$ l3$ p3$ t3$ x3$ |3$\x20
+D6; H6; L6; P6; T6; X6; \\\\6; `6; d6; h6; l6; p6; t6; x6; |6;\x20
+D6< H6< L6< P6< T6< X6< \\\\6< `6< d6< h6< l6< p6< t6< x6< |6<\x20
+D@$ H@$ L@$ P@$ T@$ X@$ \\\\@$ `@$ d@$ h@$ l@$ p@$ t@$ x@$ |@$\x20
+D@= H@= L@= P@= T@= X@= \\\\@= `@= d@= h@= l@= p@= t@= x@= |@=\x20
+DA, HA, LA, PA, TA, XA, \\\\A, `A, dA, hA, lA, pA, tA, xA, |A,\x20
+DA3 HA3 LA3 PA3 TA3 XA3 \\\\A3 `A3 dA3 hA3 lA3 pA3 tA3 xA3 |A3\x20
+DC  HC  LC  PC  TC  XC  \\\\C  `C  dC  hC  lC  pC  tC  xC  |C\x20\x20
+DP' HP' LP' PP' TP' XP' \\\\P' `P' dP' hP' lP' pP' tP' xP' |P'\x20
+DPD HPD LPD PPD TPD XPD \\\\PD `PD dPD hPD lPD pPD tPD xPD |PD\x20
+DQ\\" HQ\\" LQ\\" PQ\\" TQ\\" XQ\\" \\\\Q\\" `Q\\" dQ\\" hQ\\" lQ\\" pQ\\" tQ\\" xQ\\" |Q\\"\x20
+DR HR LR PR TR XR \\\\R `R dR hR lR pR tR xR |R\x20
+DR$ HR$ LR$ PR$ TR$ XR$ \\\\R$ `R$ dR$ hR$ lR$ pR$ tR$ xR$ |R$\x20
+DRJ HRJ LRJ PRJ TRJ XRJ \\\\RJ `RJ dRJ hRJ lRJ pRJ tRJ xRJ |RJ\x20
+DS$ HS$ LS$ PS$ TS$ XS$ \\\\S$ `S$ dS$ hS$ lS$ pS$ tS$ xS$ |S$\x20
+D`- H`- L`- P`- T`- X`- \\\\`- ``- d`- h`- l`- p`- t`- x`- |`-\x20
+D`\\" H`\\" L`\\" P`\\" T`\\" X`\\" \\\\`\\" ``\\" d`\\" h`\\" l`\\" p`\\" t`\\" x`\\" |`\\"\x20
+Da\x20
+Da  Ha  La  Pa  Ta  Xa  \\\\a  `a  da  ha  la  pa  ta  xa  |a\x20\x20
+Db# Hb# Lb# Pb# Tb# Xb# \\\\b# `b# db# hb# lb# pb# tb# xb# |b#\x20
+Db% Hb% Lb% Pb% Tb% Xb% \\\\b% `b% db% hb% lb% pb% tb% xb% |b%\x20
+Db+ Hb+ Lb+ Pb+ Tb+ Xb+ \\\\b+ `b+ db+ hb+ lb+ pb+ tb+ xb+ |b+\x20
+DcJ HcJ LcJ PcJ TcJ XcJ \\\\cJ `cJ dcJ hcJ lcJ pcJ tcJ xcJ |cJ\x20
+DcP HcP LcP PcP TcP XcP \\\\cP `cP dcP hcP lcP pcP tcP xcP |cP\x20
+Df; Hf; Lf; Pf; Tf; Xf; \\\\f; `f; df; hf; lf; pf; tf; xf; |f;\x20
+Dg` Hg` Lg` Pg` Tg` Xg` \\\\g` `g` dg` hg` lg` pg` tg` xg` |g`\x20
+Dp) Hp) Lp) Pp) Tp) Xp) \\\\p) `p) dp) hp) lp) pp) tp) xp) |p)\x20
+Dp- Hp- Lp- Pp- Tp- Xp- \\\\p- `p- dp- hp- lp- pp- tp- xp- |p-\x20
+Dr Hr Lr Pr Tr Xr \\\\r `r dr hr lr pr tr xr |r\x20
+DrK\x20
+Ds' Hs' Ls' Ps' Ts' Xs' \\\\s' `s' ds' hs' ls' ps' ts' xs' |s'\x20
+DtK HtK LtK PtK TtK XtK \\K `tK dtK htK ltK ptK ttK xtK |tK\x20
+Du  Hu  Lu  Pu  Tu  Xu  \\\\u  `u  du  hu  lu  pu  tu  xu  |u\x20\x20
+DuF HuF LuF PuF TuF XuF \\\\uF `uF duF huF luF puF tuF xuF |uF\x20
+Dw> Hw> Lw> Pw> Tw> Xw> \\\\w> `w> dw> hw> lw> pw> tw> xw> |w>\x20
+E.,[
+FLAT
+FONT
+FULL
+H & L & P & T & X & \\\\ & ` & d & h & l & p & t & x & | &\x20
+H K L K P K T K X K \\\\ K ` K d K h K l K p K t K x K | K\x20
+H!\x20\x20
+H!-\x20
+H#! L#! P#! T#! X#! \\\\#! `#! d#! h#! l#! p#! t#! x#! |#!\x20
+H$[ L$[ P$[ T$[ X$[ \\\\$[ `$[ d$[ h$[ l$[ p$[ t$[ x$[ |$[\x20
+H0% L0% P0% T0% X0% \\\\0% `0% d0% h0% l0% p0% t0% x0% |0%\x20
+H0L L0L P0L T0L X0L \\\\0L `0L d0L h0L l0L p0L t0L x0L |0L\x20
+H1, L1, P1, T1, X1, \\\\1, `1, d1, h1, l1, p1, t1, x1, |1,\x20
+H2' L2' P2' T2' X2' \\\\2' `2' d2' h2' l2' p2' t2' x2' |2'\x20
+H27 L27 P27 T27 X27 \\\\27 `27 d27 h27 l27 p27 t27 x27 |27\x20
+H29 L29 P29 T29 X29 \\\\29 `29 d29 h29 l29 p29 t29 x29 |29\x20
+H2_ L2_ P2_ T2_ X2_ \\\\2_ `2_ d2_ h2_ l2_ p2_ t2_ x2_ |2_\x20
+H3$ L3$ P3$ T3$ X3$ \\\\3$ `3$ d3$ h3$ l3$ p3$ t3$ x3$ |3$\x20
+H3% L3% P3% T3% X3% \\\\3% `3% d3% h3% l3% p3% t3% x3% |3%\x20
+H6; L6; P6; T6; X6; \\\\6; `6; d6; h6; l6; p6; t6; x6; |6;\x20
+H6< L6< P6< T6< X6< \\\\6< `6< d6< h6< l6< p6< t6< x6< |6<\x20
+H@- L@- P@- T@- X@- \\\\@- `@- d@- h@- l@- p@- t@- x@- |@-\x20
+H@3 L@3 P@3 T@3 X@3 \\\\@3 `@3 d@3 h@3 l@3 p@3 t@3 x@3 |@3\x20
+H@= L@= P@= T@= X@= \\\\@= `@= d@= h@= l@= p@= t@= x@= |@=\x20
+HA3 LA3 PA3 TA3 XA3 \\\\A3 `A3 dA3 hA3 lA3 pA3 tA3 xA3 |A3\x20
+HC% LC% PC% TC% XC% \\\\C% `C% dC% hC% lC% pC% tC%\x20
+HCY LCY PCY TCY XCY \\\\CY `CY dCY hCY lCY pCY tCY xCY |CY\x20
+HD! LD! PD! TD! XD! \\\\D! `D! dD! hD! lD! pD! tD! xD! |D!\x20
+HP$ LP$ PP$ TP$ XP$ \\\\P$ `P$ dP$ hP$ lP$ pP$ tP$ xP$ |P$\x20
+HP+ LP+ PP+ TP+ XP+ \\\\P+ `P+ dP+ hP+ lP+ pP+ tP+ xP+ |P+\x20
+HP\\r LP\\r PP\\r TP\\r XP\\r \\\\P\\r `P\\r dP\\r hP\\r lP\\r pP\\r tP\\r xP\\r |P\\r\x20
+HR$ LR$ PR$ TR$ XR$ \\\\R$ `R$ dR$ hR$ lR$ pR$ tR$ xR$ |R$\x20
+HRJ LRJ PRJ TRJ XRJ \\\\RJ `RJ dRJ hRJ lRJ pRJ tRJ xRJ |RJ\x20
+HS$ LS$ PS$ TS$ XS$ \\\\S$ `S$ dS$ hS$ lS$ pS$ tS$ xS$ |S$\x20
+HT+ LT+ PT+ TT+ XT+ \\\\T+ `T+ dT+ hT+ lT+ pT+ tT+ xT+ |T+\x20
+HT- LT- PT- TT- XT- \\\\T- `T- dT- hT- lT- pT- tT- xT- |T-\x20
+H`) L`) P`) T`) X`) \\\\`) ``) d`) h`) l`) p`) t`) x`) |`)\x20
+H`\\" L`\\" P`\\" T`\\" X`\\" \\\\`\\" ``\\" d`\\" h`\\" l`\\" p`\\" t`\\" x`\\" |`\\"\x20
+Hb# Lb# Pb# Tb# Xb# \\\\b# `b# db# hb# lb# pb# tb# xb# |b#\x20
+Hb% Lb% Pb% Tb% Xb% \\\\b% `b% db% hb% lb% pb% tb% xb% |b%\x20
+Hb& Lb& Pb& Tb& Xb& \\\\b& `b& db& hb& lb& pb& tb& xb& |b&\x20
+Hb+ Lb+ Pb+ Tb+ Xb+ \\\\b+ `b+ db+ hb+ lb+ pb+ tb+ xb+ |b+\x20
+Hd7\x20
+Helv
+Hf; Lf; Pf; Tf; Xf; \\\\f; `f; df; hf; lf; pf; tf; xf; |f;\x20
+Horz
+HtK LtK PtK TtK XtK \\K `tK dtK htK ltK ptK ttK xtK |tK\x20
+HuF LuF PuF TuF XuF \\\\uF `uF duF huF luF puF tuF xuF |uF\x20
+Hw> Lw> Pw> Tw> Xw> \\\\w> `w> dw> hw> lw> pw> tw> xw> |w>\x20
+L 2 P 2 T 2 X 2 \\\\ 2 ` 2 d 2 h 2 l 2 p 2 t 2 x 2 | 2\x20
+L 7 P 7 T 7 X 7 \\\\ 7 ` 7 d 7 h 7 l 7 p 7 t 7 x 7 | 7\x20
+L!4\x20
+L!V P!V T!V X!V \\\\!V `!V d!V h!V l!V p!V t!V x!V |!V\x20
+L#! P#! T#! X#! \\\\#! `#! d#! h#! l#! p#! t#! x#! |#!\x20
+L#& P#& T#& X#& \\\\#& `#& d#& h#& l#& p#& t#& x#& |#&\x20
+L$[ P$[ T$[ X$[ \\\\$[ `$[ d$[ h$[ l$[ p$[ t$[ x$[ |$[\x20
+L0 P0 T0 X0 \\\\0 `0 d0 h0 l0 p0 t0 x0 |0\x20
+L0+ P0+ T0+ X0+ \\\\0+ `0+ d0+ h0+ l0+ p0+ t0+ x0+ |0+\x20
+L0L P0L T0L X0L \\\\0L `0L d0L h0L l0L p0L t0L x0L |0L\x20
+L1, P1, T1, X1, \\\\1, `1, d1, h1, l1, p1, t1, x1, |1,\x20
+L18 P18 T18 X18 \\\\18 `18 d18 h18 l18 p18 t18 x18 |18\x20
+L1L P1L T1L\x20
+L2) P2) T2) X2) \\\\2) `2) d2) h2) l2) p2) t2) x2) |2)\x20
+L27 P27 T27 X27 \\\\27 `27 d27 h27 l27 p27 t27 x27 |27\x20
+L29 P29 T29 X29 \\\\29 `29 d29 h29 l29 p29 t29 x29 |29\x20
+L4b P4b T4b X4b \\\\4b `4b d4b h4b l4b p4b t4b x4b |4b\x20
+L64 P64 T64 X64 \\\\64 `64 d64 h64 l64 p64 t64 x64 |64\x20
+L6; P6; T6; X6; \\\\6; `6; d6; h6; l6; p6; t6; x6; |6;\x20
+L6< P6< T6< X6< \\\\6< `6< d6< h6< l6< p6< t6< x6< |6<\x20
+L@ P@ T@ X@ \\\\@ `@ d@ h@ l@ p@ t@ x@ |@\x20
+L@T P@T T@T X@T \\\\@T `@T d@T h@T l@T p@T t@T x@T |@T\x20
+LA3 PA3 TA3 XA3 \\\\A3 `A3 dA3 hA3 lA3 pA3 tA3 xA3 |A3\x20
+LB<\x20
+LB>\x20
+LC\\r PC\\r TC\\r XC\\r \\\\C\\r `C\\r dC\\r hC\\r lC\\r pC\\r tC\\r xC\\r |C\\r\x20
+LCe PCe TCe XCe \\\\Ce `Ce dCe hCe lCe pCe tCe xCe |Ce\x20
+LD! PD! TD! XD! \\\\D! `D! dD! hD! lD! pD! tD! xD! |D!\x20
+LP$ PP$ TP$ XP$ \\\\P$ `P$ dP$ hP$ lP$ pP$ tP$ xP$ |P$\x20
+LPE PPE TPE XPE \\\\PE `PE dPE hPE lPE pPE tPE xPE |PE\x20
+LP\\r PP\\r TP\\r XP\\r \\\\P\\r `P\\r dP\\r hP\\r lP\\r pP\\r tP\\r xP\\r |P\\r\x20
+LRJ PRJ TRJ XRJ \\\\RJ `RJ dRJ hRJ lRJ pRJ tRJ xRJ |RJ\x20
+LS' PS' TS' XS' \\\\S' `S' dS' hS' lS' pS' tS' xS' |S'\x20
+LT+ PT+ TT+ XT+ \\\\T+ `T+ dT+ hT+ lT+ pT+ tT+ xT+ |T+\x20
+LT- PT- TT- XT- \\\\T- `T- dT- hT- lT- pT- tT- xT- |T-\x20
+L`- P`- T`- X`- \\\\`- ``- d`- h`- l`- p`- t`- x`- |`-\x20
+Lb# Pb# Tb# Xb# \\\\b# `b# db# hb# lb# pb# tb# xb# |b#\x20
+Lb% Pb% Tb% Xb% \\\\b% `b% db% hb% lb% pb% tb% xb% |b%\x20
+Lb+ Pb+ Tb+ Xb+ \\\\b+ `b+ db+ hb+ lb+ pb+ tb+ xb+ |b+\x20
+LbR PbR TbR XbR \\\\bR `bR dbR hbR lbR pbR tbR xbR |bR\x20
+Lf; Pf; Tf; Xf; \\\\f; `f; df; hf; lf; pf; tf; xf; |f;\x20
+Lg. Pg. Tg. Xg. \\\\g. `g. dg. hg. lg. pg. tg. xg. |g.\x20
+Lp Pp Tp Xp \\\\p `p dp hp lp pp tp xp |p\x20
+Lp) Pp) Tp) Xp) \\\\p) `p) dp) hp) lp) pp) tp) xp) |p)\x20
+Lp- Pp- Tp- Xp- \\\\p- `p- dp- hp- lp- pp- tp- xp- |p-\x20
+Lr\x20\x20
+Lr' Pr' Tr' Xr' \\\\r' `r' dr' hr' lr' pr' tr' xr' |r'\x20
+LtJ PtJ TtJ XtJ \\J `tJ dtJ htJ ltJ ptJ ttJ xtJ |tJ\x20
+LtK PtK TtK XtK \\K `tK dtK htK ltK ptK ttK xtK |tK\x20
+LuF PuF TuF XuF \\\\uF `uF duF huF luF puF tuF xuF |uF\x20
+LvF PvF TvF XvF \\\\vF `vF dvF hvF lvF pvF tvF xvF |vF\x20
+Lw> Pw> Tw> Xw> \\\\w> `w> dw> hw> lw> pw> tw> xw> |w>\x20
+Lya Pya Tya Xya \\\\ya `ya dya hya lya pya tya xya |ya\x20
+N84@
+P  T  X  \\\\  `  d  h  l  p  t  x  |\x20\x20
+P 2 T 2 X 2 \\\\ 2 ` 2 d 2 h 2 l 2 p 2 t 2 x 2 | 2\x20
+P!'\x20
+P#? T#? X#? \\\\#? `#? d#? h#? l#? p#? t#? x#? |#?\x20
+P$[ T$[ X$[ \\\\$[ `$[ d$[ h$[ l$[ p$[ t$[ x$[ |$[\x20
+P0+ T0+ X0+ \\\\0+ `0+ d0+ h0+ l0+ p0+ t0+ x0+ |0+\x20
+P0L T0L X0L \\\\0L `0L d0L h0L l0L p0L t0L x0L |0L\x20
+P0Z T0Z X0Z \\\\0Z `0Z d0Z h0Z l0Z p0Z t0Z x0Z |0Z\x20
+P1$\x20
+P1, T1, X1, \\\\1, `1, d1, h1, l1, p1, t1, x1, |1,\x20
+P2' T2' X2' \\\\2' `2' d2' h2' l2' p2' t2' x2' |2'\x20
+P2) T2) X2) \\\\2) `2) d2) h2) l2) p2) t2) x2) |2)\x20
+P2_ T2_ X2_ \\\\2_ `2_ d2_ h2_ l2_ p2_ t2_ x2_ |2_\x20
+P3O T3O X3O \\\\3O `3O d3O h3O l3O p3O t3O x3O |3O\x20
+P4V T4V X4V \\\\4V `4V d4V h4V l4V p4V t4V x4V |4V\x20
+P6, T6, X6, \\\\6, `6, d6, h6, l6, p6, t6, x6, |6,\x20
+P64 T64 X64 \\\\64 `64 d64 h64 l64 p64 t64 x64 |64\x20
+P6; T6; X6; \\\\6; `6; d6; h6; l6; p6; t6; x6; |6;\x20
+P6< T6< X6< \\\\6< `6< d6< h6< l6< p6< t6< x6< |6<\x20
+P6f T6f X6f \\\\6f `6f d6f h6f l6f p6f t6f x6f |6f\x20
+P@ T@ X@ \\\\@ `@ d@ h@ l@ p@ t@ x@ |@\x20
+P@3 T@3 X@3 \\\\@3 `@3 d@3 h@3 l@3 p@3 t@3 x@3 |@3\x20
+PA  TA  XA  \\\\A  `A  dA  hA  lA  pA  tA  xA  |A\x20\x20
+PA3 TA3 XA3 \\\\A3 `A3 dA3 hA3 lA3 pA3 tA3 xA3 |A3\x20
+PB. TB. XB. \\\\B. `B. dB. hB. lB. pB. tB. xB. |B.\x20
+PCe TCe XCe \\\\Ce `Ce dCe hCe lCe pCe tCe xCe |Ce\x20
+PP$ TP$ XP$ \\\\P$ `P$ dP$ hP$ lP$ pP$ tP$ xP$ |P$\x20
+PP' TP' XP' \\\\P' `P' dP' hP' lP' pP' tP' xP' |P'\x20
+PR$\x20
+PRJ TRJ XRJ \\\\RJ `RJ dRJ hRJ lRJ pRJ tRJ xRJ |RJ\x20
+PS' TS' XS' \\\\S' `S' dS' hS' lS' pS' tS' xS' |S'\x20
+PT+ TT+ XT+ \\\\T+ `T+ dT+ hT+ lT+ pT+ tT+ xT+ |T+\x20
+PT- TT- XT- \\\\T- `T- dT- hT- lT- pT- tT- xT- |T-\x20
+Pa#\x20
+Pb& Tb& Xb& \\\\b& `b& db& hb& lb& pb& tb& xb& |b&\x20
+Pb+ Tb+ Xb+ \\\\b+ `b+ db+ hb+ lb+ pb+ tb+ xb+ |b+\x20
+PbR TbR XbR \\\\bR `bR dbR hbR lbR pbR tbR xbR |bR\x20
+Pf; Tf; Xf; \\\\f; `f; df; hf; lf; pf; tf; xf; |f;\x20
+Pp Tp Xp \\\\p `p dp hp lp pp tp xp |p\x20
+Pp' Tp' Xp' \\\\p' `p' dp' hp' lp' pp' tp' xp' |p'\x20
+Pp[ Tp[ Xp[ \\\\p[ `p[ dp[ hp[ lp[ pp[ tp[ xp[ |p[\x20
+Pq.\x20
+Pq0\x20
+Pr' Tr' Xr' \\\\r' `r' dr' hr' lr' pr' tr' xr' |r'\x20
+Ps' Ts' Xs' \\\\s' `s' ds' hs' ls' ps' ts' xs' |s'\x20
+PtK TtK XtK \\K `tK dtK htK ltK ptK ttK xtK |tK\x20
+Pu& Tu& Xu& \\\\u& `u& du& hu& lu& pu& tu& xu& |u&\x20
+PuF TuF XuF \\\\uF `uF duF huF luF puF tuF xuF |uF\x20
+Pw> Tw> Xw> \\\\w> `w> dw> hw> lw> pw> tw> xw> |w>\x20
+T  X  \\\\  `  d  h  l  p  t  x  |\x20\x20
+T 2 X 2 \\\\ 2 ` 2 d 2 h 2 l 2 p 2 t 2 x 2 | 2\x20
+T > X > \\\\ > ` > d > h > l > p > t > x > | >\x20
+T!5 X!5 \\\\!5 `!5 d!5 h!5 l!5 p!5 t!5 x!5 |!5\x20
+T## X## \\\\## `## d## h## l## p## t## x## |##\x20
+T0  X0  \\\\0  `0  d0  h0  l0\x20\x20
+T0 X0 \\\\0 `0 d0 h0 l0 p0 t0 x0 |0\x20
+T02 X02 \\\\02 `02 d02 h02 l02 p02 t02 x02 |02\x20
+T2# X2# \\\\2# `2# d2# h2# l2# p2# t2# x2# |2#\x20
+T2' X2' \\\\2' `2' d2' h2' l2' p2' t2' x2' |2'\x20
+T2_ X2_ \\\\2_ `2_ d2_ h2_ l2_ p2_ t2_ x2_ |2_\x20
+T4V X4V \\\\4V `4V d4V h4V l4V p4V t4V x4V |4V\x20
+T6, X6, \\\\6, `6, d6, h6, l6, p6, t6, x6, |6,\x20
+T64 X64 \\\\64 `64 d64 h64 l64 p64 t64 x64 |64\x20
+T6; X6; \\\\6; `6; d6; h6; l6; p6; t6; x6; |6;\x20
+T6< X6< \\\\6< `6< d6< h6< l6< p6< t6< x6< |6<\x20
+T6f X6f \\\\6f `6f d6f h6f l6f p6f t6f x6f |6f\x20
+T@ X@ \\\\@ `@ d@ h@ l@ p@ t@ x@ |@\x20
+T@3 X@3 \\\\@3 `@3 d@3 h@3 l@3 p@3 t@3 x@3 |@3\x20
+TA3 XA3 \\\\A3 `A3 dA3 hA3 lA3 pA3 tA3 xA3 |A3\x20
+TB. XB. \\\\B. `B. dB. hB. lB. pB. tB. xB. |B.\x20
+TC\\r\x20
+TCe XCe \\\\Ce `Ce dCe hCe lCe pCe tCe xCe |Ce\x20
+TP$ XP$ \\\\P$ `P$ dP$ hP$ lP$ pP$ tP$ xP$ |P$\x20
+TQM XQM \\\\QM\x20
+TR XR \\\\R `R dR hR lR pR tR xR |R\x20
+TR$ XR$ \\\\R$ `R$ dR$ hR$ lR$ pR$ tR$ xR$ |R$\x20
+TRJ XRJ \\\\RJ `RJ dRJ hRJ lRJ pRJ tRJ xRJ |RJ\x20
+TS' XS' \\\\S' `S' dS' hS' lS' pS' tS' xS' |S'\x20
+TT+ XT+ \\\\T+ `T+ dT+ hT+ lT+ pT+ tT+ xT+ |T+\x20
+TT- XT- \\\\T- `T- dT- hT- lT- pT- tT- xT- |T-\x20
+Ta  Xa  \\\\a  `a  da  ha  la  pa  ta  xa  |a\x20\x20
+Tb& Xb& \\\\b& `b& db& hb& lb& pb& tb& xb& |b&\x20
+Tb+\x20
+Tb+ Xb+ \\\\b+ `b+ db+ hb+ lb+ pb+ tb+ xb+ |b+\x20
+TbR XbR \\\\bR `bR dbR hbR lbR pbR tbR xbR |bR\x20
+Tf; Xf; \\\\f; `f; df; hf; lf; pf; tf; xf; |f;\x20
+Tp Xp \\\\p `p dp hp lp pp tp xp |p\x20
+Tp) Xp) \\\\p) `p) dp) hp) lp) pp) tp) xp) |p)\x20
+TtK XtK \\K `tK dtK htK ltK ptK ttK xtK |tK\x20
+TuF XuF \\\\uF `uF duF huF luF puF tuF xuF |uF\x20
+UUUUUU%@
+U\\\\@k
+U]pB
+VUUUUU
+X  \\\\  `  d  h  l  p  t  x  |\x20\x20
+X!5 \\\\!5 `!5 d!5 h!5 l!5 p!5 t!5 x!5 |!5\x20
+X#t \\\\#t `#t d#t h#t l#t p#t t#t x#t |#t\x20
+X$[ \\\\$[ `$[ d$[ h$[ l$[ p$[ t$[ x$[ |$[\x20
+X0 \\\\0 `0 d0 h0 l0 p0 t0 x0 |0\x20
+X0G \\\\0G `0G d0G h0G l0G p0G t0G x0G |0G\x20
+X1-\x20
+X2 \\\\2 `2 d2 h2 l2 p2 t2 x2 |2\x20
+X2_ \\\\2_ `2_ d2_ h2_ l2_ p2_ t2_ x2_ |2_\x20
+X4V \\\\4V `4V d4V h4V l4V p4V t4V x4V |4V\x20
+X6; \\\\6; `6; d6; h6; l6; p6; t6; x6; |6;\x20
+X6< \\\\6< `6< d6< h6< l6< p6< t6< x6< |6<\x20
+X@ \\\\@ `@ d@ h@ l@ p@ t@ x@ |@\x20
+X@T \\\\@T `@T d@T h@T l@T p@T t@T x@T |@T\x20
+XA.\x20
+XA3 \\\\A3 `A3 dA3 hA3 lA3 pA3 tA3 xA3 |A3\x20
+XCe \\\\Ce `Ce dCe hCe lCe pCe tCe xCe |Ce\x20
+XP$ \\\\P$ `P$ dP$ hP$ lP$ pP$ tP$ xP$ |P$\x20
+XPG \\\\PG `PG dPG hPG lPG pPG tPG xPG |PG\x20
+XPos
+XR \\\\R `R dR hR lR pR tR xR |R\x20
+XR$ \\\\R$ `R$ dR$ hR$ lR$ pR$ tR$ xR$ |R$\x20
+XRJ \\\\RJ `RJ dRJ hRJ lRJ pRJ tRJ xRJ |RJ\x20
+XS' \\\\S' `S' dS' hS' lS' pS' tS' xS' |S'\x20
+XT+ \\\\T+ `T+ dT+ hT+ lT+ pT+ tT+ xT+ |T+\x20
+XT- \\\\T- `T- dT- hT- lT- pT- tT- xT- |T-\x20
+X`  \\\\`  ``  d`  h`  l`  p`  t`  x`  |`\x20\x20
+X` \\\\` `` d` h` l` p` t` x` |`\x20
+Xb& \\\\b& `b& db& hb& lb& pb& tb& xb& |b&\x20
+XbR \\\\bR `bR dbR hbR lbR pbR tbR xbR |bR\x20
+Xf; \\\\f; `f; df; hf; lf; pf; tf; xf; |f;\x20
+Xp \\\\p `p dp hp lp pp tp xp |p\x20
+Xq'\x20
+XtK \\K `tK dtK htK ltK ptK ttK xtK |tK\x20
+XuF \\\\uF `uF duF huF luF puF tuF xuF |uF\x20
+YPos
+\\K `tK dtK htK ltK ptK ttK xtK |tK\x20
+\\\\  `  d  h  l  p  t  x  |\x20\x20
+\\\\ 2 ` 2 d 2 h 2 l 2 p 2 t 2 x 2 | 2\x20
+\\\\ 7 ` 7 d 7 h 7 l 7 p 7 t 7 x 7 | 7\x20
+\\\\!5 `!5 d!5 h!5 l!5 p!5 t!5 x!5 |!5\x20
+\\\\$[ `$[ d$[ h$[ l$[ p$[ t$[ x$[ |$[\x20
+\\\\0 `0 d0 h0 l0 p0 t0 x0 |0\x20
+\\\\02 `02 d02 h02 l02 p02 t02 x02 |02\x20
+\\\\0D `0D d0D h0D l0D p0D t0D x0D |0D\x20
+\\\\0Z `0Z d0Z h0Z l0Z p0Z t0Z x0Z |0Z\x20
+\\\\1\x20
+\\\\1%\x20
+\\\\1?\x20
+\\\\2_ `2_ d2_ h2_ l2_ p2_ t2_ x2_ |2_\x20
+\\\\4V `4V d4V h4V l4V p4V t4V x4V |4V\x20
+\\\\6, `6, d6, h6, l6, p6, t6, x6, |6,\x20
+\\\\6; `6; d6; h6; l6; p6; t6; x6; |6;\x20
+\\\\6< `6< d6< h6< l6< p6< t6< x6< |6<\x20
+\\\\6f `6f d6f h6f l6f p6f t6f x6f |6f\x20
+\\\\@ `@ d@ h@ l@ p@ t@ x@ |@\x20
+\\\\A3 `A3 dA3 hA3 lA3 pA3 tA3 xA3 |A3\x20
+\\\\B!\x20
+\\\\Ce `Ce dCe hCe lCe pCe tCe xCe |Ce\x20
+\\\\R `R dR hR lR pR tR xR |R\x20
+\\\\R$ `R$ dR$ hR$ lR$ pR$ tR$ xR$ |R$\x20
+\\\\RJ `RJ dRJ hRJ lRJ pRJ tRJ xRJ |RJ\x20
+\\\\S' `S' dS' hS' lS' pS' tS' xS' |S'\x20
+\\\\SA `SA dSA hSA lSA pSA tSA xSA |SA\x20
+\\\\a\x20
+\\\\b& `b& db& hb& lb& pb& tb& xb& |b&\x20
+\\\\b+ `b+ db+ hb+ lb+ pb+ tb+ xb+ |b+\x20
+\\\\bR `bR dbR hbR lbR pbR tbR xbR |bR\x20
+\\\\f; `f; df; hf; lf; pf; tf; xf; |f;\x20
+\\\\p `p dp hp lp pp tp xp |p\x20
+\\\\p) `p) dp) hp) lp) pp) tp) xp) |p)\x20
+\\\\p[ `p[ dp[ hp[ lp[ pp[ tp[ xp[ |p[\x20
+\\\\s' `s' ds' hs' ls' ps' ts' xs' |s'\x20
+\\\\sJ `sJ dsJ hsJ lsJ psJ tsJ xsJ |sJ\x20
+\\\\uF `uF duF huF luF puF tuF xuF |uF\x20
+\\r\\r
+] =\x20
+] = {
+^^^^^^
+` ! d ! h ! l ! p ! t ! x ! | !\x20
+` # d # h # l # p # t # x # | #\x20
+` 2 d 2 h 2 l 2 p 2 t 2 x 2 | 2\x20
+` \\r d \\r h \\r l \\r p \\r t \\r x \\r | \\r\x20
+`!5 d!5 h!5 l!5 p!5 t!5 x!5 |!5\x20
+`$> d$>\x20
+`$[ d$[ h$[ l$[ p$[ t$[ x$[ |$[\x20
+`0 d0 h0 l0 p0 t0 x0 |0\x20
+`02 d02 h02 l02 p02 t02 x02 |02\x20
+`2$ d2$ h2$ l2$ p2$ t2$ x2$ |2$\x20
+`2_ d2_ h2_ l2_ p2_ t2_ x2_ |2_\x20
+`4V d4V h4V l4V p4V t4V x4V |4V\x20
+`6, d6, h6, l6, p6, t6, x6, |6,\x20
+`64 d64 h64 l64 p64 t64 x64 |64\x20
+`6; d6; h6; l6; p6; t6; x6; |6;\x20
+`6< d6< h6< l6< p6< t6< x6< |6<\x20
+`6f d6f h6f l6f p6f t6f x6f |6f\x20
+`@ d@ h@ l@ p@ t@ x@ |@\x20
+`A3 dA3 hA3 lA3 pA3 tA3 xA3 |A3\x20
+`C  dC  hC  lC  pC  tC  xC  |C\x20\x20
+`C, dC, hC, lC, pC, tC, xC, |C,\x20
+`P dP hP lP pP tP xP |P\x20
+`P\\r dP\\r hP\\r lP\\r pP\\r tP\\r xP\\r |P\\r\x20
+`RJ dRJ hRJ lRJ pRJ tRJ xRJ |RJ\x20
+`SA dSA hSA lSA pSA tSA xSA |SA\x20
+`\\"# d\\"# h\\"# l\\"# p\\"# t\\"# x\\"# |\\"#\x20
+`\\"' d\\"' h\\"' l\\"' p\\"' t\\"' x\\"' |\\"'\x20
+`\\"- d\\"- h\\"- l\\"- p\\"- t\\"- x\\"- |\\"-\x20
+`aL daL haL laL paL taL xaL |aL\x20
+`b& db& hb& lb& pb& tb& xb& |b&\x20
+`b+ db+ hb+ lb+ pb+ tb+ xb+ |b+\x20
+`b7\x20
+`bR dbR hbR lbR pbR tbR xbR |bR\x20
+`f; df; hf; lf; pf; tf; xf; |f;\x20
+`p dp hp lp pp tp xp |p\x20
+`r- dr- hr- lr- pr- tr- xr- |r-\x20
+`s' ds' hs' ls' ps' ts' xs' |s'\x20
+`sJ dsJ hsJ lsJ psJ tsJ xsJ |sJ\x20
+`uF duF huF luF puF tuF xuF |uF\x20
+`v& dv& hv& lv& pv& tv& xv& |v&\x20
+bool
+char
+char\x20
+const
+const\x20
+d  h  l  p  t  x  |\x20\x20
+d!5 h!5 l!5 p!5 t!5 x!5 |!5\x20
+d#, h#, l#, p#, t#, x#, |#,\x20
+d#? h#? l#? p#? t#? x#? |#?\x20
+d#@ h#@ l#@ p#@ t#@ x#@ |#@\x20
+d$[ h$[ l$[ p$[ t$[ x$[ |$[\x20
+d0D h0D l0D p0D t0D x0D |0D\x20
+d2, h2, l2, p2, t2, x2, |2,\x20
+d2D h2D l2D p2D t2D x2D |2D\x20
+d2_\x20
+d3b h3b l3b p3b t3b x3b |3b\x20
+d4V h4V l4V p4V t4V x4V |4V\x20
+d5D h5D l5D p5D t5D x5D |5D\x20
+d6, h6, l6, p6, t6, x6, |6,\x20
+d6; h6; l6; p6; t6; x6; |6;\x20
+d6< h6< l6< p6< t6< x6< |6<\x20
+d6f h6f l6f p6f t6f x6f |6f\x20
+d@ h@ l@ p@ t@ x@ |@\x20
+dA3 hA3 lA3 pA3 tA3 xA3 |A3\x20
+dA=\x20
+dC  hC  lC  pC  tC  xC  |C\x20\x20
+dC, hC, lC, pC, tC, xC, |C,\x20
+dCe hCe lCe pCe tCe xCe |Ce\x20
+dP hP lP pP tP xP |P\x20
+dRJ hRJ lRJ pRJ tRJ xRJ |RJ\x20
+dS' hS' lS' pS' tS' xS' |S'\x20
+dSA hSA lSA pSA tSA xSA |SA\x20
+dSrcH
+dUE hUE lUE pUE tUE xUE |UE\x20
+d\\"# h\\"# l\\"# p\\"# t\\"# x\\"# |\\"#\x20
+d` h` l` p` t` x` |`\x20
+d`# h`# l`# p`# t`# x`# |`#\x20
+d`+ h`+ l`+ p`+ t`+ x`+ |`+\x20
+da#\x20
+da%\x20
+daJ haJ laJ paJ taJ xaJ |aJ\x20
+daL haL laL paL taL xaL |aL\x20
+da\\" ha\\" la\\" pa\\" ta\\" xa\\" |a\\"\x20
+da\\r ha\\r la\\r pa\\r ta\\r xa\\r |a\\r\x20
+db hb lb pb tb xb |b\x20
+db&\x20
+db+ hb+ lb+ pb+ tb+ xb+ |b+\x20
+dbR hbR lbR pbR tbR xbR |bR\x20
+dc# hc# lc# pc#\x20
+df; hf; lf; pf; tf; xf; |f;\x20
+dp hp lp pp tp xp |p\x20
+ds' hs' ls' ps' ts' xs' |s'\x20
+ds) hs) ls) ps) ts) xs) |s)\x20
+ds+ hs+ ls+ ps+ ts+ xs+ |s+\x20
+dsE hsE lsE psE tsE xsE |sE\x20
+dsJ hsJ lsJ psJ tsJ xsJ |sJ\x20
+dsQ hsQ lsQ psQ tsQ xsQ |sQ\x20
+dt:\x20
+dtK htK ltK ptK ttK xtK |tK\x20
+duE huE luE puE tuE xuE |uE\x20
+duF huF luF puF tuF xuF |uF\x20
+enum\x20
+ffffff:?
+ffffff@
+h  l  p  t  x  |\x20\x20
+h!5 l!5 p!5 t!5 x!5 |!5\x20
+h#, l#, p#, t#, x#, |#,\x20
+h$[ l$[ p$[ t$[ x$[ |$[\x20
+h0 l0 p0 t0 x0\x20
+h0 l0 p0 t0 x0 |0\x20
+h2, l2, p2, t2, x2, |2,\x20
+h2D l2D p2D t2D x2D |2D\x20
+h2_ l2_ p2_ t2_ x2_ |2_\x20
+h3b l3b p3b t3b x3b |3b\x20
+h4V l4V p4V t4V x4V |4V\x20
+h5D l5D p5D t5D x5D |5D\x20
+h6, l6, p6, t6, x6, |6,\x20
+h6; l6; p6; t6; x6; |6;\x20
+h6< l6< p6< t6< x6< |6<\x20
+h6f l6f p6f t6f x6f |6f\x20
+h@ l@ p@ t@ x@ |@\x20
+h@\\r l@\\r p@\\r t@\\r x@\\r |@\\r\x20
+hA3 lA3 pA3 tA3 xA3 |A3\x20
+hB# lB# pB# tB# xB# |B#\x20
+hC  lC  pC  tC  xC  |C\x20\x20
+hC\\" lC\\" pC\\" tC\\" xC\\" |C\\"\x20
+hCe lCe pCe tCe xCe |Ce\x20
+hP lP pP tP xP |P\x20
+hP\\r lP\\r pP\\r tP\\r xP\\r |P\\r\x20
+hQ$ lQ$ pQ$ tQ$ xQ$ |Q$\x20
+hR$ lR$ pR$ tR$ xR$ |R$\x20
+hRJ lRJ pRJ tRJ xRJ |RJ\x20
+hS' lS' pS' tS' xS' |S'\x20
+hSA lSA pSA tSA xSA |SA\x20
+hVE lVE pVE tVE xVE |VE\x20
+h\\"\\r l\\"\\r p\\"\\r t\\"\\r x\\"\\r |\\"\\r\x20
+h` l` p` t` x` |`\x20
+haJ laJ paJ taJ xaJ |aJ\x20
+haL laL paL taL xaL |aL\x20
+ha\\" la\\" pa\\" ta\\" xa\\" |a\\"\x20
+hb& lb& pb& tb& xb& |b&\x20
+hb+ lb+ pb+ tb+ xb+ |b+\x20
+hbR lbR pbR tbR xbR |bR\x20
+hf; lf; pf; tf; xf; |f;\x20
+hp lp pp tp xp |p\x20
+hq< lq< pq< tq< xq< |q<\x20
+hs' ls' ps' ts' xs' |s'\x20
+hs) ls) ps) ts) xs) |s)\x20
+hsE lsE psE tsE xsE |sE\x20
+hsJ lsJ psJ tsJ xsJ |sJ\x20
+ht:\x20
+htK ltK ptK ttK xtK |tK\x20
+hvE lvE pvE tvE xvE |vE\x20
+id =\x20
+int\x20
+l  p  t  x  |\x20\x20
+l!5 p!5 t!5 x!5 |!5\x20
+l!\\r\x20
+l#, p#, t#, x#, |#,\x20
+l$[ p$[ t$[ x$[ |$[\x20
+l1& p1& t1& x1& |1&\x20
+l2, p2, t2, x2, |2,\x20
+l2D p2D t2D x2D |2D\x20
+l3+\x20
+l3D p3D t3D x3D |3D\x20
+l3b p3b t3b x3b |3b\x20
+l4V p4V t4V x4V |4V\x20
+l5D p5D t5D x5D |5D\x20
+l6, p6, t6, x6, |6,\x20
+l6< p6< t6< x6< |6<\x20
+l6f p6f t6f x6f |6f\x20
+l@ p@ t@ x@ |@\x20
+l@$ p@$ t@$ x@$ |@$\x20
+l@\\r p@\\r t@\\r x@\\r |@\\r\x20
+lA3 pA3 tA3 xA3 |A3\x20
+lB% pB% tB% xB% |B%\x20
+lP pP tP xP |P\x20
+lR$ pR$ tR$ xR$ |R$\x20
+lRJ pRJ tRJ xRJ |RJ\x20
+lS+\x20
+lVE pVE tVE xVE |VE\x20
+l\\"4 p\\"4 t\\"4 x\\"4 |\\"4\x20
+l\\"\\r p\\"\\r t\\"\\r x\\"\\r |\\"\\r\x20
+l` p` t` x` |`\x20
+la' pa' ta' xa' |a'\x20
+laJ paJ taJ xaJ |aJ\x20
+laL paL taL xaL |aL\x20
+la\\"\x20
+lb+ pb+ tb+ xb+ |b+\x20
+lbR pbR tbR xbR |bR\x20
+long\x20
+lp pp tp xp |p\x20
+lr. pr. tr. xr. |r.\x20
+lr0 pr0 tr0 xr0 |r0\x20
+ls' ps' ts' xs' |s'\x20
+ls) ps) ts) xs) |s)\x20
+ls+ ps+ ts+ xs+ |s+\x20
+lsE psE tsE xsE |sE\x20
+lsJ psJ tsJ xsJ |sJ\x20
+ltK ptK ttK xtK |tK\x20
+lvE pvE tvE xvE |vE\x20
+lx: px: tx: xx: |x:\x20
+nID =\x20
+p  t  x  |\x20\x20
+p!5 t!5 x!5 |!5\x20
+p!V t!V x!V |!V\x20
+p#! t#! x#! |#!\x20
+p0D t0D x0D |0D\x20
+p1& t1& x1& |1&\x20
+p1S t1S x1S |1S\x20
+p2- t2- x2- |2-\x20
+p2D t2D x2D |2D\x20
+p2O t2O x2O |2O\x20
+p3$ t3$ x3$ |3$\x20
+p3+\x20
+p3;\x20
+p3b t3b x3b |3b\x20
+p42 t42 x42 |42\x20
+p4V t4V x4V |4V\x20
+p5D t5D x5D |5D\x20
+p6, t6, x6, |6,\x20
+p6< t6< x6< |6<\x20
+p6f t6f x6f |6f\x20
+p7f t7f x7f |7f\x20
+p@ t@ x@ |@\x20
+pB% tB% xB% |B%\x20
+pB&\x20
+pB. tB. xB. |B.\x20
+pCe tCe xCe |Ce\x20
+pE< tE< xE< |E<\x20
+pE> tE> xE> |E>\x20
+pP tP xP\x20
+pP tP xP |P\x20
+pP$ tP$ xP$ |P$\x20
+pR&\x20
+pRE\x20
+pRJ tRJ xRJ |RJ\x20
+pS$ tS$ xS$ |S$\x20
+pS' tS' xS' |S'\x20
+pS+\x20
+pSrc
+p\\"\\r t\\"\\r x\\"\\r |\\"\\r\x20
+paJ taJ xaJ |aJ\x20
+paL taL xaL |aL\x20
+pa\\" ta\\" xa\\" |a\\"\x20
+pb+ tb+ xb+ |b+\x20
+pbR tbR xbR |bR\x20
+pc;\x20
+pd< td< xd< |d<\x20
+pos1
+pos2
+pp tp xp |p\x20
+pr. tr. xr. |r.\x20
+pr0 tr0 xr0 |r0\x20
+prE\x20
+ps' ts' xs' |s'\x20
+psJ tsJ xsJ |sJ\x20
+ptK ttK xtK |tK\x20
+px: tx: xx: |x:\x20
+reps
+sfi1
+str1
+t  x  |\x20\x20
+t & x & | &\x20
+t [ x [ | [\x20
+t \\r x \\r | \\r\x20
+t!0 x!0 |!0\x20
+t!5 x!5 |!5\x20
+t0 x0 |0\x20
+t0\\r x0\\r |0\\r\x20
+t1& x1& |1&\x20
+t1+\x20
+t2D x2D |2D\x20
+t2O x2O |2O\x20
+t3# x3# |3#\x20
+t3+\x20
+t3b x3b |3b\x20
+t4V x4V |4V\x20
+t5D x5D |5D\x20
+t6< x6< |6<\x20
+t@ x@ |@\x20
+t@\\r x@\\r |@\\r\x20
+tB% xB% |B%\x20
+tB; xB; |B;\x20
+tD! xD! |D!\x20
+tP xP |P\x20
+tP\\r xP\\r |P\\r\x20
+tRJ xRJ |RJ\x20
+tS+\x20
+t\\"\\r x\\"\\r |\\"\\r\x20
+t`$ x`$ |`$\x20
+taJ xaJ |aJ\x20
+ta\\" xa\\" |a\\"\x20
+tb+ xb+ |b+\x20
+tbR xbR |bR\x20
+tbab
+th` xh` |h`\x20
+tp xp |p\x20
+tr xr |r\x20
+ts' xs' |s'\x20
+tsJ xsJ |sJ\x20
+ttK xtK |tK\x20
+tvis
+tx: xx: |x:\x20
+uiID
+vt =\x20
+x  |\x20\x20
+x!5 |!5\x20
+x#, |#,\x20
+x%4 |%4\x20
+x0: |0:\x20
+x0\\r |0\\r\x20
+x1& |1&\x20
+x2 |2\x20
+x2O |2O\x20
+x3# |3#\x20
+x3=\x20
+x3b |3b\x20
+x4V |4V\x20
+x5D |5D\x20
+x6< |6<\x20
+x<rc.+
+x@ |@\x20
+x@: |@:\x20
+x@\\r |@\\r\x20
+xA5\x20
+xB% |B%\x20
+xB+ |B+\x20
+xB; |B;\x20
+xDPI
+xP$ |P$\x20
+xP: |P:\x20
+xRJ |RJ\x20
+xaL |aL\x20
+xa\\" |a\\"\x20
+xb+ |b+\x20
+xbR |bR\x20
+xg` |g`\x20
+xp |p\x20
+xr- |r-\x20
+xs) |s)\x20
+xsJ |sJ\x20
+xuM |uM\x20
+xx: |x:\x20
+|\x20\x20
+|!!\x20
+|!#\x20
+|!,\x20
+|!5\x20
+|#,\x20
+|$4\x20
+|0$\x20
+|0%\x20
+|0L\x20
+|0Q\x20
+|1&\x20
+|1\\r\x20
+|2D\x20
+|2\\r\x20
+|3#\x20
+|3;\x20
+|3=\x20
+|3b\x20
+|4V\x20
+|4g\x20
+|5D\x20
+|6<\x20
+|@\x20
+|@$\x20
+|@(\x20
+|@\\r\x20
+|A,\x20
+|B%\x20
+|B;\x20
+|P\x20
+|P$\x20
+|P(\x20
+|Q\x20
+|R$\x20
+|RJ\x20
+|`(\x20
+|`L\x20
+|`R\x20
+|aJ\x20
+|aL\x20
+|b+\x20
+|bR\x20
+|g`\x20
+|p\x20
+|q)\x20
+|s)\x20
+|sJ\x20
+|uM\x20
+|x:\x20
+
+# format strings with little literal text
+ \\"%1\\
+%.0Lf
+%.1f
+%02x%02x%02x
+%08lX%04X%04x%02X%02X%02X%02X%02X%02X%02X%02X
+%08lX-%04X-%04x-%02X%02X-%02X%02X%02X%02X%02X%02X
+%2x%2x%2x
+%H : %M
+%H : %M : %S
+%I : %M : %S %p
+%Ts
+%Ts %Ts
+%Ts%Ts
+%b %d %H : %M : %S %Y
+%d / %m / %y
+%d%%
+%d, %d
+%d, %d, %d
+%hs
+%m / %d / %y
+%p:\x20
+%s%s%X.tmp
+%u>\x20
+&%d\x20
++0x%llX
+0x%016I64x
+0x%02x
+0x%04x
+0x%08lx
+0x%08x
+1&0\x20
+Error Code = %d
+File%d
+RGB(%d, %d, %d)
+Source = %Ts
+Version: %Ts
+Warning: %Ts
+scode = %X
+{%08X-%04X-%04X-%02X%02X-%02X%02X%02X%02X%02X%02X}
+{%08lX-%04X-%04X-%02X%02X-%02X%02X%02X%02X%02X%02X}
+
+# protocol keywords, header names, host names and URL parts
+ encoding=\\
+HTTP/1.0
+\\" standalone=
+\\"no\\
+\\"yes\\
+about:blank
+res:
+
+# names that a standard defines: algorithms, OIDs, ASN.1 and TLS labels, PEM lines, SQL keywords
+ FOR UPDATE\x20
+ FROM\x20
+ GROUP BY\x20
+ JOIN\x20
+ ORDER BY\x20
+ SET\x20
+ UNION\x20
+ VALUES (
+ WHERE\x20
+ WHERE CURRENT OF\x20
+DELETE FROM\x20
+INSERT INTO\x20
+Link Source
+Link Source Descriptor
+Native
+Object Descriptor
+ObjectLink
+PARAMETERS\x20
+Register
+Regserver
+SELECT\x20
+TABLE\x20
+TRANSFORM\x20
+UPDATE\x20
+Unregister
+Unregserver
+XPath
+{CALL\x20
+
+# operating system names: Windows API, DLLs, environment variables, libc functions
+\#32768
+ActivateActCtx
+ActiveCaption
+Advapi32.dll
+Apartment
+AppUserModelID
+ApplicationRecoveryFinished
+ApplicationRecoveryInProgress
+BeginBufferedPaint
+BindCtx
+BufferedPaintInit
+BufferedPaintUnInit
+CLEARTYPE_NATURAL
+ChangeWindowMessageFilter
+ChooseColorA
+ChooseColorW
+ChooseFontA
+ChooseFontW
+CloseGestureInfoHandle
+ComboBoxEx32
+CommDlgExtendedError
+Control Panel\\\\Desktop
+CreateActCtxW
+CreateFileTransactedA
+CreateFileTransactedW
+CreateMappedBitmap
+CreatePropertySheetPageA
+CreatePropertySheetPageW
+CreateRemoteThreadEx
+CreateUmsCompletionList
+CreateUmsThreadContext
+D2D1CreateFactory
+D2D1MakeRotateMatrix
+DWriteCreateFactory
+DeactivateActCtx
+DebugCreate
+DeleteFileTransactedA
+DeleteFileTransactedW
+DeleteProcThreadAttributeList
+DeleteUmsCompletionList
+DeleteUmsThreadContext
+DequeueUmsCompletionListItems
+DestroyPropertySheetPage
+DllGetClassObject
+DllGetVersion
+DrawThemeTextEx
+DwmDefWindowProc
+DwmExtendFrameIntoClientArea
+DwmInvalidateIconicBitmaps
+DwmIsCompositionEnabled
+DwmSetIconicLivePreviewBitmap
+DwmSetIconicThumbnail
+DwmSetWindowAttribute
+EndBufferedPaint
+EnterUmsSchedulingMode
+ExecuteUmsThread
+FindActCtxSectionStringW
+FindFirstFileTransactedA
+FindFirstFileTransactedW
+FindTextA
+FindTextW
+FlsAlloc
+FlsFree
+FlsGetValue
+FlsSetValue
+GCOV_PREFIX
+GCOV_PREFIX_STRIP
+GetCurrentPackageId
+GetCurrentProcessorNumberEx
+GetCurrentUmsThread
+GetFileAttributesTransactedA
+GetFileAttributesTransactedW
+GetFileTitleA
+GetFileTitleW
+GetGestureConfig
+GetGestureInfo
+GetLocaleInfoEx
+GetLogicalProcessorInformationEx
+GetModuleHandleExW
+GetNextUmsListItem
+GetOpenFileNameA
+GetOpenFileNameW
+GetSaveFileNameA
+GetSaveFileNameW
+GetTempPath2W
+GetThreadGroupAffinity
+GetThreadPreferredUILanguages
+GetTraceEnableFlags
+GetTraceEnableLevel
+GetTraceLoggerHandle
+GetUmsCompletionListEvent
+HELPDIR
+HtmlHelpA
+HtmlHelpW
+ImageList_Add
+ImageList_AddMasked
+ImageList_BeginDrag
+ImageList_Copy
+ImageList_Create
+ImageList_Destroy
+ImageList_DragEnter
+ImageList_DragLeave
+ImageList_DragMove
+ImageList_DragShowNolock
+ImageList_Draw
+ImageList_DrawEx
+ImageList_DrawIndirect
+ImageList_Duplicate
+ImageList_EndDrag
+ImageList_GetBkColor
+ImageList_GetDragImage
+ImageList_GetIcon
+ImageList_GetIconSize
+ImageList_GetImageCount
+ImageList_GetImageInfo
+ImageList_LoadImageA
+ImageList_LoadImageW
+ImageList_Merge
+ImageList_Read
+ImageList_Remove
+ImageList_Replace
+ImageList_ReplaceIcon
+ImageList_SetBkColor
+ImageList_SetDragCursorImage
+ImageList_SetImageCount
+ImageList_SetOverlayImage
+ImageList_Write
+InitCommonControlsEx
+InitNetworkAddressControl
+InitializeCriticalSectionEx
+InitializeProcThreadAttributeList
+InprocServer
+InprocServer32
+Insertable
+Interface\\\\
+Interface\\\\%Ts
+IsTouchWindow
+LBItemFromPt
+LISTBOX
+MAPI
+MAPI32.DLL
+MAPISendMail
+MS Sans Serif
+MS Shell Dlg
+MS UI Gothic
+MakeDragList
+Marlett
+MiniDumpWriteDump
+MoveFileTransactedA
+MoveFileTransactedW
+OwnerLink
+PSGetPropertyDescriptionListFromString
+PageSetupDlgA
+PageSetupDlgW
+PrintDlgA
+PrintDlgExA
+PrintDlgExW
+PrintDlgW
+PropertySheetA
+PropertySheetW
+QueryActCtxW
+QueryUmsThreadInformation
+ReBarWindow32
+RegCreateKeyTransactedA
+RegCreateKeyTransactedW
+RegDeleteKeyExA
+RegDeleteKeyExW
+RegDeleteKeyTransactedA
+RegDeleteKeyTransactedW
+RegOpenKeyTransactedA
+RegOpenKeyTransactedW
+RegisterApplicationRecoveryCallback
+RegisterApplicationRestart
+RegisterTraceGuidsW
+RegisterTypeLibForUser
+ReplaceTextA
+ReplaceTextW
+Rich Text Format
+RichEdit20A
+SCROLLBAR
+SHCreateItemFromParsingName
+SHGetKnownFolderPath
+SOFTWARE\\\\
+STATIC
+Segoe UI
+SetCurrentProcessExplicitAppUserModelID
+SetDefaultDllDirectories
+SetFileAttributesTransactedA
+SetFileAttributesTransactedW
+SetGestureConfig
+SetThreadGroupAffinity
+SetThreadPreferredUILanguages
+SetUmsThreadInformation
+Software\\\\
+Software\\\\Classes\\\\
+Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\Policies\\\\Explorer
+Software\\\\Microsoft\\\\Windows\\\\CurrentVersion\\\\PreviewHandlers
+SymLoadModuleExW
+SysAnimate32
+SysDateTimePick32
+SysHeader32
+SysIPAddress32
+SysListView32
+SysMonthCal32
+SysPager
+SysTabControl32
+SysTreeView32
+TYPELIB\\\\%Ts
+Tahoma
+ThreadingModel
+TlsAlloc
+TlsGetValue
+TlsSetValue
+ToolbarWindow32
+ToolboxBitmap32
+TraceEvent
+UmsThreadYield
+UnregisterTouchWindow
+UnregisterTraceGuids
+UpdateProcThreadAttribute
+WakeByAddressAll
+[open(\\
+[open(\\"%1\\")]
+[print(\\
+[print(\\"%1\\")]
+[printto(\\
+[printto(\\"%1\\",\\"%2\\",\\"%3\\",\\"%4\\")]
+\\\\{8895b1c6-b41f-4c1c-a562-0d564250836f}
+_aligned_malloc
+atlthunk.dll
+commctrl_DragListMsg
+commdlg_ColorOK
+commdlg_FileNameOK
+commdlg_FindReplace
+commdlg_LBSelChangedNotify
+commdlg_SetRGBColor
+commdlg_ShareViolation
+commdlg_help
+ddeexec
+homestead
+mdiclient
+msctls_hotkey32
+msctls_progress32
+msctls_statusbar32
+msctls_trackbar32
+msctls_updown32
+tooltips_class32
+
+# error messages that many programs use
+Error in function\x20
+Index out of range
+Unknown Windows error: %s
+Unknown status: %d
+Windows error: %s
+symbol not found
+
+# other generic strings
+;DSN=
+Arial
+Luna
+_ArgList
+__int128
+char16_t
+char32_t
+clsid
+creationTime
+currentState
+decltype(auto)
+dwBytes
+dwBytesWritten
+dwCount
+dwError
+dwFlags
+dwID
+dwLength
+dwMajor
+dwMinor
+dwRead
+dwRet
+dwSize
+dwStatus
+dwStyle
+dwType
+dwValue
+fResult
+hFile
+hFont
+hIcon
+hKey
+hMenu
+hWnd
+hwndParent
+iIcon
+iIndex
+lambda
+long double
+lpBits
+lpBuffer
+lpKeyState
+stack-overflow
+ucal_get
+
+# also in avro-c
+ %02X
+record
+
+# also in boost-test
+disabled
+
+# also in boost-thread
+bad exception
+
+# also in brotli
+ffffff
+
+# also in cryptopp
+FileName
+Separator
+
+# also in cunit
+Inactive
+
+# also in curl
+%I64d
+MAIL
+
+# also in czmq
+STATUS
+
+# also in json-c
+0123456789abcdefABCDEF
+
+# also in jsoncpp
+%.*g
+0123456789-+Ee
+nType
+
+# also in libarchive
+Disabled
+Enabled
+
+# also in libbson
+REGULAR
+SPECIAL
+document
+
+# also in libcoap
+????
+
+# also in libevent
+Close
+GetSystemTimePreciseAsFileTime
+signal
+
+# also in libgit2
+driver
+iterator
+win32
+
+# also in libhv
+broken promise
+future already retrieved
+no state
+promise already satisfied
+
+# also in libimobiledevice
+Value
+command
+
+# also in libsndfile
+False
+True
+
+# also in libxml2
+HTML
+date
+ftp://
+list
+
+# also in mongoose
+params
+
+# also in openssl
+props
+
+# also in poco
+class\x20
+pHandler
+
+# also in raylib
+NORMAL
+images
+nodes
+range
+
+# also in sail
+image
+
+# also in sdl2
+ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz
+CloseTouchInputHandle
+GetTouchInputInfo
+RegisterTouchWindow
+RoInitialize
+RoUninitialize
+TaskDialogIndirect
+WaitOnAddress
+WakeByAddressSingle
+area
+dummy
+software
+windows
+
+# also in sqlite3
+GROUP
+table
+temp
+
+# also in tinyfiledialogs
+DISPLAY
+
+# also in wolfssl
+MEDIUM
+
+# also in zyre
+NAME
+
+# also in boost-test, libxml2
+short
+
+# also in cello, libgit2
+push
+
+# also in cryptopp, libxml2
+element
+
+# also in curl, libbson
+0123456789-
+
+# also in curl, raylib
+SIZE
+
+# also in czmq, libevent
+%I64u
+
+# also in libarchive, libgit2
+file://
+
+# also in libarchive, openssl
+flags
+
+# also in libbson, sdl2
+format
+
+# also in libgit2, libxml2
+invalid argument
+text
+
+# also in libgit2, sdl2
+AcquireSRWLockExclusive
+ReleaseSRWLockExclusive
+
+# also in libgit2, sqlite3
+stat
+
+# also in libsrt, sail
+layout
+
+# also in openssl, raylib
+point
+
+# also in openssl, sail
+state
+
+# also in openssl, wolfssl
+DEFAULT
+
+# also in raylib, sdl2
+color
+
+# also in sail, sdl2
+height
+points
+rect
+width
+
+# also in avro-c, cryptopp, wolfssl
+333333
+
+# also in avro-c, libarchive, libxml2
+long
+
+# also in avro-c, libbson, libgit2
+array
+
+# also in avro-c, libbson, libxml2
+double
+
+# also in avro-c, libxml2, sail
+float
+
+# also in cryptopp, sdl2, wolfssl
+UUUUUU
+
+# also in curl, duktape, jemalloc
+0123456789abcdefghijklmnopqrstuvwxyz
+
+# also in curl, mbedtls, openssl
+identity
+
+# also in czmq, libcoap, libxml2
+(NULL)
+
+# also in libgit2, libhv, openssl
+status
+
+# also in libmysql, openssl, poco
+.dll
+
+# also in boost-graph, libxml2, raylib, sail
+node
+
+# also in boost-serialization, boost-test, jsoncpp, poco
+0123456789ABCDEFabcdef-+Xx
+0123456789ABCDEFabcdef-+XxPp
+
+# also in libarchive, libmysql, libxml2, openssl
+group
+
+# also in libarchive, libxml2, openssl, sail
+length
+
+# also in libarchive, libxml2, poco, sdl2
+UTF-8
+
+# also in libgit2, libhv, openssl, wolfssl
+POST
+
+# also in libgit2, mongoose, sail, sdl2
+result
+
+# also in libgit2, openssl, raylib, sail
+input
+
+# also in libgit2, raylib, sdl2, sqlite3
+index
+
+# also in libpcap, mbedtls, raylib, sdl2
+%d.%d
+
+# also in libxml2, raylib, sdl2, sqlite3
+count
+
+# also in boost-chrono, boost-filesystem, boost-json, boost-thread, boost-wave
+ at\x20
+
+# also in boost-filesystem, boost-json, libgit2, libxml2, sqlite3
+unknown error
+
+# also in boost-test, cello, openssl, sqlite3, wolfssl
+\x20\x20\x20\x20
+
+# also in boost-wave, jansson, libhv, libuv, openssl
+<unknown>
+
+# also in cello, libgit2, libmysql, openssl, sdl2
+auto
+
+# also in czmq, libbson, libmysql, openssl, sail
+context
+
+# also in libimobiledevice, libxml2, openssl, raylib, zyre
+Name
+
+# also in libxml2, nng, openssl, raylib, wolfssl
+http://
+
+# also in avro-c, duktape, jansson, libbson, libgit2, libxml2
+string
+
+# also in boost-filesystem, boost-json, boost-thread, boost-wave, libsrt, sdl2
+generic
+
+# also in boost-iostreams, libevent, liblzma, libmysql, nng, raylib
+kernel32.dll
+
+# also in boost-test, curl, libsndfile, openssl, sail, wolfssl
+TRUE
+
+# also in cello, libhv, libxml2, poco, sail, sdl2
+start
+
+# also in czmq, jemalloc, libgit2, openssl, sail, sdl2
+info
+
+# also in duktape, libbson, libgit2, raylib, sail, wolfssl
+buffer
+
+# also in boost-chrono, boost-filesystem, boost-json, boost-thread, boost-wave, libgit2, libxml2, sdl2
+system
+
+# also in boost-container, boost-iostreams, boost-json, boost-thread, boost-wave, cryptopp, libmysql, sail
+bad allocation
+
+# also in boost-serialization, boost-test, curl, czmq, jemalloc, openssl, raylib, sail
+version
+
+# also in cryptopp, libxml2, mbedtls, openssl, poco, raylib, sail, sdl2
+Unknown
+
+# also in czmq, libarchive, liblzma, libsrt, mbedtls, openssl, raylib, sdl2
+UNKNOWN
+
+# also in czmq, libcoap, libevent, openssl, raylib, sqlite3, tinyfiledialogs, wolfssl
+NULL
+
+# also in jemalloc, libarchive, libgit2, mongoose, openssl, sail, sdl2, sqlite3
+size
+
+# also in boost-graph, libarchive, libbson, libgit2, libxml2, openssl, poco, raylib, sail
+data
+
+# also in czmq, json-c, libbson, libgit2, libhv, libxml2, poco, sail, sdl2
+value
+
+# also in boost-filesystem, boost-graph, boost-serialization, boost-test, cryptopp, jsoncpp, libhv, libmysql, libsrt, poco
+invalid string position
+
+# also in boost-graph, boost-serialization, boost-test, boost-thread, cryptopp, jsoncpp, libhv, libmysql, libsrt, poco
+map/set too long
+
+# also in cryptopp, curl, libarchive, libgit2, libsrt, libxml2, mongoose, openssl, poco, raylib, sqlite3
+file
+
+# also in boost-filesystem, boost-graph, boost-json, boost-serialization, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, poco
+bad locale name
+
+# also in boost-graph, boost-json, boost-serialization, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, poco, sail
+ios_base::badbit set
+ios_base::eofbit set
+ios_base::failbit set
+
+# also in czmq, jsoncpp, libarchive, libgit2, libhv, libxml2, mongoose, openssl, poco, raylib, sail, sdl2
+name
+
+# also in boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, poco
+bad cast
+
+# also in boost-filesystem, boost-test, cryptopp, czmq, jsoncpp, libbson, libgit2, libsndfile, libxml2, mongoose, openssl, poco, sail
+error
+
+# also in boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, poco, sail
+iostream
+iostream stream error
+
+# also in curl, duktape, libarchive, libevent, libsndfile, libxml2, mbedtls, mongoose, nng, openssl, poco, sail, sdl2, sqlite3
+none
+
+# also in boost-chrono, boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, poco, sail
+bad array new length
+
+# also in boost-chrono, boost-container, boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, poco, sail
+Unknown exception
+
+# also in boost-chrono, boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, duktape, jsoncpp, libhv, libmysql, libsrt, poco, sail
+string too long
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, openssl, parson, poco, sdl2, sqlite3
+false
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jansson, jemalloc, json-c, jsoncpp, libarchive, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, openssl, parson, poco, sail, sdl2, sqlite3
+true

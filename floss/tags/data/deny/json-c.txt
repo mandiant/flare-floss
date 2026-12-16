@@ -1,0 +1,65 @@
+# Strings of json-c.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in boost-test
+success
+
+# also in flatcc
+%.17g
+
+# also in libgit2
+from
+remove
+
+# also in msvc_v143
+0123456789abcdefABCDEF
+
+# also in openssl
+move
+
+# also in sqlite3
+replace
+
+# also in cryptopp, czmq
+test
+
+# also in boost-json, libbson, libxml2
+-Infinity
+
+# also in libarchive, libgit2, openssl
+copy
+
+# also in jemalloc, mongoose, openssl, sqlite3
+%llu
+
+# also in boost-json, duktape, jansson, libbson, libxml2
+Infinity
+
+# also in curl, libarchive, libbson, libgit2, openssl, poco, raylib, sail
+path
+
+# also in avro-c, curl, jemalloc, libbson, libgit2, libmysql, mongoose, openssl, sqlite3
+%lld
+
+# also in czmq, libbson, libgit2, libhv, libxml2, msvc_v143, poco, sail, sdl2
+value
+
+# also in avro-c, boost-json, czmq, duktape, jansson, jsoncpp, libbson, libhv, libxml2, mongoose, openssl, parson, poco, sqlite3
+null
+
+# also in boost-json, expat, libarchive, libcoap, libevent, libgit2, liblzma, libmysql, libpcap, mbedtls, nng, openssl, raylib, sail, sdl2
+@SUVWAVH
+
+# also in boost-json, curl, libarchive, libevent, libgit2, libhv, liblzma, libmysql, libsndfile, libxml2, libzip, lmdb, mongoose, nng, openssl, raylib, sdl2, sqlite3
+@SUVWATAUAVAWH
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jansson, jemalloc, jsoncpp, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sdl2, sqlite3
+false
+
+# also in avro-c, boost-json, cello, curl, czmq, expat, libarchive, libbson, libcoap, libevent, libgit2, libhv, libimobiledevice, liblzma, libmysql, libsndfile, libuv, libxml2, libzip, mbedtls, mongoose, nng, openssl, raylib, sail, sdl2, sqlite3
+@SUVWH
+
+# also in binn, boost-graph, boost-json, boost-serialization, boost-test, cryptopp, curl, czmq, flatcc, jansson, jemalloc, jsoncpp, libarchive, libbson, libgit2, libhv, libmysql, libsrt, libxml2, mbedtls, mongoose, msvc_v143, openssl, parson, poco, sail, sdl2, sqlite3
+true

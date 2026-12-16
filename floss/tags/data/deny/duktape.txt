@@ -1,0 +1,78 @@
+# Strings of duktape.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# also in curl
+anonymous
+
+# also in czmq
+pointer
+
+# also in jansson
+invalid escape
+invalid token
+
+# also in libhv
+number
+parse error
+
+# also in openssl
+internal error
+
+# also in raylib
+unsupported
+
+# also in boost-test, libimobiledevice
+Error
+
+# also in jansson, libgit2
+object
+
+# also in libbson, poco
+thread
+
+# also in avro-c, libbson, libxml2
+boolean
+
+# also in curl, jemalloc, msvc_v143
+0123456789abcdefghijklmnopqrstuvwxyz
+
+# also in libarchive, libbson, libmysql
+utf8
+
+# also in libarchive, openssl, poco
+fatal
+
+# also in libbson, libcoap, sdl2
+undefined
+
+# also in libgit2, libpcap, sail, sdl2
+stream
+
+# also in boost-json, jansson, json-c, libbson, libxml2
+Infinity
+
+# also in apr, boost-test, libgit2, libmysql, openssl, sdl2
+(null)
+
+# also in avro-c, jansson, libbson, libgit2, libxml2, msvc_v143
+string
+
+# also in libbson, libgit2, msvc_v143, raylib, sail, wolfssl
+buffer
+
+# also in avro-c, libarchive, libsrt, libxml2, openssl, raylib, sdl2
+type
+
+# also in boost-graph, curl, jemalloc, libxml2, openssl, poco, sdl2
+default
+
+# also in avro-c, boost-json, czmq, jansson, json-c, jsoncpp, libbson, libhv, libxml2, mongoose, openssl, parson, poco, sqlite3
+null
+
+# also in curl, libarchive, libevent, libsndfile, libxml2, mbedtls, mongoose, msvc_v143, nng, openssl, poco, sail, sdl2, sqlite3
+none
+
+# also in boost-chrono, boost-filesystem, boost-graph, boost-iostreams, boost-json, boost-serialization, boost-test, boost-thread, boost-wave, cryptopp, jsoncpp, libhv, libmysql, libsrt, msvc_v143, poco, sail
+string too long

@@ -1,0 +1,13 @@
+# Strings of brotli.jsonl.gz that do not show that the library is in a program.
+#
+# build_oss_db.py removes them from the database. Format: see
+# floss/tags/data/oss/readme.md, section "Deny lists".
+
+# short tokens and byte fragments
+333333-@
+
+# also in msvc_v143
+ffffff
+
+# also in czmq, libsrt, openssl
+INVALID
