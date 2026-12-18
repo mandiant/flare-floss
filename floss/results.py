@@ -303,6 +303,7 @@ class Metadata:
     language: str = ""
     language_version: str = ""
     language_selected: str = ""  # configured by user
+    layout_filters: List[str] = field(default_factory=list)
 
 
 @dataclass

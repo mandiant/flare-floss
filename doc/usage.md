@@ -127,6 +127,11 @@ Convenience shortcuts:
 structure, and tag filters can all be combined with each other and with
 `--query`.
 
+Layout-aware filters apply only to static strings. Stack, tight, decoded, and
+language strings are unchanged. Filtered JSON and HTML record the applied
+options in `metadata.layout_filters`; a filtered JSON file cannot restore the
+static strings that were omitted.
+
 ### Output options
 
 Not all renderers produce the full layout-aware listing. These options select
