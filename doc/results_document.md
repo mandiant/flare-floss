@@ -68,6 +68,8 @@ non-zero and report the error on stderr.
 - `imagebase` — the base address (0 for non-PE/ELF inputs such as shellcode)
 - `min_length` — the extraction minimum string length
 - `language`, `language_version`, `language_selected` — Go/Rust identification
+- `layout_filters` — layout-aware options applied before writing JSON or HTML;
+  a non-empty list means the static-string data is a filtered subset
 - `runtime` — per-stage elapsed time, e.g. `static_strings`, `layout`, `tags`
 
 `analysis` records the extraction configuration and supporting counts:

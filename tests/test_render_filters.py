@@ -19,6 +19,7 @@ import json
 from fixtures import exefile
 
 import floss.main
+import floss.render.json
 import floss.render.filter
 import floss.render.summary
 from floss.results import (
@@ -111,16 +112,44 @@ def collect_layout_strings(layout):
     return out
 
 
-def test_structured_output_filters_layout_and_static_strings():
-    args = floss.main.make_parser().parse_args([__file__, "--json", "--tag", "winapi"])
+def test_main_filters_saved_structured_output(tmp_path, capsys):
+    path = tmp_path / "results.json"
+    path.write_text(floss.render.json.render(make_results()), encoding="utf-8")
+
+    assert floss.main.main([str(path), "--json", "--no-string-type", "static", "--tag", "winapi"]) == 0
+    output = json.loads(capsys.readouterr().out)
+
+    assert output["analysis"]["enable_static_strings"] is False
+    assert [string["string"] for string in output["layout"]["children"][0]["strings"]] == ["CreateFileA"]
+    assert [string["string"] for string in output["strings"]["static_strings"]] == ["CreateFileA"]
+    assert output["metadata"]["layout_filters"] == ["--tag=winapi"]
+
+
+def test_structured_output_filter_with_no_matches_keeps_empty_root():
+    args = floss.main.make_parser().parse_args([__file__, "--json", "--tag", "doesnotexist"])
     results = make_results()
 
     floss.main.filter_structured_results(args, results)
 
     assert results.layout is not None
-    assert collect_layout_strings(results.layout) == ["CreateFileA"]
-    assert [string.string for string in results.strings.static_strings] == ["CreateFileA"]
-    assert results.strings.static_strings[0].tags == ["#winapi"]
+    assert (results.layout.name, results.layout.offset, results.layout.length) == ("pe", 0, 0x1000)
+    assert collect_layout_strings(results.layout) == []
+    assert results.strings.static_strings == []
+    assert results.metadata.layout_filters == ["--tag=doesnotexist"]
+
+
+def test_structured_output_filter_without_layout_warns_and_preserves_strings(caplog):
+    args = floss.main.make_parser().parse_args([__file__, "--json", "--tag", "winapi"])
+    results = make_results()
+    results.layout = None
+    original = list(results.strings.static_strings)
+
+    with caplog.at_level("WARNING", logger="floss"):
+        floss.main.filter_structured_results(args, results)
+
+    assert "no layout tree" in caplog.text
+    assert results.strings.static_strings == original
+    assert results.metadata.layout_filters == []
 
 
 def test_filter_by_section():

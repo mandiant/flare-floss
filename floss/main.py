@@ -103,6 +103,27 @@ def build_layout_filter(args) -> LayoutFilter:
     )
 
 
+def describe_layout_filters(args) -> list[str]:
+    filters = [
+        f"{flag}={value}"
+        for flag, values in (
+            ("--section", args.include_sections),
+            ("--no-section", args.exclude_sections),
+            ("--structure", args.include_structures),
+            ("--no-structure", args.exclude_structures),
+            ("--tag", args.include_tags),
+            ("--no-tag", args.exclude_tags),
+            ("--query", args.queries),
+        )
+        for value in values
+    ]
+    if args.interesting:
+        filters.append("--interesting")
+    if args.max_strings is not None:
+        filters.append(f"--max-strings={args.max_strings}")
+    return filters
+
+
 def filter_structured_results(args, results: floss.results.ResultDocument) -> None:
     """Apply layout-aware filters to JSON and HTML output in place."""
     layout_filter = build_layout_filter(args)
@@ -125,8 +146,8 @@ def filter_structured_results(args, results: floss.results.ResultDocument) -> No
         )
 
     results.layout = filtered
-    if results.analysis.enable_static_strings:
-        results.strings.static_strings = static_strings_from_layout(filtered)
+    results.strings.static_strings = static_strings_from_layout(filtered)
+    results.metadata.layout_filters.extend(describe_layout_filters(args))
 
 
 def render_text(args, results: floss.results.ResultDocument, stream=None):
