@@ -525,12 +525,14 @@ def build_library(
     return metrics, entries
 
 
-def load_existing_entries(path: pathlib.Path) -> List[dict]:
+def load_existing_entries(path: pathlib.Path, *, filter_build_paths: bool = True) -> List[dict]:
     """Load entries from an existing OSS database .jsonl.gz.
 
     Returns an empty list if the file is missing, empty, unreadable, or does
     not contain entries in the expected schema. New keys are silently dropped;
     missing keys are filled with None so the entries can be merged uniformly.
+    Runner-specific vcpkg build paths are skipped unless ``filter_build_paths``
+    is False.
     """
     if not path.exists():
         return []
@@ -553,6 +555,8 @@ def load_existing_entries(path: pathlib.Path) -> List[dict]:
             continue
         string = row.get("string")
         if not isinstance(string, str):
+            continue
+        if filter_build_paths and is_vcpkg_build_path(string):
             continue
         library_name = row.get("library_name")
         library_version = row.get("library_version")
@@ -949,12 +953,15 @@ def run_build(
 
     # Snapshot pre-merge contents for rebuilt libraries so we can emit a
     # human-readable text diff after writing (gzipped JSONL is opaque in PRs).
+    # Keep unfiltered pre-merge entries in existing_by_lib so stale vcpkg build
+    # paths still register as removals in the diff and trigger a rewrite on disk.
     existing_by_lib: Dict[str, List[dict]] = {}
     merged: Dict[str, List[dict]] = {}
     for path in existing_files:
         lib = _lib_name_from_path(path)
-        existing = load_existing_entries(path)
-        existing_by_lib[lib] = existing
+        raw_existing = load_existing_entries(path, filter_build_paths=False)
+        existing_by_lib[lib] = raw_existing
+        existing = [entry for entry in raw_existing if not is_vcpkg_build_path(entry["string"])]
         if lib in per_library_new:
             merged[lib] = merge_entries(per_library_new[lib], existing, config.deduplicate)
         elif existing:
