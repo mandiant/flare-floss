@@ -215,6 +215,61 @@ def test_filter_string_len_ok_when_at_or_above_stored():
     filter_string_len(doc, 6)
 
 
+def test_filter_functions_counts_functions_not_strings():
+    """the analyzed_* counts are numbers of functions, as in a fresh analysis."""
+    from floss.results import (
+        Strings,
+        Analysis,
+        Metadata,
+        AddressType,
+        StackString,
+        DecodedString,
+        ResultDocument,
+        StringEncoding,
+        filter_functions,
+    )
+
+    decoded = [
+        DecodedString(
+            address=0x1000 + i,
+            address_type=AddressType.GLOBAL,
+            string=f"decoded {i}",
+            encoding=StringEncoding.ASCII,
+            decoded_at=0x401100 + i,
+            decoding_routine=0x401000,
+        )
+        for i in range(3)
+    ]
+    stack = [
+        StackString(
+            function=0x402000,
+            string=f"stack {i}",
+            encoding=StringEncoding.ASCII,
+            program_counter=0x1000,
+            stack_pointer=0x4000,
+            original_stack_pointer=0x39A0,
+            offset=0x10,
+            frame_offset=0x10 + i,
+        )
+        for i in range(2)
+    ]
+    doc = ResultDocument(
+        metadata=Metadata(file_path="x", min_length=4),
+        analysis=Analysis(enable_static_strings=False),
+        strings=Strings(stack_strings=stack, decoded_strings=decoded),
+    )
+    doc.analysis.functions.decoding_function_scores = {
+        0x401000: {"score": 0.9, "xrefs_to": 3},
+        0x403000: {"score": 0.5, "xrefs_to": 1},
+    }
+
+    filter_functions(doc, [0x401000, 0x402000, 0x403000])
+
+    assert doc.analysis.functions.analyzed_decoded_strings == 2
+    assert doc.analysis.functions.analyzed_stack_strings == 1
+    assert doc.analysis.functions.analyzed_tight_strings == 0
+
+
 def test_filter_functions_accepts_stack_only_function():
     """a function with only stack strings (no decoding score) is valid."""
     from floss.results import (
