@@ -16,9 +16,10 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Dict, Literal
+import itertools
+from typing import TYPE_CHECKING, Set, Dict, List, Literal, Iterable
 
-from floss.results import ResultLayout, ResultString
+from floss.results import ResultLayout, ResultString, ResultDocument
 from floss.tags.oss import DEFAULT_FILENAMES
 
 if TYPE_CHECKING:
@@ -39,25 +40,56 @@ def remove_false_positive_lib_strings(layout: "Layout"):
     # list of references to all the tagged strings across the layout.
     # we can (carefully) manipulate the tags here.
     tagged_strings = collect_strings(layout)
+    _remove_tags(tagged_strings, sparse_library_tags(tagged_strings))
 
-    # libraries (open source and the MSVC CRT) should have at least 5 strings,
-    # or don't show their tag, since the couple hits are probably false positives.
-    for tagname in LIBRARY_TAGS:
-        count = 0
-        for string in tagged_strings:
+
+# libraries (open source and the MSVC CRT) should have at least this many strings,
+# or don't show their tag, since the couple hits are probably false positives.
+#
+# I picked 5 as a reasonable threshold.
+# we could research what a better value is.
+#
+# also note that large binaries with many strings have
+# a higher chance of false positives, even with this threshold.
+# this is still a useful filter, though.
+LIBRARY_TAG_MIN_STRINGS = 5
+
+
+def sparse_library_tags(strings: Iterable) -> Set[Tag]:
+    """Library tags that fewer than LIBRARY_TAG_MIN_STRINGS of the given strings carry."""
+    counts: Dict[Tag, int] = {}
+    for string in strings:
+        for tagname in LIBRARY_TAGS:
             if tagname in string.tags:
-                count += 1
+                counts[tagname] = counts.get(tagname, 0) + 1
+    return {tagname for tagname, count in counts.items() if count < LIBRARY_TAG_MIN_STRINGS}
 
-        if 0 < count < 5:
-            # I picked 5 as a reasonable threshold.
-            # we could research what a better value is.
-            #
-            # also note that large binaries with many strings have
-            # a higher chance of false positives, even with this threshold.
-            # this is still a useful filter, though.
-            for string in tagged_strings:
-                if tagname in string.tags:
-                    string.tags.remove(tagname)
+
+def _remove_tags(strings: Iterable, tagnames: Set[Tag]) -> None:
+    for string in strings:
+        for tagname in tagnames:
+            if tagname in string.tags:
+                string.tags.remove(tagname)
+
+
+def _layout_strings(layout: ResultLayout) -> List[ResultString]:
+    ret = list(layout.strings)
+    for child in layout.children:
+        ret.extend(_layout_strings(child))
+    return ret
+
+
+def remove_false_positive_lib_strings_from_document(doc: ResultDocument) -> None:
+    """Apply the library tag threshold again to a document whose strings were filtered.
+
+    A saved or cached document reused with a higher --minimum-length has fewer
+    strings than it was tagged with, so a library tag can now fall below the
+    threshold that a fresh analysis at that length would apply.
+    """
+    layout_strings = _layout_strings(doc.layout) if doc.layout is not None else []
+    # the fresh analysis counts the layout strings; without a layout, use the static strings
+    sparse = sparse_library_tags(layout_strings or doc.strings.static_strings)
+    _remove_tags(itertools.chain(layout_strings, doc.strings.static_strings), sparse)
 
 
 def should_hide_string(s: ResultString, tag_rules: TagRules) -> bool:
