@@ -446,6 +446,11 @@ def filter_string_len(results: ResultDocument, min_length: int) -> None:
     ]
     if results.layout is not None:
         results.layout = _filter_layout_string_len(results.layout, min_length)
+    if min_length > stored_min_length:
+        # imported here: floss.tags.filter imports this module
+        from floss.tags.filter import remove_false_positive_lib_strings_from_document
+
+        remove_false_positive_lib_strings_from_document(results)
 
 
 def _filter_layout_string_len(layout: ResultLayout, min_length: int) -> ResultLayout:
