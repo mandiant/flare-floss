@@ -19,7 +19,7 @@ import time
 import datetime
 import contextlib
 from enum import Enum
-from typing import TYPE_CHECKING, Dict, List, Iterator, Optional
+from typing import TYPE_CHECKING, Dict, List, Iterator, Optional, TypedDict
 from pathlib import Path
 from dataclasses import field, dataclass
 
@@ -258,6 +258,11 @@ class Runtime:
             setattr(self, field, round(time.time() - t0, 4))
 
 
+class DecodingFunctionScore(TypedDict):
+    score: float
+    xrefs_to: int
+
+
 @dataclass
 class Functions:
     discovered: int = 0
@@ -265,7 +270,7 @@ class Functions:
     analyzed_stack_strings: int = 0
     analyzed_tight_strings: int = 0
     analyzed_decoded_strings: int = 0
-    decoding_function_scores: Dict[int, Dict[str, float]] = field(default_factory=dict)
+    decoding_function_scores: Dict[int, DecodingFunctionScore] = field(default_factory=dict)
 
 
 @dataclass
