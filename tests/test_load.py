@@ -248,3 +248,20 @@ def test_filter_functions_accepts_stack_only_function():
 
     with pytest.raises(InvalidLoadConfig):
         filter_functions(doc, [0x999999])
+
+
+def test_load_keeps_xrefs_to_an_int(tmp_path):
+    from floss.results import read
+    from floss.render.default import render_function_analysis_rows
+
+    p = tmp_path / "results.json"
+    p.write_text(RESULTS)
+    doc = read(p)
+
+    score = doc.analysis.functions.decoding_function_scores[4199776]
+    assert score == {"score": 0.763, "xrefs_to": 3}
+    assert isinstance(score["xrefs_to"], int)
+
+    rendered = "".join(str(value) for _, value in render_function_analysis_rows(doc))
+    assert "xrefs_to: 3)" in rendered
+    assert "xrefs_to: 3.0" not in rendered
