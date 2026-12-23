@@ -31,7 +31,7 @@ from floss.results import (
     ResultDocument,
     StringEncoding,
 )
-from floss.tags.filter import TagRules
+from floss.tags.filter import LIBRARY_TAGS, TagRules
 from floss.render.layout import render_strings
 from floss.render.default import render
 
@@ -333,13 +333,13 @@ def test_filter_interesting():
 
 def test_filter_interesting_drops_strings_with_any_noisy_tag():
     """--interesting drops a string if it carries any noisy tag, even alongside
-    a non-noisy tag (e.g. #winapi #common is dropped)."""
+    a non-noisy tag (e.g. #msvc #common is dropped)."""
     layout = ResultLayout(
         name=".rdata",
         offset=0,
         length=0x10,
         strings=[
-            ResultString(string="CreateFileA", offset=1, size=11, encoding="ascii", tags=["#winapi", "#common"]),
+            ResultString(string="_initterm", offset=1, size=9, encoding="ascii", tags=["#msvc", "#common"]),
             ResultString(string="only winapi", offset=2, size=11, encoding="ascii", tags=["#winapi"]),
         ],
     )
@@ -347,6 +347,115 @@ def test_filter_interesting_drops_strings_with_any_noisy_tag():
     filtered = f.apply(layout)
     assert filtered is not None
     assert [s.string for s in filtered.strings] == ["only winapi"]
+
+
+WINAPI_COMMON = ["#winapi", "#common"]
+
+
+def make_winapi_common_layout() -> ResultLayout:
+    """#winapi #common strings where they are, and are not, a sign of dynamic API resolution."""
+
+    def winapi_common(string: str, offset: int, tags=(), structure: str = "") -> ResultString:
+        return ResultString(
+            string=string,
+            offset=offset,
+            size=len(string),
+            encoding="ascii",
+            tags=[*WINAPI_COMMON, *tags],
+            structure=structure,
+        )
+
+    return ResultLayout(
+        name="pe",
+        offset=0,
+        length=0x2000,
+        children=[
+            ResultLayout(
+                name=".rdata",
+                offset=0x400,
+                length=0x400,
+                strings=[
+                    winapi_common("GetProcAddress", 0x410),
+                    winapi_common("NtUnmapViewOfSection", 0x430),
+                    winapi_common("VirtualAlloc", 0x450, structure="import table"),
+                    winapi_common("kernel32.dll", 0x470, structure="import-table"),
+                    winapi_common("LoadLibraryA", 0x490, tags=["#code"]),
+                    winapi_common("GetActiveWindow", 0x4B0, tags=["#msvc"]),
+                    winapi_common("inflate", 0x4D0, tags=[LIBRARY_TAGS[0]]),
+                    ResultString(string="hello world", offset=0x4F0, size=11, encoding="ascii", tags=["#common"]),
+                ],
+            ),
+            ResultLayout(
+                name="/4",
+                offset=0x800,
+                length=0x400,
+                strings=[winapi_common("WriteFile", 0x810)],
+            ),
+            ResultLayout(
+                name=".debug_str",
+                offset=0xC00,
+                length=0x400,
+                strings=[winapi_common("ReadFile", 0xC10)],
+            ),
+            ResultLayout(
+                name="overlay",
+                offset=0x1000,
+                length=0x400,
+                strings=[
+                    winapi_common("CreateProcessA", 0x1010, structure="symbol table"),
+                    winapi_common("ExitProcess", 0x1030, structure="string table"),
+                    winapi_common("CloseHandle", 0x1050),
+                ],
+            ),
+        ],
+    )
+
+
+def test_is_interesting_winapi_common_outside_metadata_structures():
+    rules: TagRules = {}
+    tags = ["#winapi", "#common"]
+
+    # dynamically resolved API names live in data, not in import or symbol metadata
+    for structure in ("", "export table", "section header"):
+        assert floss.render.filter.is_interesting(tags, rules, structure, ".rdata"), structure
+
+    # import, symbol and string tables are metadata, whatever the spelling of the structure name
+    for structure in ("import table", "import-table", "import_table", "symbol table", "string table"):
+        assert not floss.render.filter.is_interesting(tags, rules, structure, ".rdata"), structure
+
+    # callers that do not know the structure or section keep the data-section behavior
+    assert floss.render.filter.is_interesting(tags, rules)
+
+
+def test_is_interesting_winapi_common_outside_debug_sections():
+    rules: TagRules = {}
+    tags = ["#winapi", "#common"]
+    for section in (".rdata", ".data", "overlay", "binary", ""):
+        assert floss.render.filter.is_interesting(tags, rules, "", section), section
+    for section in ("/4", "/19", ".debug_str", ".debug_info"):
+        assert not floss.render.filter.is_interesting(tags, rules, "", section), section
+
+
+def test_is_interesting_winapi_common_still_drops_other_noisy_and_library_tags():
+    rules: TagRules = {}
+    for extra in ("#code", "#reloc", "#duplicate", "#code-junk", "#msvc", LIBRARY_TAGS[0]):
+        assert not floss.render.filter.is_interesting(["#winapi", "#common", extra], rules, "", ".rdata"), extra
+
+    # #common alone is still noisy, and the order of the tags does not matter
+    assert not floss.render.filter.is_interesting(["#common"], rules, "", ".rdata")
+    assert floss.render.filter.is_interesting(["#common", "#winapi"], rules, "", ".rdata")
+
+
+def test_filter_interesting_keeps_winapi_common_only_where_it_signals_dynamic_resolution():
+    f = floss.render.filter.LayoutFilter(interesting=True)
+    filtered = f.apply(make_winapi_common_layout())
+    # CloseHandle is in the overlay, outside of any structure, e.g. in an appended payload
+    assert collect_layout_strings(filtered) == ["GetProcAddress", "NtUnmapViewOfSection", "CloseHandle"]
+
+
+def test_summary_keeps_winapi_common_only_where_it_signals_dynamic_resolution():
+    _, _, interesting = floss.render.summary.analyze_layout(make_winapi_common_layout())
+    assert sorted(s.string for s, _, _ in interesting) == ["CloseHandle", "GetProcAddress", "NtUnmapViewOfSection"]
 
 
 def test_filter_query():

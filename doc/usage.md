@@ -117,7 +117,10 @@ Convenience shortcuts:
 
 - `--interesting` drops strings that carry a "noisy" tag (prevalent, duplicated,
   code, or relocation-related strings, e.g. `#common`, `#duplicate`, `#code`),
-  unless they also carry a highlight tag (such as `#capa`).
+  unless they also carry a highlight tag (such as `#capa`). A `#winapi` string
+  is kept even if it is `#common`, unless it is in an import, symbol, or string
+  table, in a debug section, or tagged with a library; see
+  [tags.md](tags.md#noisy-tags-and---interesting).
 - `--query REGEX` keeps only strings matching the given regular expression(s).
   Repeatable; patterns are ORed.
 - `--max-strings N` caps the emitted strings per section to the top `N` by

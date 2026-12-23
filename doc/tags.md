@@ -74,6 +74,20 @@ carries a highlight tag (such as `#capa` from the expert rules), which is
 preserved. This is a fast way to hide boilerplate and focus on distinctive
 strings.
 
+There is one exception for `#winapi` strings. Windows API names such as
+`VirtualAlloc` or `NtUnmapViewOfSection` are `#common` because most programs
+import them. When the name is stored in a data section, though, the program
+probably resolves the API at runtime (for example, with `GetProcAddress`), which
+is a useful signal. So `--interesting` keeps a `#winapi` string even when it is
+`#common`, as long as it has no other noisy tag and it is not:
+
+- in an import, symbol, or string table (this includes delay-load imports and the
+  COFF symbol and string tables of unstripped PE files, as built by MinGW or Rust),
+- in a debug section (`.debug*`, or a PE section named `/<number>`, which holds
+  DWARF data), or
+- tagged with a library tag (`#msvc` or an open-source library), such as the
+  `MessageBoxA` string of a statically linked C runtime.
+
 ## Where tags come from
 
 Tagging is implemented in [`floss/tags/`](../floss/tags/):
