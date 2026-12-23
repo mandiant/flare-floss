@@ -66,8 +66,10 @@ class FileType(str, Enum):
     RESULTS = "results"  # a saved FLOSS results document
 
 
-# how many leading bytes to sniff when detecting a results document
+# how many bytes per chunk to read when sniffing a results document
 _RESULTS_SNIFF_SIZE = 8192
+_RESULTS_REQUIRED_KEYS = (b'"metadata"', b'"analysis"', b'"strings"')
+_RESULTS_KEY_OVERLAP = max(len(key) for key in _RESULTS_REQUIRED_KEYS) - 1
 
 
 def detect_file_type(sample: Path) -> FileType:
@@ -80,30 +82,51 @@ def detect_file_type(sample: Path) -> FileType:
     need a version.
 
     Binary samples are rejected cheaply by peeking the first non-whitespace
-    byte. Results documents are recognized by a fast byte-sequence check over
-    the leading chunk for the top-level keys, so large binaries that happen to
-    start with '{' are not read or parsed in full. Strict validation of the
-    document structure happens when the file is loaded.
+    byte and checking for NUL bytes. Results documents are recognized by a
+    fast byte-sequence check for the top-level keys; if at least one key
+    appears in the leading chunk of a NUL-free file starting with '{', the
+    remainder is scanned in fixed-size overlapping chunks so large reports
+    whose later top-level keys fall past the first chunk are still detected
+    without loading the file into memory. Strict validation of the document
+    structure happens when the file is loaded.
     """
     try:
         with sample.open("rb") as f:
             chunk = f.read(_RESULTS_SNIFF_SIZE)
+            if chunk[:4] == SUPPORTED_FILE_MAGIC_ELF:
+                return FileType.ELF
+            elif chunk[:2] == SUPPORTED_FILE_MAGIC_PE:
+                return FileType.PE
+
+            stripped = chunk.lstrip()
+            if not stripped or stripped[:1] != b"{":
+                return FileType.UNSUPPORTED
+
+            if b"\x00" in chunk:
+                return FileType.UNSUPPORTED
+
+            remaining = {key for key in _RESULTS_REQUIRED_KEYS if key not in chunk}
+            if not remaining:
+                return FileType.RESULTS
+
+            # Only continue scanning when the leading chunk already contains at
+            # least one FLOSS top-level key, so unrelated '{'-prefixed files
+            # are rejected after the initial sniff.
+            if len(remaining) == len(_RESULTS_REQUIRED_KEYS):
+                return FileType.UNSUPPORTED
+
+            tail = chunk[-_RESULTS_KEY_OVERLAP:]
+            while remaining:
+                next_chunk = f.read(_RESULTS_SNIFF_SIZE)
+                if not next_chunk or b"\x00" in next_chunk:
+                    return FileType.UNSUPPORTED
+                window = tail + next_chunk
+                remaining = {key for key in remaining if key not in window}
+                tail = window[-_RESULTS_KEY_OVERLAP:]
+
+            return FileType.RESULTS
     except OSError:
         return FileType.UNSUPPORTED
-
-    if chunk[:4] == SUPPORTED_FILE_MAGIC_ELF:
-        return FileType.ELF
-    elif chunk[:2] == SUPPORTED_FILE_MAGIC_PE:
-        return FileType.PE
-
-    stripped = chunk.lstrip()
-    if not stripped or stripped[:1] != b"{":
-        return FileType.UNSUPPORTED
-
-    if all(key in chunk for key in (b'"metadata"', b'"analysis"', b'"strings"')):
-        return FileType.RESULTS
-
-    return FileType.UNSUPPORTED
 
 
 class InstallContextMenu(argparse.Action):
