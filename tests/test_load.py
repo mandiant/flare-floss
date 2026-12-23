@@ -129,6 +129,39 @@ def test_detect_file_type_not_results_for_non_floss_json(tmp_path):
     assert floss.utils.detect_file_type(p) is not floss.utils.FileType.RESULTS
 
 
+def test_detect_file_type_returns_results_when_strings_key_past_initial_chunk(tmp_path):
+    doc = json.loads(RESULTS)
+    doc["analysis"]["functions"]["decoding_function_scores"] = {
+        str(0x400000 + i): {"score": 0.5, "xrefs_to": 1} for i in range(400)
+    }
+    encoded = json.dumps(doc, indent=4, sort_keys=True)
+    assert encoded.index('"strings"') > floss.utils._RESULTS_SNIFF_SIZE
+
+    p = tmp_path / "large_results.json"
+    p.write_text(encoded, encoding="utf-8")
+    assert floss.utils.detect_file_type(p) is floss.utils.FileType.RESULTS
+
+
+def test_detect_file_type_handles_key_split_across_chunk_boundary(tmp_path):
+    prefix = '{"analysis": {}, "metadata": {"pad": "'
+    target = '"strings"'
+    split_at = floss.utils._RESULTS_SNIFF_SIZE - 4
+    pad_len = split_at - len(prefix) - len('"}, ')
+    content = prefix + ("a" * pad_len) + '"}, ' + target + ": {}}"
+    assert content.index(target) < floss.utils._RESULTS_SNIFF_SIZE < content.index(target) + len(target)
+
+    p = tmp_path / "boundary_results.json"
+    p.write_text(content, encoding="utf-8")
+    assert floss.utils.detect_file_type(p) is floss.utils.FileType.RESULTS
+
+
+def test_detect_file_type_rejects_binary_with_nul_bytes(tmp_path):
+    payload = b'{"analysis": {}, "metadata": {' + (b"a" * floss.utils._RESULTS_SNIFF_SIZE) + b'\x00"strings": {}}'
+    p = tmp_path / "fake.bin"
+    p.write_bytes(payload)
+    assert floss.utils.detect_file_type(p) is floss.utils.FileType.UNSUPPORTED
+
+
 def test_filter_string_len_filters_language_and_layout():
     """-n on a loaded document must prune language and layout strings too."""
     from floss.results import (
