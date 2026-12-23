@@ -413,9 +413,11 @@ def filter_functions(results: ResultDocument, functions: List[int]) -> None:
     results.strings.tight_strings = [f for f in results.strings.tight_strings if f.function in functions]
     results.strings.decoded_strings = [f for f in results.strings.decoded_strings if f.decoding_routine in functions]
 
-    results.analysis.functions.analyzed_stack_strings = len(results.strings.stack_strings)
-    results.analysis.functions.analyzed_tight_strings = len(results.strings.tight_strings)
-    results.analysis.functions.analyzed_decoded_strings = len(results.strings.decoded_strings)
+    # these count functions, not strings. every emulated function has a decoding score;
+    # for stack and tight strings the document only records functions that produced strings.
+    results.analysis.functions.analyzed_stack_strings = len({s.function for s in results.strings.stack_strings})
+    results.analysis.functions.analyzed_tight_strings = len({s.function for s in results.strings.tight_strings})
+    results.analysis.functions.analyzed_decoded_strings = len(filtered_scores)
 
 
 def filter_string_len(results: ResultDocument, min_length: int) -> None:
