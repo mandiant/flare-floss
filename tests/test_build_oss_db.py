@@ -17,6 +17,7 @@ import json
 import logging
 import pathlib
 
+import floss.tags.oss
 import scripts.tags.build_oss_db as build_oss_db
 from floss.tags import data_root
 
@@ -147,22 +148,36 @@ def test_parse_counts_none_path_counts_as_an_object():
 # ---------------------------------------------------------------------------
 
 
-def test_parse_emits_string_and_synthetic_function_name_entries():
+def test_parse_emits_only_string_entries_not_function_names():
     jh = "\n".join(
         [
             _row("a.c", "foo", "string", "hello"),
             _row("b.c", "bar", "string", "baz"),
+            _row("c.c", "??@046b1d031e8a0e38b8bd3217116cd4f9@", "number", "0x00001234"),
+            _row("d.c", "?dtor$0@?0??fn@ns@@YAXXZ@4HA", "api", "printf"),
+            _row("e.c", "sub_2000c081", "function_name", "sub_2000c081"),
         ]
     )
     result = build_oss_db.Converter().parse(jh, "lib", "1.0")
     strings = {e["string"] for e in result.entries}
-    # Two real strings plus the two synthesized function-name entries.
-    assert strings == {"hello", "baz", "foo", "bar"}
-    # All entries carry the library/version passed in.
+    # Only real string features are emitted; function names are metadata only.
+    assert strings == {"hello", "baz"}
+    assert result.num_objects == 5
+    assert result.num_functions == 5
     for e in result.entries:
         assert e["library_name"] == "lib"
         assert e["library_version"] == "1.0"
         assert e["line_number"] is None
+
+
+def test_parse_preserves_string_literal_matching_function_name():
+    # Legitimate __func__ string literals emitted as type == "string" stay.
+    jh = _row("a.c", "ssl_init", "string", "ssl_init")
+    result = build_oss_db.Converter().parse(jh, "lib", "1.0")
+    assert len(result.entries) == 1
+    assert result.entries[0]["string"] == "ssl_init"
+    assert result.entries[0]["file_path"] == "a.c"
+    assert result.entries[0]["function_name"] == "ssl_init"
 
 
 def test_parse_dedup_collapses_identical_strings_by_default():
@@ -176,7 +191,7 @@ def test_parse_dedup_collapses_identical_strings_by_default():
     assert sum(1 for e in result.entries if e["string"] == "hello") == 1
 
 
-def test_parse_dedup_false_keeps_all_rows():
+def test_parse_dedup_false_keeps_all_string_rows():
     jh = "\n".join(
         [
             _row("a.c", "foo", "string", "hello"),
@@ -185,46 +200,27 @@ def test_parse_dedup_false_keeps_all_rows():
     )
     converter = build_oss_db.Converter(deduplicate=False)
     result = converter.parse(jh, "lib", "1.0")
-    # 2 string rows + 1 synthetic function-name row for "foo"
-    # (synthetic rows are deduped by their function_name, not affected by deduplicate).
-    assert len(result.entries) == 3
+    assert len(result.entries) == 2
     assert sum(1 for e in result.entries if e["string"] == "hello") == 2
 
 
-def test_parse_dedup_false_keeps_all_function_name_rows():
-    # Two distinct function_name rows on different functions, with deduplicate off,
-    # should all be retained (no dedup of the synthetic entries either).
+def test_parse_filters_vcpkg_build_paths_and_keeps_normal_paths():
     jh = "\n".join(
         [
-            _row("a.c", "foo", "string", "hello"),
-            _row("a.c", "bar", "string", "world"),
+            _row("a.c", "fn", "string", r"C:\vcpkg\buildtrees\sail\src\v1.4.0-abc.clean\src\image.cpp"),
+            _row("a.c", "fn", "string", r"C:\Exclusions\vcpkg\buildtrees\openssl\x64-windows-static-rel\err.h"),
+            _row("a.c", "fn", "string", r"\C:\vcpkg\buildtrees\libhv\src\v1.3.4-abc.clean\base\hmain.c"),
+            _row("a.c", "fn", "string", r"xclusions\vcpkg\buildtrees\cryptopp\rijndael_simd.cpp"),
+            _row("a.c", "fn", "string", r"C:\vcpkg\installed\x64-windows-static\include\boost/system/result.hpp"),
+            _row("a.c", "fn", "string", "file://C:/vcpkg/packages/libxml2_x64-windows-static/etc/xml/catalog"),
+            _row("a.c", "fn", "string", "Build type: VCPKG"),
+            _row("a.c", "fn", "string", r"C:\my.cnf"),
+            _row("a.c", "fn", "string", r"C:\Program Files\OpenSSL\bin"),
         ]
     )
-    converter = build_oss_db.Converter(deduplicate=False)
-    result = converter.parse(jh, "lib", "1.0")
-    # 2 string rows + 2 synthetic function-name rows (foo, bar)
-    assert len(result.entries) == 4
-    strings = sorted(e["string"] for e in result.entries)
-    assert strings == ["bar", "foo", "hello", "world"]
-
-
-def test_parse_emit_function_names_false_skips_synthetic_entries():
-    jh = _row("a.c", "foo", "string", "hello")
-    converter = build_oss_db.Converter(emit_function_names=False)
-    result = converter.parse(jh, "lib", "1.0")
-    assert len(result.entries) == 1
-    assert result.entries[0]["string"] == "hello"
-    assert result.num_functions == 1  # counts are still tracked
-
-
-def test_parse_explicit_function_name_row_is_not_duplicated():
-    jh = _row("a.c", "foo", "function_name", "fn_x")
     result = build_oss_db.Converter().parse(jh, "lib", "1.0")
-    # The explicit function_name row should appear once, and "fn_x" should
-    # NOT be re-emitted as a synthetic entry.
-    fn_entries = [e for e in result.entries if e["string"] == "fn_x"]
-    assert len(fn_entries) == 1
-    assert fn_entries[0]["function_name"] == "fn_x"
+    strings = {e["string"] for e in result.entries}
+    assert strings == {"Build type: VCPKG", r"C:\my.cnf", r"C:\Program Files\OpenSSL\bin"}
 
 
 # ---------------------------------------------------------------------------
@@ -354,6 +350,31 @@ def test_load_existing_entries_handles_empty_file(tmp_path):
     assert build_oss_db.load_existing_entries(path) == []
 
 
+def test_load_existing_entries_filters_vcpkg_build_paths(tmp_path):
+    path = tmp_path / "lib.jsonl.gz"
+    entries = [
+        build_oss_db.make_db_entry("hello", "lib", "1.0", "f.c", "fn"),
+        build_oss_db.make_db_entry(
+            r"C:\vcpkg\buildtrees\openssl\x64-windows-static-rel\err.h", "lib", "1.0", "f.c", "fn"
+        ),
+        build_oss_db.make_db_entry(
+            r"C:\vcpkg\installed\x64-windows-static\include\boost/system/result.hpp", "lib", "1.0", "f.c", "fn"
+        ),
+        build_oss_db.make_db_entry(
+            "file://C:/vcpkg/packages/libxml2_x64-windows-static/etc/xml/catalog", "lib", "1.0", "f.c", "fn"
+        ),
+        build_oss_db.make_db_entry("Build type: VCPKG", "lib", "1.0", "f.c", "fn"),
+        build_oss_db.make_db_entry(r"C:\my.cnf", "lib", "1.0", "f.c", "fn"),
+    ]
+    _write_gz_jsonl(path, entries)
+
+    filtered = build_oss_db.load_existing_entries(path)
+    assert [e["string"] for e in filtered] == ["hello", "Build type: VCPKG", r"C:\my.cnf"]
+
+    unfiltered = build_oss_db.load_existing_entries(path, filter_build_paths=False)
+    assert len(unfiltered) == len(entries)
+
+
 # ---------------------------------------------------------------------------
 # merge_entries
 # ---------------------------------------------------------------------------
@@ -463,7 +484,6 @@ def _make_config(output_dir, libraries, *, continue_on_error=False):
         vcpkg_root=None,
         jh_path=None,
         lancelot_dir=None,
-        emit_function_names=True,
         deduplicate=True,
         continue_on_error=continue_on_error,
     )
@@ -927,3 +947,48 @@ def test_run_build_leaves_unchanged_database_untouched(tmp_path):
     assert converter.write_calls == []
     assert path.read_bytes() == before
     assert "No entry-level changes detected" in (tmp_path / "build_diff.txt").read_text(encoding="utf-8")
+
+
+def test_run_build_scrubs_stale_vcpkg_build_paths_from_existing_db(tmp_path):
+    stale_path = r"C:\vcpkg\buildtrees\zlib\src\v1.3.1.clean\deflate.c"
+    existing = [
+        build_oss_db.make_db_entry("hello-from-zlib", "zlib", "1.0#1", "f.c", "fn_zlib"),
+        build_oss_db.make_db_entry(stale_path, "zlib", "1.0#1", "f.c", "fn_zlib"),
+    ]
+    path = tmp_path / "zlib.jsonl.gz"
+    _write_gz_jsonl(path, existing)
+
+    converter = _RecordingConverter()
+    rc = build_oss_db.run_build(
+        _make_config(tmp_path, ["zlib"]),
+        _FakeVcpkg(),  # type: ignore[arg-type]
+        _FakeJH(),  # type: ignore[arg-type]
+        converter,
+        build_library_fn=_stub_build_library,
+    )
+
+    assert rc == 0
+    assert converter.write_calls == [path]
+    rewritten = _read_gz_jsonl(path)
+    assert [e["string"] for e in rewritten] == ["hello-from-zlib"]
+    diff_text = (tmp_path / "build_diff.txt").read_text(encoding="utf-8")
+    assert "## zlib" in diff_text
+    assert "- C:\\\\vcpkg\\\\buildtrees\\\\zlib" in diff_text
+
+
+def test_shipped_oss_databases_have_no_missing_file_paths_or_build_paths():
+    db_paths = sorted(set(SAMPLE_DB_PATH.glob("*.jsonl.gz")) | set(floss.tags.oss.DEFAULT_PATHS))
+    assert db_paths
+
+    for path in db_paths:
+        db = floss.tags.oss.OpenSourceStringDatabase.from_file(path)
+        assert len(db) > 0, f"{path.name} is empty"
+
+        rows = build_oss_db.load_existing_entries(path, filter_build_paths=False)
+        assert len(rows) > 0, f"{path.name} has no raw rows"
+
+        missing_file_path = [row for row in rows if row["file_path"] is None]
+        assert not missing_file_path, f"{path.name} has {len(missing_file_path)} row(s) with file_path=None"
+
+        build_paths = [row for row in rows if build_oss_db.is_vcpkg_build_path(row["string"])]
+        assert not build_paths, f"{path.name} has {len(build_paths)} row(s) with vcpkg build paths"
