@@ -7,6 +7,12 @@ on:
 
   # Allow manual runs from the Actions tab.
   workflow_dispatch:
+    inputs:
+      force_rebuild:
+        description: 'Rebuild all libraries even if their vcpkg port version is already in the database'
+        required: false
+        type: boolean
+        default: false
 
 # Cancel any in-progress run when a newer one starts.
 concurrency:
@@ -30,39 +36,62 @@ jobs:
           lfs: true
 
       - name: Checkout lancelot
+        id: checkout-lancelot
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           repository: williballenthin/lancelot
           path: lancelot
-          lfs: true
 
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
 
+      - name: Cache jh binary
+        id: cache-jh
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: lancelot/target/release/jh.exe
+          key: ${{ runner.os }}-jh-${{ steps.checkout-lancelot.outputs.commit }}
+
       - name: Set up Rust
+        if: steps.cache-jh.outputs.cache-hit != 'true'
         uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772 # v1
         with:
           toolchain: stable
 
       - name: Build jh
+        if: steps.cache-jh.outputs.cache-hit != 'true'
         run: |
-          cargo build --release -p lancelot-bin
+          cargo build --release -p lancelot-bin --bin jh
         working-directory: lancelot
 
-      - name: Install flare-floss
-        run: |
-          pip install -e .
-        working-directory: flare-floss
+      - name: Cache vcpkg binary artifacts
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ${{ runner.temp }}\vcpkg-cache
+          key: ${{ runner.os }}-vcpkg-release-${{ hashFiles('flare-floss/floss/tags/data/oss/libraries.json', 'flare-floss/scripts/tags/triplets/x64-windows-static.cmake') }}-${{ github.run_id }}
+          restore-keys: |
+            ${{ runner.os }}-vcpkg-release-${{ hashFiles('flare-floss/floss/tags/data/oss/libraries.json', 'flare-floss/scripts/tags/triplets/x64-windows-static.cmake') }}-
+            ${{ runner.os }}-vcpkg-release-
 
       - name: Build OSS databases
+        env:
+          VCPKG_DEFAULT_BINARY_CACHE: ${{ runner.temp }}\vcpkg-cache
+          VCPKG_BINARY_SOURCES: default,rw
         run: |
+          New-Item -ItemType Directory -Force -Path $env:VCPKG_DEFAULT_BINARY_CACHE | Out-Null
+          $extraArgs = @()
+          if ("${{ inputs.force_rebuild }}" -ne "true") {
+            $extraArgs += "--skip-unchanged"
+          }
           python scripts/tags/build_oss_db.py `
             --config floss\tags\data\oss\libraries.json `
             --jh-path ..\lancelot\target\release\jh.exe `
             --output-dir floss\tags\data\oss `
-            --continue-on-error
+            --overlay-triplets scripts\tags\triplets `
+            --continue-on-error `
+            @extraArgs
         working-directory: flare-floss
 
       - name: Show metrics summary

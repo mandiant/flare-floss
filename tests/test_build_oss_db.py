@@ -927,3 +927,120 @@ def test_run_build_leaves_unchanged_database_untouched(tmp_path):
     assert converter.write_calls == []
     assert path.read_bytes() == before
     assert "No entry-level changes detected" in (tmp_path / "build_diff.txt").read_text(encoding="utf-8")
+
+
+# ---------------------------------------------------------------------------
+# Vcpkg.get_port_version / overlay_triplets / --skip-unchanged
+# ---------------------------------------------------------------------------
+
+
+def _make_fake_vcpkg_root(tmp_path: pathlib.Path, manifests: dict) -> build_oss_db.Vcpkg:
+    exe = tmp_path / "vcpkg"
+    exe.write_text("", encoding="utf-8")
+    for lib, content in manifests.items():
+        port_dir = tmp_path / "ports" / lib
+        port_dir.mkdir(parents=True, exist_ok=True)
+        (port_dir / "vcpkg.json").write_text(json.dumps(content), encoding="utf-8")
+    return build_oss_db.Vcpkg(tmp_path)
+
+
+def test_get_port_version_reads_all_version_fields(tmp_path):
+    vcpkg = _make_fake_vcpkg_root(
+        tmp_path,
+        {
+            "zlib": {"name": "zlib", "version": "1.4"},
+            "apr": {"name": "apr", "version-semver": "1.7.6", "port-version": 1},
+            "zyre": {"name": "zyre", "version-date": "2025-06-25", "port-version": 0},
+            "legacy": {"name": "legacy", "version-string": "2.0-rc1", "port-version": 3},
+        },
+    )
+    assert vcpkg.get_port_version("zlib") == "1.4"
+    assert vcpkg.get_port_version("apr") == "1.7.6#1"
+    assert vcpkg.get_port_version("zyre") == "2025-06-25"
+    assert vcpkg.get_port_version("legacy") == "2.0-rc1#3"
+    assert vcpkg.get_port_version("nonexistent") is None
+
+
+def test_vcpkg_install_passes_overlay_triplets(tmp_path, monkeypatch):
+    vcpkg = _make_fake_vcpkg_root(tmp_path, {})
+    recorded = []
+
+    def fake_run(cmd, **kwargs):
+        recorded.append(cmd)
+
+    monkeypatch.setattr(build_oss_db, "run", fake_run)
+    overlay = tmp_path / "triplets"
+
+    vcpkg.install("zlib", "x64-windows-static")
+    vcpkg.install("zlib", "x64-windows-static", overlay_triplets=overlay)
+
+    assert recorded[0] == [str(vcpkg.exe), "install", "zlib:x64-windows-static"]
+    assert recorded[1] == [
+        str(vcpkg.exe),
+        "install",
+        "zlib:x64-windows-static",
+        f"--overlay-triplets={overlay}",
+    ]
+
+
+def test_run_build_skip_unchanged_skips_matching_port_versions(tmp_path):
+    out_dir = tmp_path / "out"
+    out_dir.mkdir()
+    vcpkg_dir = tmp_path / "vcpkg_root"
+    vcpkg_dir.mkdir()
+
+    # Existing DB for zlib already has version 1.4; expat only has 2.9.0.
+    _write_gz_jsonl(
+        out_dir / "zlib.jsonl.gz",
+        [build_oss_db.make_db_entry("zlib-existing", "zlib", "1.4", "z.c", "zfn")],
+    )
+    _write_gz_jsonl(
+        out_dir / "expat.jsonl.gz",
+        [build_oss_db.make_db_entry("expat-old", "expat", "2.9.0", "e.c", "efn")],
+    )
+    zlib_before = (out_dir / "zlib.jsonl.gz").read_bytes()
+
+    vcpkg = _make_fake_vcpkg_root(
+        vcpkg_dir,
+        {
+            "zlib": {"name": "zlib", "version": "1.4"},
+            "expat": {"name": "expat", "version": "2.11.0"},
+            "lz4": {"name": "lz4", "version": "1.11.1"},
+        },
+    )
+
+    rebuilt = []
+
+    def tracking_build(library, config, vcpkg_inst, jh, converter):
+        rebuilt.append(library)
+        return _stub_build_library(library, config, vcpkg_inst, jh, converter)
+
+    config = build_oss_db.BuildConfig(
+        triplet="x64-windows-static",
+        compiler="msvc143",
+        profile="release",
+        libraries=["zlib", "expat", "lz4"],
+        output_dir=out_dir,
+        vcpkg_root=vcpkg_dir,
+        jh_path=None,
+        lancelot_dir=None,
+        skip_unchanged=True,
+    )
+
+    rc = build_oss_db.run_build(
+        config,
+        vcpkg,
+        _FakeJH(),  # type: ignore[arg-type]
+        build_oss_db.Converter(),
+        build_library_fn=tracking_build,
+    )
+
+    assert rc == 0
+    assert rebuilt == ["expat", "lz4"]
+    assert (out_dir / "zlib.jsonl.gz").read_bytes() == zlib_before
+    metrics = json.loads((out_dir / "build_metrics.json").read_text(encoding="utf-8"))
+    by_lib = {m["library"]: m for m in metrics["libraries"]}
+    assert by_lib["zlib"]["version"] == "1.4"
+    assert by_lib["zlib"]["total_entries"] == 1
+    assert metrics["successful"] == 3
+    assert metrics["failed"] == 0
