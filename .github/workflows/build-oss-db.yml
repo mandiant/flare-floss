@@ -56,7 +56,7 @@ jobs:
 
       - name: Set up Rust
         if: steps.cache-jh.outputs.cache-hit != 'true'
-        uses: dtolnay/rust-toolchain@6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772 # v1
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
         with:
           toolchain: stable
 
@@ -79,10 +79,11 @@ jobs:
         env:
           VCPKG_DEFAULT_BINARY_CACHE: ${{ runner.temp }}\vcpkg-cache
           VCPKG_BINARY_SOURCES: default,rw
+          FORCE_REBUILD: ${{ inputs.force_rebuild }}
         run: |
           New-Item -ItemType Directory -Force -Path $env:VCPKG_DEFAULT_BINARY_CACHE | Out-Null
           $extraArgs = @()
-          if ("${{ inputs.force_rebuild }}" -ne "true") {
+          if ($env:FORCE_REBUILD -ne "true") {
             $extraArgs += "--skip-unchanged"
           }
           python scripts/tags/build_oss_db.py `
