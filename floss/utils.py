@@ -330,7 +330,7 @@ def extract_strings(buffer: bytes, min_length: int, exclude: Optional[Set[str]] 
     if len(buffer) < min_length:
         return
 
-    for s in floss.strings.extract_ascii_unicode_strings(buffer):
+    for s in floss.strings.extract_ascii_unicode_strings(buffer, min_length):
         if len(s.string) > MAX_STRING_LENGTH:
             continue
 

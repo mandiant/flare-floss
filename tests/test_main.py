@@ -118,6 +118,34 @@ def test_main_without_static_strings_still_deobfuscates(scfile, capsys):
     assert "Invalid data received!" in {s["string"] for s in doc["strings"]["stack_strings"]}
 
 
+# i386 shellcode that writes "cmd" to the stack byte by byte and passes it to a call
+SHORT_STACKSTRING_SC32 = bytes.fromhex(
+    "55"  # push ebp
+    "89e5"  # mov ebp, esp
+    "83ec10"  # sub esp, 0x10
+    "c645f863"  # mov byte [ebp-8], 'c'
+    "c645f96d"  # mov byte [ebp-7], 'm'
+    "c645fa64"  # mov byte [ebp-6], 'd'
+    "c645fb00"  # mov byte [ebp-5], 0
+    "8d45f8"  # lea eax, [ebp-8]
+    "50"  # push eax
+    "e805000000"  # call sub
+    "83c404"  # add esp, 4
+    "c9"  # leave
+    "c3"  # ret
+    "c3"  # sub: ret
+)
+
+
+def test_main_reports_stack_strings_shorter_than_four_with_min_length(tmp_path, capsys):
+    path = tmp_path / "short-stackstring.bin"
+    path.write_bytes(SHORT_STACKSTRING_SC32)
+
+    assert floss.main.main([str(path), "-j", "-q", "--format", "sc32", "-n", "3"]) == 0
+    doc = json.loads(capsys.readouterr().out)
+    assert [s["string"] for s in doc["strings"]["stack_strings"]] == ["cmd"]
+
+
 def test_analyze_does_not_mutate_caller_analysis(empty_file):
     analysis = Analysis()
     analyze(Options(sample=empty_file, min_length=4, analysis=analysis))

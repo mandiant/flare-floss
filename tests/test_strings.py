@@ -15,6 +15,7 @@
 import mmap
 import tempfile
 
+from floss.utils import extract_strings
 from floss.results import StaticString, StringEncoding
 from floss.strings import buf_filled_with, extract_ascii_strings, extract_unicode_strings
 
@@ -114,3 +115,10 @@ def test_extract_unicode_strings():
     strings = list(extract_unicode_strings(buf))
     assert len(strings) == 1
     assert strings[0] == StaticString("Valid", 8, StringEncoding.UTF16LE)
+
+
+def test_extract_strings_honors_min_length_below_four():
+    # used for stack, tight and decoded strings; -n 3 must find 3-character strings there too
+    buf = b"\x00cmd\x00\x00" + "dir".encode("utf-16le") + b"\x00\x00"
+    found = [(s.string, s.encoding) for s in extract_strings(buf, 3)]
+    assert found == [("cmd", StringEncoding.ASCII), ("dir", StringEncoding.UTF16LE)]
