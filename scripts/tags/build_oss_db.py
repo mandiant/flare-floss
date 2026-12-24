@@ -49,8 +49,6 @@ import subprocess
 from typing import Set, Dict, List, Tuple, Callable, Optional
 from dataclasses import dataclass
 
-from floss.tags import data_root
-
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
@@ -79,6 +77,13 @@ class BuildConfig:
     emit_function_names: bool = True
     deduplicate: bool = True
     continue_on_error: bool = False
+    overlay_triplets: Optional[pathlib.Path] = None
+    skip_unchanged: bool = False
+
+
+def _default_output_dir() -> pathlib.Path:
+    """Resolve floss/tags/data/oss without importing floss.tags runtime dependencies."""
+    return pathlib.Path(__file__).resolve().parents[2] / "floss" / "tags" / "data" / "oss"
 
 
 def make_db_entry(
@@ -205,17 +210,55 @@ class Vcpkg:
         # The executable normally lives at <vcpkg-root>/vcpkg.
         return self.exe.parent.resolve()
 
-    def install(self, library: str, triplet: str) -> None:
+    def install(
+        self,
+        library: str,
+        triplet: str,
+        overlay_triplets: Optional[pathlib.Path] = None,
+    ) -> None:
         """Install a library for the given triplet."""
         spec = f"{library}:{triplet}"
+        cmd = [str(self.exe), "install", spec]
+        if overlay_triplets is not None:
+            cmd.append(f"--overlay-triplets={overlay_triplets}")
         logger.info("vcpkg install %s", spec)
         try:
-            run([str(self.exe), "install", spec])
+            run(cmd)
         except subprocess.CalledProcessError as exc:
             output = (exc.stdout or "") + (exc.stderr or "")
             if "is only supported on" in output:
                 raise UnsupportedPlatformError(f"{spec} is not supported on this platform") from exc
             raise
+
+    def get_port_version(self, library: str) -> Optional[str]:
+        """Return the vcpkg port version string from ports/<library>/vcpkg.json, or None.
+
+        Matches the format reported by ``vcpkg list`` (e.g. ``1.7.6#1`` or ``2.11.0``).
+        """
+        manifest = self.root / "ports" / library / "vcpkg.json"
+        if not manifest.exists():
+            return None
+        try:
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            logger.debug("could not read vcpkg port manifest %s: %s", manifest, exc)
+            return None
+        if not isinstance(data, dict):
+            return None
+
+        version: Optional[str] = None
+        for key in ("version", "version-semver", "version-date", "version-string"):
+            val = data.get(key)
+            if isinstance(val, str) and val.strip():
+                version = val.strip()
+                break
+        if not version:
+            return None
+
+        port_version = data.get("port-version", 0)
+        if isinstance(port_version, int) and port_version > 0:
+            return f"{version}#{port_version}"
+        return version
 
     def get_installed_version(self, library: str, triplet: str) -> str:
         """Return the installed version string (e.g. '3.0.7#1')."""
@@ -482,7 +525,10 @@ def build_library(
     entries: List[dict] = []
 
     try:
-        vcpkg.install(library, config.triplet)
+        if config.overlay_triplets is not None:
+            vcpkg.install(library, config.triplet, overlay_triplets=config.overlay_triplets)
+        else:
+            vcpkg.install(library, config.triplet)
         version = vcpkg.get_installed_version(library, config.triplet)
         metrics.version = version
 
@@ -933,8 +979,33 @@ def run_build(
 
     metrics: List[LibraryMetrics] = []
     per_library_new: Dict[str, List[dict]] = {}
+    skipped_libraries: Set[str] = set()
     failed = False
     for library in config.libraries:
+        if config.skip_unchanged:
+            existing_path = config.output_dir / f"{library}.jsonl.gz"
+            port_version = vcpkg.get_port_version(library)
+            if port_version and existing_path.exists():
+                existing = load_existing_entries(existing_path)
+                existing_versions = {e.get("library_version") for e in existing}
+                if port_version in existing_versions:
+                    logger.info(
+                        "%s: port version %s already present in %s; skipping rebuild",
+                        library,
+                        port_version,
+                        existing_path.name,
+                    )
+                    metrics.append(
+                        LibraryMetrics(
+                            library=library,
+                            version=port_version,
+                            triplet=config.triplet,
+                            total_entries=len(existing),
+                        )
+                    )
+                    skipped_libraries.add(library)
+                    continue
+
         metric, entries = build_library_fn(library, config, vcpkg, jh, converter)
         metrics.append(metric)
         # Even on error, preserve any partial entries so they aren't lost.
@@ -981,6 +1052,8 @@ def run_build(
     # Write rebuilt libraries, update their metrics, and collect entry diffs.
     library_diffs: List[LibraryDiff] = []
     for metric in metrics:
+        if metric.library in skipped_libraries:
+            continue
         if metric.error:
             logger.warning("%s: skipping database write due to build error", metric.library)
             continue
@@ -1101,7 +1174,7 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser.add_argument(
         "--output-dir",
         type=pathlib.Path,
-        default=data_root() / "oss",
+        default=_default_output_dir(),
         help="directory for generated .jsonl.gz files and metrics",
     )
     parser.add_argument(
@@ -1109,6 +1182,17 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         type=pathlib.Path,
         default=os.environ.get("VCPKG_ROOT", None),
         help="vcpkg installation root",
+    )
+    parser.add_argument(
+        "--overlay-triplets",
+        type=pathlib.Path,
+        default=None,
+        help="optional vcpkg overlay triplets directory (e.g. for release-only builds)",
+    )
+    parser.add_argument(
+        "--skip-unchanged",
+        action="store_true",
+        help="skip libraries whose vcpkg port version is already present in their existing .jsonl.gz",
     )
     parser.add_argument(
         "--jh-path",
@@ -1162,6 +1246,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         emit_function_names=not args.no_function_names,
         deduplicate=not args.no_deduplicate,
         continue_on_error=args.continue_on_error,
+        overlay_triplets=args.overlay_triplets.resolve() if args.overlay_triplets else None,
+        skip_unchanged=args.skip_unchanged,
     )
 
     logger.info("configuration: %s", config)
