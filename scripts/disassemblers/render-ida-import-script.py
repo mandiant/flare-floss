@@ -49,6 +49,9 @@ def render_ida_script(result_document: ResultDocument) -> str:
     """
     Create IDAPython script contents for IDB file annotations.
     """
+    file_path = base64.b64encode(result_document.metadata.file_path.encode("utf-8")).decode("ascii")
+    file_path = 'base64.b64decode("%s").decode("utf-8")' % file_path
+
     main_commands = []
     for ds in result_document.strings.decoded_strings:
         if ds.string != "":
@@ -116,7 +119,7 @@ def AppendLvarComment(fva, frame_offset, s, repeatable=False):
 
 
 def main():
-    print('Annotating %d strings from FLOSS for %s')
+    print('Annotating %d strings from FLOSS for %%s' %% (%s))
     %s
     ida_kernwin.refresh_idaview_anyway()
 
@@ -126,7 +129,7 @@ if __name__ == "__main__":
         len(result_document.strings.decoded_strings)
         + len(result_document.strings.stack_strings)
         + len(result_document.strings.tight_strings),
-        result_document.metadata.file_path,
+        file_path,
         "\n    ".join(main_commands),
     )
     return script_content
