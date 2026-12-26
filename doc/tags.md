@@ -74,6 +74,31 @@ carries a highlight tag (such as `#capa` from the expert rules), which is
 preserved. This is a fast way to hide boilerplate and focus on distinctive
 strings.
 
+## Layout tags
+
+`#code`, `#reloc`, and `#decoded` depend on where a string sits in the file, not
+on its text:
+
+- `#decoded`: the string is inside a PE or ELF that FLOSS XOR-decoded.
+- `#reloc`: the string overlaps the PE base relocation directory or an ELF
+  `SHT_REL`/`SHT_RELA` section.
+- `#code`: the string overlaps bytes that are probably instructions. The tag is
+  meant to hide printable runs of instruction bytes, such as `D$XHcD$(HcL$(L`.
+  - PE: the instructions of the functions lancelot recovers. lancelot also
+    starts functions at addresses referenced by operands, which inside `.text`
+    are often strings and tables (Delphi `CODE`, VB6, MSVC binaries that merge
+    `.rdata` into `.text`). An uncalled function that decodes two zero bytes
+    (`add byte ptr [eax/rax], al`) within the first 256 bytes of its entry
+    point (before any `ud2` trap in the same block) is treated as data, and its
+    instructions are not tagged `#code` unless another function reaches them.
+  - ELF with section headers: the `SHF_EXECINSTR` sections.
+  - ELF without section headers: executable `PT_LOAD` segments. When such a
+    segment also maps the ELF header (the classic layout, where headers,
+    `.dynstr`, and `.rodata` share the segment with the code), non-code regions
+    known from the program headers (ELF/program headers, `PT_INTERP`, `PT_NOTE`,
+    `PT_GNU_EH_FRAME`, and `DT_STRTAB`) and NUL-bounded C strings (or long
+    NUL-terminated strings) are excluded from `#code`.
+
 ## Where tags come from
 
 Tagging is implemented in [`floss/tags/`](../floss/tags/):

@@ -17,15 +17,18 @@
 from __future__ import annotations
 
 import io
+import re
 import logging
 from typing import Any, Dict, List, Tuple, Iterable, Optional, Sequence
 
+from elftools.elf.dynamic import DynamicSegment
 from elftools.elf.elffile import ELFFile
 from elftools.elf.sections import Section
 from elftools.elf.constants import P_FLAGS, SH_FLAGS
 from elftools.common.exceptions import ELFError
 
 from floss.ranges import Range, Slice, OffsetRanges, merge_overlapping_ranges
+from floss.strings import ASCII_BYTE, extract_unicode_strings
 from floss.layout.base import Layout, ELFLayout, Structure, SectionLayout, SegmentLayout
 from floss.layout.types import Tag, ExtractedString
 
@@ -135,6 +138,112 @@ def get_relocations_elf(slice_: Slice, elf: ELFFile) -> List[Tuple[int, int]]:
     return merge_overlapping_ranges(ranges)
 
 
+# printable text, including line breaks, as in "HTTP/1.1\r\nHost: %s\r\n"
+TEXT_RE = re.compile(rb"[%s\r\n]{4,}" % ASCII_BYTE)
+
+# Minimum length for a NUL-terminated printable run NOT preceded by NUL to be
+# treated as non-code in a classic ELF PF_X segment. Requiring a leading NUL for
+# shorter runs filters out x86/ARM immediates and displacements (which follow
+# non-NUL opcodes), while >= 12 still catches unpreceded strings (e.g. first
+# string in .rodata) without tripping on 8-byte movabs immediates.
+UNPRECEDED_TEXT_MIN_LEN = 12
+
+
+def _get_phdr_noncode_ranges(elf: ELFFile, seg_offset: int, seg_vaddr: int, seg_size: int) -> List[Tuple[int, int]]:
+    """
+    Return exact non-code half-open ranges ``[start, end)`` relative to ``seg_offset``
+    that are identified by the ELF file/program headers alone (no section headers needed).
+    """
+    ranges: List[Tuple[int, int]] = []
+
+    ehsize = elf.header.get("e_ehsize", 0)
+    if seg_offset == 0 and ehsize > 0:
+        ranges.append((0, min(seg_size, ehsize)))
+
+    phoff = elf.header.get("e_phoff", 0)
+    phsize = elf.header.get("e_phentsize", 0) * elf.header.get("e_phnum", 0)
+    if phsize > 0 and seg_offset <= phoff < seg_offset + seg_size:
+        rel = phoff - seg_offset
+        ranges.append((rel, min(seg_size, rel + phsize)))
+
+    strtab_va: Optional[int] = None
+    strtab_size: Optional[int] = None
+
+    for i in range(elf.num_segments()):
+        try:
+            segment = elf.get_segment(i)
+            header = segment.header
+        except Exception:
+            continue
+
+        ptype = header["p_type"]
+        if ptype in ("PT_INTERP", "PT_NOTE", "PT_GNU_EH_FRAME"):
+            off = header["p_offset"]
+            sz = header["p_filesz"]
+            if sz > 0 and seg_offset <= off < seg_offset + seg_size:
+                rel = off - seg_offset
+                ranges.append((rel, min(seg_size, rel + sz)))
+        elif ptype == "PT_DYNAMIC" and isinstance(segment, DynamicSegment):
+            try:
+                for tag in segment.iter_tags():
+                    if tag.entry.d_tag == "DT_STRTAB":
+                        strtab_va = tag.entry.d_val
+                    elif tag.entry.d_tag == "DT_STRSZ":
+                        strtab_size = tag.entry.d_val
+            except Exception:
+                continue
+
+    if strtab_va is not None and strtab_size and strtab_size > 0:
+        if seg_vaddr <= strtab_va < seg_vaddr + seg_size:
+            rel = strtab_va - seg_vaddr
+            ranges.append((rel, min(seg_size, rel + strtab_size)))
+
+    return ranges
+
+
+def get_text_segment_code_ranges(
+    elf: ELFFile, data: bytes, offset: int, vaddr: int, size: int
+) -> List[Tuple[int, int]]:
+    """
+    Estimate code ranges in a classic (offset-0) PF_X segment when section headers are absent.
+
+    Without section headers, the executable segment of the classic ELF layout maps the ELF/program
+    headers, PT_INTERP, PT_NOTE, .dynstr, the code, and .rodata together. Exact non-code regions
+    known from the program headers are excluded first, along with NUL-terminated printable strings
+    that are either preceded by NUL (matching C string tables while avoiding x86/ARM immediates)
+    or at least ``UNPRECEDED_TEXT_MIN_LEN`` characters long.
+
+    Returns inclusive ranges relative to the ELF file.
+    """
+    buf = data[offset : offset + size]
+    excluded: List[Tuple[int, int]] = _get_phdr_noncode_ranges(elf, offset, vaddr, len(buf))
+
+    for m in TEXT_RE.finditer(buf):
+        start, end = m.start(), m.end()
+        if buf[end : end + 1] != b"\x00":
+            continue
+        if start == 0 or buf[start - 1 : start] == b"\x00" or (end - start) >= UNPRECEDED_TEXT_MIN_LEN:
+            excluded.append((start, end))
+
+    for s in extract_unicode_strings(buf, 4):
+        start = s.offset
+        end = start + 2 * len(s.string)
+        if buf[end : end + 2] != b"\x00\x00":
+            continue
+        if start < 2 or buf[start - 2 : start] == b"\x00\x00" or len(s.string) >= UNPRECEDED_TEXT_MIN_LEN:
+            excluded.append((start, end))
+
+    ranges: List[Tuple[int, int]] = []
+    cursor = 0
+    for start, end in sorted(excluded):
+        if start > cursor:
+            ranges.append((offset + cursor, offset + start - 1))
+        cursor = max(cursor, end)
+    if cursor < len(buf):
+        ranges.append((offset + cursor, offset + len(buf) - 1))
+    return ranges
+
+
 def collect_elf_structures(slice_: Slice, elf: ELFFile) -> Sequence[Structure]:
     structures: List[Structure] = []
 
@@ -201,6 +310,8 @@ def compute_elf_layout(slice_: Slice, xor_key: int | None) -> Layout:
     # For segments: PT_LOAD segments are main focus.
     # Also track executable parts (SHF_EXECINSTR or PF_X) for #code tagging.
     layout_elements: List[Tuple[int, int, str, bool]] = []  # (offset, size, name, is_exec)
+    # executable segments that also map the ELF header: classic text segments (offset, vaddr, size)
+    text_segments: List[Tuple[int, int, int]] = []
 
     use_sections = elf_has_valid_sections(elf, slice_.range.length)
     if use_sections:
@@ -264,6 +375,10 @@ def compute_elf_layout(slice_: Slice, xor_key: int | None) -> Layout:
                         "segment size %s out of range, truncating from 0x%x to 0x%x bytes", name, size_orig, size
                     )
 
+                if is_exec and offset == 0:
+                    text_segments.append((offset, segment_header["p_vaddr"], size))
+                    is_exec = False
+
                 layout_elements.append((offset, size, name, is_exec))
             except Exception as e:
                 logger.warning("failed to parse segment %d: %s", i, e)
@@ -276,6 +391,11 @@ def compute_elf_layout(slice_: Slice, xor_key: int | None) -> Layout:
         for offset, size, _name, is_exec in layout_elements
         if is_exec
     ]
+    for offset, vaddr, size in text_segments:
+        exec_ranges.extend(
+            (slice_.offset + start, slice_.offset + end)
+            for start, end in get_text_segment_code_ranges(elf, data, offset, vaddr, size)
+        )
     code_offsets = OffsetRanges.from_merged_ranges(merge_overlapping_ranges(exec_ranges))
 
     layout = ELFLayout(
