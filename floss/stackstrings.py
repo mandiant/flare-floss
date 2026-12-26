@@ -71,9 +71,17 @@ class StackstringContextMonitor(viv_utils.emulator_drivers.Monitor):
         # count of stack mov instructions in current basic block.
         # not guaranteed to grow greater than MIN_NUMBER_OF_MOVS.
         self._mov_count = 0
+        # VA of the instruction currently being emulated; used to record the call-site PC in apicall
+        self._last_pc: Optional[int] = None
+
+    def prehook(self, emu, op, startpc):
+        self._last_pc = startpc
 
     def apicall(self, emu, api, argv):
-        self.update_contexts(emu, emu.getProgramCounter())
+        # EmulatorDriver.handle_call executes the call opcode before invoking hooks, so
+        # emu.getProgramCounter() already points to the call target (or 0 for unresolved indirect calls).
+        pc = self._last_pc if self._last_pc is not None else emu.getProgramCounter()
+        self.update_contexts(emu, pc)
 
     # TODO remove va arg? see below
     def update_contexts(self, emu, va) -> None:

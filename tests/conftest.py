@@ -27,7 +27,6 @@ from floss.identify import (
     get_top_functions,
     get_functions_with_tightloops,
     find_decoding_function_features,
-    get_functions_without_tightloops,
 )
 from floss.pipeline import load_vw, select_functions, is_save_workspace_enabled
 
@@ -56,15 +55,17 @@ def extract_strings(vw):
     ):
         yield s_decoded.string
 
-    no_tightloop_functions = get_functions_without_tightloops(decoding_function_features)
+    tightloop_functions = get_functions_with_tightloops(decoding_function_features)
+    tight_strings = tightstrings.extract_tightstrings(vw, tightloop_functions, MIN_STRING_LENGTH, disable_progress=True)
+    tightstring_functions = {ts.function for ts in tight_strings}
+    for s_tight in tight_strings:
+        yield s_tight.string
+
+    stackstring_functions = [fva for fva in decoding_function_features if fva not in tightstring_functions]
     for s_stack in stackstrings.extract_stackstrings(
-        vw, no_tightloop_functions, MIN_STRING_LENGTH, disable_progress=True
+        vw, stackstring_functions, MIN_STRING_LENGTH, disable_progress=True
     ):
         yield s_stack.string
-
-    tightloop_functions = get_functions_with_tightloops(decoding_function_features)
-    for s_tight in tightstrings.extract_tightstrings(vw, tightloop_functions, MIN_STRING_LENGTH, disable_progress=True):
-        yield s_tight.string
 
 
 def identify_decoding_functions(vw):
