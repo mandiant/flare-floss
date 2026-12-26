@@ -70,7 +70,6 @@ from floss.identify import (
     get_tight_function_fvas,
     get_functions_with_tightloops,
     find_decoding_function_features,
-    get_functions_without_tightloops,
 )
 from floss.layout.base import SegmentLayout
 from floss.stackstrings import extract_stackstrings
@@ -582,23 +581,7 @@ def analyze(options: Options) -> ResultDocument:
         for k, v in get_vivisect_meta_info(vw, selected_functions, decoding_function_features).items():
             logger.trace("  %s: %s", k, v or "N/A")
 
-        if results.analysis.enable_stack_strings:
-            with results.metadata.runtime.measure_and_set_time("stack_strings"):
-                funcs = selected_functions
-                if results.analysis.enable_tight_strings:
-                    # don't run stack-string extraction on functions with tight loops as this will likely
-                    # result in FPs and should be caught by the tightstrings extraction below
-                    funcs = get_functions_without_tightloops(decoding_function_features)
-
-                results.strings.stack_strings = extract_stackstrings(
-                    vw,
-                    funcs,
-                    options.min_length,
-                    verbosity=options.verbose,
-                    disable_progress=options.quiet,
-                )
-                results.analysis.functions.analyzed_stack_strings = len(funcs)
-
+        tightstring_functions: Set[int] = set()
         if results.analysis.enable_tight_strings:
             with results.metadata.runtime.measure_and_set_time("tight_strings"):
                 tightloop_functions = get_functions_with_tightloops(decoding_function_features)
@@ -610,6 +593,25 @@ def analyze(options: Options) -> ResultDocument:
                     disable_progress=options.quiet,
                 )
                 results.analysis.functions.analyzed_tight_strings = len(tightloop_functions)
+                tightstring_functions = {ts.function for ts in results.strings.tight_strings}
+
+        if results.analysis.enable_stack_strings:
+            with results.metadata.runtime.measure_and_set_time("stack_strings"):
+                if results.analysis.enable_tight_strings:
+                    # skip functions that yielded tightstrings to avoid FP stackstrings,
+                    # while still analyzing false-positive tightloop candidates for regular stackstrings
+                    funcs = [fva for fva in decoding_function_features if fva not in tightstring_functions]
+                else:
+                    funcs = sorted(selected_functions)
+
+                results.strings.stack_strings = extract_stackstrings(
+                    vw,
+                    funcs,
+                    options.min_length,
+                    verbosity=options.verbose,
+                    disable_progress=options.quiet,
+                )
+                results.analysis.functions.analyzed_stack_strings = len(funcs)
 
         if results.analysis.enable_decoded_strings:
             with results.metadata.runtime.measure_and_set_time("decoded_strings"):
