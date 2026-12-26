@@ -18,8 +18,10 @@ from pathlib import Path
 from elftools.elf.elffile import ELFFile
 
 from floss.layout import compute_layout
-from floss.ranges import Slice
+from floss.ranges import Slice, OffsetRanges, merge_overlapping_ranges
+from floss.layout.elf import get_text_segment_code_ranges
 from floss.layout.base import ELFLayout, SegmentLayout
+from floss.layout.extract import collect_strings
 
 CD = Path(__file__).resolve().parent
 ELF_DIR = CD / "data" / "elf"
@@ -200,3 +202,122 @@ def test_elf_empty_relocation_section_does_not_hide_the_next_one():
     layout = _load_patched_pie(".rela.dyn", sh_size=0)
     assert isinstance(layout, ELFLayout)
     assert layout.relocation_offsets.overlaps(0x560, 0x630)
+
+
+def _strip_section_headers(data: bytes) -> bytes:
+    """Zero out e_shoff / e_shnum / e_shstrndx in a 64-bit ELF to trigger segment fallback."""
+    patched = bytearray(data)
+    assert patched[4] == 2  # ELFCLASS64
+    patched[40:48] = b"\x00" * 8  # e_shoff
+    patched[60:62] = b"\x00\x00"  # e_shnum
+    patched[62:64] = b"\x00\x00"  # e_shstrndx
+    return bytes(patched)
+
+
+def test_elf_sectionless_classic_recovers_strings():
+    """Section-less classic-layout ELF (offset-0 PF_X) must not tag .dynstr/.rodata/PT_INTERP as #code."""
+    raw = _strip_section_headers((ELF_DIR / ARM64_LS).read_bytes())
+    layout = compute_layout(Slice.from_bytes(raw))
+    assert isinstance(layout, ELFLayout)
+    layout.extract_strings(4)
+    layout.tag_strings([])
+
+    by_text = {s.string.string: s for s in collect_strings(layout)}
+    # PT_INTERP string
+    assert "/lib/ld-linux-aarch64.so.1" in by_text
+    assert "#code" not in by_text["/lib/ld-linux-aarch64.so.1"].tags
+    # .dynstr symbol and .rodata strings in classic offset-0 PF_X segment
+    assert "libc.so.6" in by_text
+    assert "#code" not in by_text["libc.so.6"].tags
+
+
+def test_elf_sectionless_classic_android_so_recovers_unpreceded_rodata_string():
+    """First-in-section strings (>= 12 chars, NUL-terminated) and PT_INTERP/PT_NOTE/DT_STRTAB stay non-#code."""
+    raw = _strip_section_headers((ELF_DIR / ARM64_SO).read_bytes())
+    layout = compute_layout(Slice.from_bytes(raw))
+    assert isinstance(layout, ELFLayout)
+    layout.extract_strings(4)
+    layout.tag_strings([])
+
+    by_text = {s.string.string: s for s in collect_strings(layout)}
+    assert "/system/bin/linker64" in by_text
+    assert "#code" not in by_text["/system/bin/linker64"].tags
+    assert "AppDataService do exit " in by_text
+    assert "#code" not in by_text["AppDataService do exit "].tags
+
+
+def test_elf_sectionless_classic_keeps_x86_immediates_as_code():
+    """Short NUL-terminated printable runs following non-NUL opcode bytes (e.g. x86-64 immediates) stay #code."""
+    # Construct a minimal segment buffer:
+    # - x86-64 `mov rax, [rsp+0x30]; cmp rax, 0x1000` -> \x8b D$0H= \x00 (preceded by non-NUL \x8b)
+    # - x86-64 `mov qword [rsp+0x40], 0x31`           -> \xc7 D$@1 \x00 (preceded by non-NUL \xc7)
+    # - real C string in .rodata                      -> \x00 hello_world \x00
+    # - long unpreceded NUL-terminated C string       -> \xfe http://example.org \x00
+    # - non-NUL-terminated code junk                  -> \x90 ABCD \xff
+    # - NUL-bounded UTF-16LE string                   -> \x00\x00 W\x00i\x00d\x00e\x00 \x00\x00
+    payload = (
+        b"\x48\x8bD$0H=\x00\x10\x00\x00"
+        b"\x48\xc7D$@1\x00\x00\x00"
+        b"\x00hello_world\x00"
+        b"\xfehttp://example.org\x00"
+        b"\x90ABCD\xff"
+        b"\x00\x00" + "Wide".encode("utf-16le") + b"\x00\x00"
+    )
+    # Use a real ELF header object with no overlapping PHDR ranges in the payload region
+    base_elf_bytes = _strip_section_headers((ELF_DIR / X86_64_PIE).read_bytes())
+    buf = base_elf_bytes[:0x1000] + payload
+    elf = ELFFile(io.BytesIO(buf))
+    code_ranges = get_text_segment_code_ranges(elf, buf, 0, 0, len(buf))
+    code = OffsetRanges.from_merged_ranges(merge_overlapping_ranges(code_ranges))
+
+    def overlaps(needle: bytes) -> bool:
+        off = buf.index(needle, 0x1000)
+        return code.overlaps(off, off + len(needle) - 1)
+
+    # x86-64 immediates / displacements and non-NUL-terminated runs remain #code
+    assert overlaps(b"D$0H=")
+    assert overlaps(b"D$@1")
+    assert overlaps(b"ABCD")
+
+    # real C strings (NUL-bounded, long NUL-terminated, NUL-bounded UTF-16LE) are NOT #code
+    assert not overlaps(b"hello_world")
+    assert not overlaps(b"http://example.org")
+    assert not overlaps("Wide".encode("utf-16le"))
+
+
+def test_elf_sectionless_classic_go_hello_zero_x86_false_negatives():
+    """On section-less x86-64 go-hello, x86 immediate code sequences (e.g. D$0H=, D$@1) stay tagged #code."""
+    go_hello = CD / "data" / "language" / "go" / "go-hello" / "bin" / "go-hello"
+    orig_bytes = go_hello.read_bytes()
+    orig_layout = compute_layout(Slice.from_bytes(orig_bytes))
+    assert isinstance(orig_layout, ELFLayout)
+
+    stripped = _strip_section_headers(orig_bytes)
+    stripped_layout = compute_layout(Slice.from_bytes(stripped))
+    assert isinstance(stripped_layout, ELFLayout)
+    stripped_layout.extract_strings(4)
+    stripped_layout.tag_strings([])
+
+    # Every string inside ground-truth executable sections of go-hello remains tagged #code
+    gt_code = orig_layout.code_offsets
+    missed = [
+        s.string.string
+        for s in collect_strings(stripped_layout)
+        if gt_code.overlaps(s.offset, s.offset + s.string.slice.range.length - 1) and "#code" not in s.tags
+    ]
+    assert missed == []
+
+
+def test_elf_sectionless_classic_nested_slice():
+    """Classic section-less ELF code offsets shift properly when nested inside a parent slice."""
+    raw = _strip_section_headers((ELF_DIR / ARM64_SO).read_bytes())
+    standalone = compute_layout(Slice.from_bytes(raw))
+    assert isinstance(standalone, ELFLayout)
+
+    k = 0x400
+    outer = b"\x00" * k + raw + b"\x00" * 0x100
+    nested = compute_layout(Slice.from_bytes(outer).slice(k, len(raw)))
+    assert isinstance(nested, ELFLayout)
+
+    expected = [(start + k, end + k) for start, end in standalone.code_offsets.ranges]
+    assert nested.code_offsets.ranges == expected
