@@ -41,7 +41,11 @@ import floss.logging_
 import floss.language.utils
 import floss.language.go.extract
 import floss.language.rust.extract
-from floss.cli import WorkspaceLoadError
+from floss.cli import (
+    EXTENSIONS_SHELLCODE_32,
+    EXTENSIONS_SHELLCODE_64,
+    WorkspaceLoadError,
+)
 from floss.const import (
     MAX_FILE_SIZE,
 )
@@ -97,8 +101,27 @@ def is_save_workspace_enabled() -> bool:
     return _is_env_enabled(FLOSS_SAVE_WORKSPACE_ENV)
 
 
-EXTENSIONS_SHELLCODE_32 = ("sc32", "raw32")
-EXTENSIONS_SHELLCODE_64 = ("sc64", "raw64")
+def resolve_format(sample_path: Path, format: str, file_type: Optional[FileType] = None) -> str:
+    """Resolve ``"auto"`` to ``"sc32"`` or ``"sc64"`` for raw shellcode file extensions.
+
+    Content-identified formats (PE, ELF, saved FLOSS results) keep ``"auto"`` so
+    format detection from file contents takes precedence over the filename suffix
+    and PE/ELF cache keys remain unchanged.
+    """
+    if format != "auto":
+        return format
+
+    if file_type is None:
+        file_type = detect_file_type(sample_path)
+
+    if file_type is FileType.UNSUPPORTED:
+        suffix = sample_path.suffix.lower()
+        if suffix in EXTENSIONS_SHELLCODE_32:
+            return "sc32"
+        if suffix in EXTENSIONS_SHELLCODE_64:
+            return "sc64"
+
+    return format
 
 
 class PipelineError(Exception):
@@ -210,17 +233,13 @@ def load_vw(
     should_save_workspace: bool = False,
 ) -> VivWorkspace:
     file_type = detect_file_type(sample_path)
+    format = resolve_format(sample_path, format, file_type=file_type)
     if format not in ("sc32", "sc64"):
         if file_type in (FileType.UNSUPPORTED, FileType.RESULTS):
             raise WorkspaceLoadError(
                 "FLOSS currently supports the following formats for string decoding and stackstrings: PE and ELF\n"
                 "You can analyze shellcode using the --format sc32|sc64 switch. See the help (-h) for more information."
             )
-
-    if format == "auto" and sample_path.suffix.lower() in EXTENSIONS_SHELLCODE_32:
-        format = "sc32"
-    elif format == "auto" and sample_path.suffix.lower() in EXTENSIONS_SHELLCODE_64:
-        format = "sc64"
 
     sigpaths = sigpaths if file_type is FileType.PE else []
     if format not in ("sc32", "sc64"):
@@ -387,6 +406,8 @@ def analyze(options: Options) -> ResultDocument:
     results.metadata.sha1 = hashlib.sha1(sample_buf).hexdigest()
     results.metadata.sha256 = hashlib.sha256(sample_buf).hexdigest()
 
+    effective_format = resolve_format(sample, options.format)
+
     # result caching: keyed on the sample bytes + FLOSS version. on a valid hit
     # we skip extraction, layout, and tagging entirely and render from the cache.
     # FLOSS_CACHE_REFRESH=1 forces a miss so the fresh result overwrites the entry.
@@ -394,7 +415,7 @@ def analyze(options: Options) -> ResultDocument:
     if options.cache_dir is not None and not options.analyze_functions and floss.cache.cache_enabled():
         # --analyze-functions changes which functions are analyzed, so it is a miss:
         # a hit would wrongly return a full-function document.
-        cache_key = floss.cache.compute_key(results.metadata.sha256, __version__, options.format)
+        cache_key = floss.cache.compute_key(results.metadata.sha256, __version__, effective_format)
         if not floss.cache.cache_refresh():
             cached = floss.cache.load(options.cache_dir, cache_key, results.metadata.sha256, __version__)
             if cached is not None and floss.cache.covers(cached, analysis, options.min_length):
@@ -559,7 +580,7 @@ def analyze(options: Options) -> ResultDocument:
                 enabled=not options.quiet,
             ):
                 with results.metadata.runtime.measure_and_set_time("vivisect"):
-                    vw = load_vw(sample, options.format, sigpaths, should_save_workspace)
+                    vw = load_vw(sample, effective_format, sigpaths, should_save_workspace)
         except WorkspaceLoadError as e:
             raise PipelineError("failed to analyze sample: %s" % e, exit_code=-1)
 

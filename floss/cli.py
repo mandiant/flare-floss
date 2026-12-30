@@ -46,8 +46,8 @@ logger = floss.logging_.getLogger("floss")
 SIGNATURES_PATH_DEFAULT_STRING = "(embedded signatures)"
 
 
-EXTENSIONS_SHELLCODE_32 = ("sc32", "raw32")
-EXTENSIONS_SHELLCODE_64 = ("sc64", "raw64")
+EXTENSIONS_SHELLCODE_32 = (".sc32", ".raw32")
+EXTENSIONS_SHELLCODE_64 = (".sc64", ".raw64")
 
 
 class StringType(str, Enum):
