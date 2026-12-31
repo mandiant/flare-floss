@@ -86,6 +86,7 @@ dependencies = [
     "rich>=13",
     "shtab>=1.7",
     "pefile>=2022.5.30",
+    "platformdirs>=4",
     "binary2strings>=0.1",
     "google-re2>=1",
 
