@@ -376,14 +376,50 @@ def test_filter_max_strings_relevance():
             ResultString(string="a-untagged", offset=0x801, size=1, encoding="ascii", tags=[]),
             ResultString(string="m-tagged", offset=0x805, size=1, encoding="ascii", tags=["#winapi"]),
             ResultString(string="b-untagged", offset=0x802, size=1, encoding="ascii", tags=[]),
-            ResultString(string="c-highlighted", offset=0x800, size=1, encoding="ascii", tags=["#capa"]),
+            ResultString(string="c-highlighted", offset=0x820, size=1, encoding="ascii", tags=["#capa"]),
         ],
     )
     tag_rules: TagRules = {"#capa": "highlight", "#common": "mute", "#winapi": "default"}
     f = floss.render.filter.LayoutFilter(max_strings=3, tag_rules=tag_rules)
     filtered = f.apply(layout)
     assert filtered is not None
-    assert [s.string for s in filtered.strings] == ["c-highlighted", "a-untagged", "b-untagged"]
+    # Relevance chooses the selected set; file offsets determine presentation.
+    assert {s.string for s in filtered.strings} == {"a-untagged", "b-untagged", "c-highlighted"}
+    assert [s.string for s in filtered.strings] == ["a-untagged", "b-untagged", "c-highlighted"]
+
+
+def test_filter_max_strings_preserves_file_offset_order():
+    """The most relevant strings are kept without reordering their file layout."""
+    early = ResultString(string="e" * 30, offset=0x100, size=30, encoding="ascii", tags=["#winapi"])
+    nested_short = ResultString(string="n" * 15, offset=0x200, size=15, encoding="ascii", tags=["#winapi"])
+    nested_late = ResultString(string="l" * 40, offset=0x300, size=40, encoding="ascii", tags=["#winapi"])
+    below_cap = ResultString(string="short", offset=0x400, size=5, encoding="ascii", tags=["#winapi"])
+    layout = ResultLayout(
+        name="pe",
+        offset=0,
+        length=0x1000,
+        strings=[early],
+        children=[
+            ResultLayout(
+                name=".rdata",
+                offset=0x200,
+                length=0x300,
+                strings=[nested_short, nested_late, below_cap],
+            )
+        ],
+    )
+
+    filtered = floss.render.filter.LayoutFilter(max_strings=2).apply(layout)
+
+    assert filtered is not None
+    # Ranked selection keeps the 30-, 15-, and 40-character strings and drops
+    # the shortest one. It must not sort them back into descending relevance.
+    strings = [*filtered.strings, *filtered.children[0].strings]
+    assert [(s.size, s.offset) for s in strings] == [
+        (30, 0x100),
+        (15, 0x200),
+        (40, 0x300),
+    ]
 
 
 def test_filter_max_strings_caps_per_section():

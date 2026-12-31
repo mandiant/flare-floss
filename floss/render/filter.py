@@ -289,10 +289,10 @@ class LayoutFilter:
     def prune(self, layout: ResultLayout, keep: set) -> Optional[ResultLayout]:
         """rebuild a layout subtree keeping only strings in ``keep`` (by id).
 
-        kept strings within a node are emitted in relevance order.
+        kept strings within a node are emitted in file-offset order.
         """
         strings = [s for s in layout.strings if id(s) in keep]
-        strings.sort(key=lambda s: relevance_key(s, self.tag_rules))
+        strings.sort(key=lambda s: s.offset)
         children: List[ResultLayout] = []
         for child in layout.children:
             pruned = self.prune(child, keep)
@@ -344,7 +344,7 @@ class LayoutFilter:
                         name=child.name,
                         offset=child.offset,
                         length=child.length,
-                        strings=ranked_wrapper[: self.max_strings],
+                        strings=sorted(ranked_wrapper[: self.max_strings], key=lambda s: s.offset),
                         children=arch_children,
                     )
                 )
@@ -353,7 +353,7 @@ class LayoutFilter:
                 if capped is not None:
                     children.append(capped)
         ranked_root = sorted(filtered.strings, key=lambda s: relevance_key(s, self.tag_rules))
-        strings = ranked_root[: self.max_strings]
+        strings = sorted(ranked_root[: self.max_strings], key=lambda s: s.offset)
 
         if not strings and not children:
             return None
