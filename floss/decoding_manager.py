@@ -14,7 +14,7 @@
 
 
 from typing import List, Tuple
-from dataclasses import dataclass
+from dataclasses import field, dataclass
 
 import viv_utils
 import envi.memory
@@ -118,6 +118,8 @@ class Delta:
 
     pre: Snapshot
     post: Snapshot
+    # (program counter, address, data) of the writes between the snapshots, even if they didn't change the memory
+    writes: List[Tuple[int, int, bytes]] = field(default_factory=list)
 
 
 class DeltaCollectorHook(viv_utils.emulator_drivers.Hook):
@@ -125,9 +127,10 @@ class DeltaCollectorHook(viv_utils.emulator_drivers.Hook):
     hook that collects Deltas at each imported API call.
     """
 
-    def __init__(self, pre_snap: Snapshot):
+    def __init__(self, pre_snap: Snapshot, n_pre_writes: int):
         super().__init__()
         self._pre_snap = pre_snap
+        self._n_pre_writes = n_pre_writes
         self.deltas: List[Delta] = []
 
     def __call__(self, emu, api, argv):
@@ -139,7 +142,8 @@ class DeltaCollectorHook(viv_utils.emulator_drivers.Hook):
                 # TODO optimize - may leverage writelog
                 #  reduce duplicate deltas
                 #  reduce redundant (unchanged) data in each delta
-                self.deltas.append(Delta(self._pre_snap, make_snapshot(emu)))
+                writes = emu.getPathProp("writelog")[self._n_pre_writes :]
+                self.deltas.append(Delta(self._pre_snap, make_snapshot(emu), writes))
             except MapsTooLargeError:
                 _, _, _, name, _ = api
                 logger.debug("despite call to import %s, maps too large, not extracting strings", name)
@@ -176,7 +180,10 @@ def emulate_function(
         logger.warning("initial snapshot mapped too much memory, can't extract strings")
         return []
 
-    delta_collector = DeltaCollectorHook(pre_snap)
+    # the emulator already wrote data when it was set up
+    n_pre_writes = len(emu.getPathProp("writelog"))
+
+    delta_collector = DeltaCollectorHook(pre_snap, n_pre_writes)
 
     try:
         logger.debug("Emulating function at 0x%08x", fva)
@@ -215,7 +222,7 @@ def emulate_function(
     deltas = delta_collector.deltas
 
     try:
-        deltas.append(Delta(pre_snap, make_snapshot(emu)))
+        deltas.append(Delta(pre_snap, make_snapshot(emu), emu.getPathProp("writelog")[n_pre_writes:]))
     except MapsTooLargeError:
         logger.debug("failed to create final snapshot, emulator mapped too much memory, skipping")
         pass

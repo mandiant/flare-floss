@@ -13,7 +13,9 @@
 # limitations under the License.
 
 
-from typing import Set, List
+import re
+import bisect
+from typing import Set, List, Tuple
 from dataclasses import dataclass
 
 import tqdm
@@ -27,6 +29,7 @@ import floss.logging_
 import floss.decoding_manager
 from floss.const import (
     DS_MAX_INSN_COUNT,
+    MAX_STRING_LENGTH,
     DS_FUNCTION_CALLS_RARE,
     DS_FUNCTION_CALLS_OFTEN,
     DS_FUNCTION_MIN_DECODED_STRINGS,
@@ -34,11 +37,14 @@ from floss.const import (
 )
 from floss.utils import is_all_zeros
 from floss.render import Verbosity
-from floss.results import AddressType, DecodedString
+from floss.results import AddressType, DecodedString, StringEncoding
+from floss.strings import ASCII_BYTE
 from floss.decoding_manager import Delta
 from floss.function_argument_getter import extract_decoding_contexts
 
 logger = floss.logging_.getLogger(__name__)
+
+ASCII_BYTE_RE = re.compile(rb"[%s]" % ASCII_BYTE)
 
 
 def memdiff_search(bytes1, bytes2):
@@ -115,6 +121,63 @@ def memdiff(bytes1, bytes2):
         diffs.append((diff_offset + diff_start, offset + 1 - diff_offset))
 
     return diffs
+
+
+def merge_ranges(ranges: List[Tuple[int, int]]) -> List[Tuple[int, int]]:
+    """merge (start, end) ranges that overlap or touch, and sort them"""
+    merged: List[Tuple[int, int]] = []
+    for start, end in sorted(ranges):
+        if merged and start <= merged[-1][1]:
+            merged[-1] = (merged[-1][0], max(end, merged[-1][1]))
+        else:
+            merged.append((start, end))
+    return merged
+
+
+def get_decoded_ranges(bytes_before: bytes, bytes_after: bytes, writes: List[Tuple[int, int]]) -> List[Tuple[int, int]]:
+    """
+    Find the data that a routine decoded.
+
+    Changed bytes alone aren't enough, because a decoded byte may equal the byte that it replaces, e.g.,
+     the zero bytes of a UTF-16 string that's decoded to an empty buffer. So, include all bytes that were written.
+    Routines that decode in place may also skip bytes, e.g., digits or spaces. So, if a routine writes
+     separate parts of a string, include the complete string.
+    Otherwise, don't extend the data to a complete string, because the rest may be left from an older, longer string.
+
+    :param bytes_before: The memory before decoding
+    :param bytes_after: The memory after decoding, with the same size
+    :param writes: (start, end) offsets of the written data
+    :rtype: list of (start, end) offsets, each range contains at least one changed byte
+    """
+    changes = [(offset, offset + length) for offset, length in memdiff(bytes_before, bytes_after)]
+    if not changes:
+        return []
+
+    ranges = merge_ranges(changes + writes)
+    range_starts = [start for start, _ in ranges]
+    range_ends = [end for _, end in ranges]
+
+    # strings that exceed the maximum length also do so within this window, they aren't extracted
+    window_start = max(range_starts[0] - 2 * MAX_STRING_LENGTH, 0)
+    window = bytes_after[window_start : range_ends[-1] + 2 * MAX_STRING_LENGTH]
+
+    strings = []
+    for s in floss.strings.extract_ascii_unicode_strings(window):
+        if len(s.string) > MAX_STRING_LENGTH:
+            continue
+        start = window_start + s.offset
+        end = start + len(s.string)
+        if s.encoding == StringEncoding.UTF16LE:
+            end += len(s.string)
+            if start > 0 and ASCII_BYTE_RE.match(bytes_after[start - 1 : start]):
+                # the first character is the end of an ASCII string
+                start += 2
+        n_ranges = bisect.bisect_left(range_starts, end) - bisect.bisect_right(range_ends, start)
+        if n_ranges > 1:
+            strings.append((start, end))
+
+    ranges = merge_ranges(ranges + strings)
+    return [(start, end) for start, end in ranges if bytes_before[start:end] != bytes_after[start:end]]
 
 
 def should_shortcut(fva: int, n: int, n_calls: int, found_strings: int) -> bool:
@@ -281,11 +344,20 @@ def extract_delta_bytes(delta: Delta, decoded_at_va: int, source_fva: int = 0x0)
         elif after_len > before_len:
             bytes_before += b"\x00" * (after_len - before_len)
 
-        memory_diff = memdiff(bytes_before, bytes_after)
-        for offset, length in memory_diff:
-            address = section_after_start + offset
+        if bytes_before == bytes_after:
+            continue
 
-            diff_bytes = bytes_after[offset : offset + length]
+        # skip empty writes, and writes that aren't completely in this section, which the emulator may have ignored
+        section_after_end = section_after_start + after_len
+        section_writes = [
+            (va - section_after_start, va - section_after_start + len(data))
+            for _, va, data in delta.writes
+            if section_after_start <= va < va + len(data) <= section_after_end
+        ]
+        for start, end in get_decoded_ranges(bytes_before, bytes_after, section_writes):
+            address = section_after_start + start
+
+            diff_bytes = bytes_after[start:end]
             if not (stack_start <= address < stack_end):
                 location_type = AddressType.GLOBAL
             else:
